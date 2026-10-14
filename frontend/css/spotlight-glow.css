@@ -110,25 +110,62 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. UPGRADED EXCLUSIVE OFFER BANNER TEMPLATE (Matches user upload)
+   2. UPGRADED EXCLUSIVE MULTI-OFFER BANNER (Dynamic One-After-Another Rotator)
    -------------------------------------------------------------------------- */
 .offer-banner-vip {
   position: relative;
   background-color: #FFFFFF;
   border: 1px solid #D9D9D9;
   border-radius: 8px;
-  padding: 32px 36px;
+  padding: 30px 36px 24px;
   margin: 32px 0 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.offer-slider-wrapper {
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+.offer-slides-track {
+  position: relative;
+  width: 100%;
+  min-height: 120px;
+}
+
+/* Individual Offer Slide */
+.offer-slide-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 32px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  box-sizing: border-box;
-  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.4, 1),
+              transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1),
+              visibility 0.4s ease;
+  pointer-events: none;
 }
 
-.offer-banner-vip .offer-left {
+.offer-slide-item.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.offer-slide-item .offer-left {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -155,7 +192,7 @@
 
 .offer-banner-vip h3 {
   font-family: var(--font-family-heading, 'Inter', sans-serif);
-  font-size: 1.45rem;
+  font-size: 1.42rem;
   font-weight: 800;
   color: #000000;
   margin: 2px 0 4px;
@@ -163,7 +200,7 @@
 }
 
 .offer-banner-vip p {
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   color: #444444;
   line-height: 1.5;
   margin: 0;
@@ -172,12 +209,12 @@
 .offer-perks-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-top: 8px;
 }
 
 .offer-perk-pill {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: #333333;
   background-color: #FAFAFA;
@@ -186,23 +223,122 @@
   border-radius: 4px;
 }
 
-.offer-banner-vip .offer-right {
+.offer-slide-item .offer-right {
   flex-shrink: 0;
   position: relative;
   z-index: 2;
 }
 
+/* Multi-Offer Controls Bar */
+.offer-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #EEEEEE;
+  position: relative;
+  z-index: 2;
+}
+
+.offer-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.offer-indicators-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.offer-dot-indicator {
+  width: 24px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #E0E0E0;
+  cursor: pointer;
+  transition: all 0.28s ease;
+  border: none;
+  padding: 0;
+}
+
+.offer-dot-indicator.active {
+  width: 44px;
+  background-color: #000000;
+}
+
+.offer-counter-pill {
+  font-family: monospace;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #555555;
+  letter-spacing: 0.08em;
+}
+
+.offer-arrows-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.offer-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #D9D9D9;
+  background-color: #FFFFFF;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.offer-arrow-btn:hover {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+
+/* Luminous Bottom Progress Line */
+.offer-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: rgba(0, 0, 0, 0.06);
+  z-index: 5;
+  overflow: hidden;
+}
+
+.offer-progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: #000000;
+  transition: width 0.1s linear;
+}
+
 @media (max-width: 860px) {
   .offer-banner-vip {
+    padding: 24px 20px 18px;
+  }
+  .offer-slide-item {
     flex-direction: column;
     align-items: flex-start;
-    padding: 24px;
-    gap: 20px;
+    gap: 18px;
   }
-  .offer-banner-vip .offer-right {
+  .offer-slide-item .offer-right {
     width: 100%;
   }
-  .offer-banner-vip .star-border-btn {
+  .offer-slide-item .star-border-btn {
     width: 100%;
   }
 }

@@ -243,9 +243,156 @@
     }
   }
 
+  /* ==========================================================================
+     3. MULTIPLE OFFER ROTATOR ENGINE (ONE AFTER ANOTHER)
+     Cycles through multiple offers with progress bar, indicators & pause on hover
+     ========================================================================== */
+  class MultipleOfferRotator {
+    constructor() {
+      this.wrapper = document.querySelector('.offer-slider-wrapper');
+      if (!this.wrapper) return;
+
+      this.slides = Array.from(this.wrapper.querySelectorAll('.offer-slide-item'));
+      if (this.slides.length <= 1) return;
+
+      this.dots = Array.from(document.querySelectorAll('.offer-dot-indicator'));
+      this.counter = document.querySelector('.offer-counter-pill');
+      this.progressBar = document.querySelector('.offer-progress-bar');
+      this.prevBtn = document.querySelector('.offer-arrow-prev');
+      this.nextBtn = document.querySelector('.offer-arrow-next');
+
+      this.currentIndex = 0;
+      this.duration = 5000; // 5 seconds per offer
+      this.progressInterval = null;
+      this.progress = 0;
+      this.isPaused = false;
+
+      this.init();
+    }
+
+    init() {
+      // Set initial slide
+      this.goToSlide(0);
+
+      // Bind controls
+      if (this.prevBtn) {
+        this.prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          this.prev();
+        });
+      }
+
+      if (this.nextBtn) {
+        this.nextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          this.next();
+        });
+      }
+
+      this.dots.forEach((dot, idx) => {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          this.goToSlide(idx);
+        });
+      });
+
+      // Pause on hover
+      const banner = this.wrapper.closest('.offer-banner-vip') || this.wrapper;
+      banner.addEventListener('mouseenter', () => {
+        this.isPaused = true;
+      });
+
+      banner.addEventListener('mouseleave', () => {
+        this.isPaused = false;
+      });
+
+      this.startTimer();
+    }
+
+    startTimer() {
+      this.clearTimers();
+      this.progress = 0;
+      const step = 50; // update progress every 50ms
+      const increment = (step / this.duration) * 100;
+
+      this.progressInterval = setInterval(() => {
+        if (!this.isPaused) {
+          this.progress += increment;
+          if (this.progressBar) {
+            this.progressBar.style.width = `${Math.min(100, this.progress)}%`;
+          }
+
+          if (this.progress >= 100) {
+            this.next();
+          }
+        }
+      }, step);
+    }
+
+    clearTimers() {
+      if (this.progressInterval) {
+        clearInterval(this.progressInterval);
+        this.progressInterval = null;
+      }
+    }
+
+    goToSlide(index) {
+      if (index < 0) index = this.slides.length - 1;
+      if (index >= this.slides.length) index = 0;
+
+      this.currentIndex = index;
+
+      // Update slides
+      this.slides.forEach((slide, idx) => {
+        if (idx === index) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Update dots
+      this.dots.forEach((dot, idx) => {
+        if (idx === index) {
+          dot.classList.add('active');
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.classList.remove('active');
+          dot.removeAttribute('aria-current');
+        }
+      });
+
+      // Update counter
+      if (this.counter) {
+        const currentStr = String(index + 1).padStart(2, '0');
+        const totalStr = String(this.slides.length).padStart(2, '0');
+        this.counter.textContent = `${currentStr} / ${totalStr}`;
+      }
+
+      // Re-register button with StarBorderEngine
+      if (window.starBorderEngine) {
+        const activeBtn = this.slides[index].querySelector('.star-border-btn');
+        if (activeBtn) {
+          window.starBorderEngine.registerButton(activeBtn);
+        }
+      }
+
+      this.startTimer();
+    }
+
+    next() {
+      this.goToSlide(this.currentIndex + 1);
+    }
+
+    prev() {
+      this.goToSlide(this.currentIndex - 1);
+    }
+  }
+
   // Initialize on DOM Ready
   document.addEventListener('DOMContentLoaded', () => {
     window.spotlightManager = new SpotlightGlowManager();
     window.starBorderEngine = new StarBorderEngine();
+    window.offerRotator = new MultipleOfferRotator();
   });
 })();

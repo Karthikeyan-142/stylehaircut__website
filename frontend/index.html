@@ -97,21 +97,104 @@
       </div>
     </section>
 
-    <!-- Special Offer Banner: Upgraded VIP Format with Spotlight Card, Border Glow & Star Border Button -->
+    <!-- Special Offer Banner: Upgraded VIP Multi-Offer Slider (Rotating One After Another) -->
     <div class="container">
-      <div class="offer-banner-vip spotlight-card">
-        <div class="offer-left">
-          <span class="offer-badge">★ EXCLUSIVE SALON PRIVILEGE</span>
-          <h3>Online Booking Welcome Privilege</h3>
-          <p>Book any Premium Haircut or signature Haircut &amp; Beard Combo online to unlock a complimentary clarifying scalp cleanse, invigorating massage, and personalized styling consultation.</p>
-          <div class="offer-perks-row">
-            <span class="offer-perk-pill">⏱ Complimentary 15-Min Scalp Cleanse</span>
-            <span class="offer-perk-pill">💈 Hot Towel &amp; Organic Oil Finish</span>
-            <span class="offer-perk-pill">✂ Master Barber Consultation</span>
+      <div class="offer-banner-vip spotlight-card" aria-label="Exclusive Special Offers">
+        <div class="offer-slider-wrapper">
+          <div class="offer-slides-track">
+
+            <!-- Offer Slide 1: Welcome Privilege -->
+            <div class="offer-slide-item active" data-offer-index="0">
+              <div class="offer-left">
+                <span class="offer-badge">★ EXCLUSIVE SALON PRIVILEGE</span>
+                <h3>Online Booking Welcome Privilege</h3>
+                <p>Book any Premium Haircut or signature Haircut &amp; Beard Combo online to unlock a complimentary clarifying scalp cleanse, invigorating massage, and personalized styling consultation.</p>
+                <div class="offer-perks-row">
+                  <span class="offer-perk-pill">⏱ Complimentary 15-Min Scalp Cleanse</span>
+                  <span class="offer-perk-pill">💈 Hot Towel &amp; Organic Oil Finish</span>
+                  <span class="offer-perk-pill">✂ Master Barber Consultation</span>
+                </div>
+              </div>
+              <div class="offer-right">
+                <a href="booking.html" class="star-border-btn">CLAIM OFFER</a>
+              </div>
+            </div>
+
+            <!-- Offer Slide 2: Executive Beard & Scissor Combo -->
+            <div class="offer-slide-item" data-offer-index="1">
+              <div class="offer-left">
+                <span class="offer-badge">✂ WEEKDAY GENTLEMAN PRIVILEGE</span>
+                <h3>Executive Haircut &amp; Beard Sculpt Combo</h3>
+                <p>Unlock ₹100 instant salon credit when booking our signature Haircut &amp; Beard package: precision skin fade, hot towel razor contouring, and organic argan oil conditioning.</p>
+                <div class="offer-perks-row">
+                  <span class="offer-perk-pill">⚡ Instant ₹100 Salon Credit</span>
+                  <span class="offer-perk-pill">🪒 Straight Razor Line-Up</span>
+                  <span class="offer-perk-pill">🌿 Organic Argan Beard Butter</span>
+                </div>
+              </div>
+              <div class="offer-right">
+                <a href="booking.html?serviceId=3" class="star-border-btn">CLAIM COMBO</a>
+              </div>
+            </div>
+
+            <!-- Offer Slide 3: Father & Son Weekend Heritage -->
+            <div class="offer-slide-item" data-offer-index="2">
+              <div class="offer-left">
+                <span class="offer-badge">👥 HERITAGE DUAL PASS</span>
+                <h3>Father &amp; Son Weekend Grooming Ritual</h3>
+                <p>Reserve two adjacent chairs together for an executive generational haircut session. Includes complimentary matte clay styling product and artisanal salon refreshments.</p>
+                <div class="offer-perks-row">
+                  <span class="offer-perk-pill">🪑 Adjacent Reserved Chairs</span>
+                  <span class="offer-perk-pill">☕ Artisanal Brew &amp; Refreshments</span>
+                  <span class="offer-perk-pill">🧴 Complimentary Styling Product</span>
+                </div>
+              </div>
+              <div class="offer-right">
+                <a href="booking.html" class="star-border-btn">RESERVE DUAL CHAIRS</a>
+              </div>
+            </div>
+
+            <!-- Offer Slide 4: Midweek Scalp Detox -->
+            <div class="offer-slide-item" data-offer-index="3">
+              <div class="offer-left">
+                <span class="offer-badge">❄ THERMAL DETOX SPECIAL</span>
+                <h3>Midweek Scalp Detox &amp; Menthol Refresh</h3>
+                <p>Book Monday through Thursday to receive an invigorating sea-salt scalp scrub, therapeutic acupressure massage, and cool menthol nutrient rinse with any tailored cut.</p>
+                <div class="offer-perks-row">
+                  <span class="offer-perk-pill">💆 Acupressure Scalp Massage</span>
+                  <span class="offer-perk-pill">🌿 Clarifying Menthol Rinse</span>
+                  <span class="offer-perk-pill">📅 Valid Mon - Thu</span>
+                </div>
+              </div>
+              <div class="offer-right">
+                <a href="booking.html" class="star-border-btn">UNLOCK DETOX</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Multi-Offer Navigation & Controls Bar -->
+          <div class="offer-controls-bar">
+            <div class="offer-controls-left">
+              <div class="offer-indicators-group" role="tablist" aria-label="Offer Slides">
+                <button type="button" class="offer-dot-indicator active" aria-label="Offer 1" aria-current="true"></button>
+                <button type="button" class="offer-dot-indicator" aria-label="Offer 2"></button>
+                <button type="button" class="offer-dot-indicator" aria-label="Offer 3"></button>
+                <button type="button" class="offer-dot-indicator" aria-label="Offer 4"></button>
+              </div>
+              <span class="offer-counter-pill">01 / 04</span>
+            </div>
+
+            <div class="offer-arrows-group">
+              <button type="button" class="offer-arrow-btn offer-arrow-prev" aria-label="Previous Offer">‹</button>
+              <button type="button" class="offer-arrow-btn offer-arrow-next" aria-label="Next Offer">›</button>
+            </div>
           </div>
         </div>
-        <div class="offer-right">
-          <a href="booking.html" class="star-border-btn">CLAIM OFFER</a>
+
+        <!-- Dynamic Timer Progress Bar -->
+        <div class="offer-progress-track">
+          <div class="offer-progress-bar"></div>
         </div>
       </div>
     </div>
