@@ -183,12 +183,29 @@ main {
   background-color: var(--color-bg-secondary);
 }
 
-/* Footer */
+/* Footer (Dark Luxury Monochrome Template) */
 .footer {
-  background-color: var(--color-bg-primary);
-  border-top: 1px solid var(--color-border);
+  background-color: #09090B;
+  color: #E4E4E7;
+  border-top: 1px solid #27272A;
   padding: var(--spacing-xxl) 0 var(--spacing-lg);
   margin-top: auto;
+}
+
+.footer .brand-logo {
+  color: #FFFFFF;
+}
+
+.footer .brand-icon {
+  filter: brightness(0) invert(1);
+}
+
+.footer .brand-name {
+  color: #FFFFFF;
+}
+
+.footer .brand-sub {
+  color: #A1A1AA;
 }
 
 .footer-grid {
@@ -201,13 +218,26 @@ main {
 .footer-brand p {
   margin: var(--spacing-md) 0;
   max-width: 320px;
+  color: #A1A1AA;
+  line-height: 1.55;
+  font-size: 0.9rem;
+}
+
+.footer-brand div {
+  color: #FFFFFF !important;
 }
 
 .footer-col h4 {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
+  color: #FFFFFF;
   margin-bottom: var(--spacing-md);
+}
+
+.footer-col p {
+  color: #A1A1AA;
 }
 
 .footer-links {
@@ -218,45 +248,94 @@ main {
 }
 
 .footer-links a {
-  color: var(--color-text-secondary);
+  color: #A1A1AA;
   font-size: 0.9rem;
   text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+  display: inline-block;
 }
 
 .footer-links a:hover {
-  color: var(--color-text-primary);
-  text-decoration: underline;
+  color: #FFFFFF;
+  transform: translateX(3px);
+  text-decoration: none;
 }
 
 .footer-hours-list {
   list-style: none;
   font-size: 0.85rem;
-  color: var(--color-text-secondary);
+  color: #A1A1AA;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .footer-hours-row {
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px dashed var(--color-border);
-  padding-bottom: 4px;
+  border-bottom: 1px dashed #27272A;
+  padding-bottom: 6px;
+}
+
+.footer-hours-row span {
+  color: #A1A1AA;
+}
+
+.footer-hours-row strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.footer .btn-secondary {
+  background-color: #18181B;
+  color: #FFFFFF;
+  border: 1px solid #3F3F46;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.footer .btn-secondary:hover {
+  background-color: #27272A;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.1);
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid #1F1F24;
   padding-top: var(--spacing-md);
+  margin-top: var(--spacing-md);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  color: #71717A;
 }
 
 .footer-legal-links {
   display: flex;
   gap: var(--spacing-md);
+  align-items: center;
+}
+
+.footer-legal-links a {
+  color: #71717A;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.footer-legal-links a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-legal-links span {
+  color: #3F3F46;
 }
 
 /* Responsive Breakpoints */
