@@ -116,13 +116,13 @@
         </div>
 
         <div class="circular-carousel-wrapper">
-          <!-- 3D Stage Viewport -->
-          <div class="carousel-3d-viewport" aria-label="3D Featured Services Carousel">
-            <div class="carousel-3d-ring">
+          <!-- Horizontal Scroll Viewport (Right and Left Scroll) -->
+          <div class="carousel-scroll-viewport carousel-3d-viewport" aria-label="Featured Services Carousel" tabindex="0">
+            <div class="carousel-scroll-track carousel-3d-ring">
 
               <!-- Service 1: Regular Haircut -->
-              <div class="carousel-3d-card service-carousel-card" data-service-id="1">
-                <div>
+              <div class="carousel-service-card carousel-3d-card" data-service-id="1">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Regular Haircut</h3>
                     <span class="service-price">₹150</span>
@@ -134,8 +134,8 @@
               </div>
 
               <!-- Service 2: Premium Haircut -->
-              <div class="carousel-3d-card service-carousel-card" data-service-id="2">
-                <div>
+              <div class="carousel-service-card carousel-3d-card" data-service-id="2">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Premium Haircut</h3>
                     <span class="service-price">₹250</span>
@@ -147,8 +147,8 @@
               </div>
 
               <!-- Service 3: Haircut & Beard Combo (BOX ONLY THIS FEATURE - Matches Uploaded Screenshot) -->
-              <div class="carousel-3d-card service-carousel-card service-box-featured" data-service-id="3">
-                <div>
+              <div class="carousel-service-card carousel-3d-card service-box-featured" data-service-id="3">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Haircut &amp; Beard Combo</h3>
                     <span class="service-price">₹350</span>
@@ -160,8 +160,8 @@
               </div>
 
               <!-- Service 4: Beard Trim & Sculpt -->
-              <div class="carousel-3d-card service-carousel-card" data-service-id="4">
-                <div>
+              <div class="carousel-service-card carousel-3d-card" data-service-id="4">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Beard Trim</h3>
                     <span class="service-price">₹100</span>
@@ -173,8 +173,8 @@
               </div>
 
               <!-- Service 5: Hair Wash and Styling -->
-              <div class="carousel-3d-card service-carousel-card" data-service-id="5">
-                <div>
+              <div class="carousel-service-card carousel-3d-card" data-service-id="5">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Hair Wash &amp; Styling</h3>
                     <span class="service-price">₹150</span>
@@ -186,8 +186,8 @@
               </div>
 
               <!-- Service 6: Hair Coloring -->
-              <div class="carousel-3d-card service-carousel-card" data-service-id="6">
-                <div>
+              <div class="carousel-service-card carousel-3d-card" data-service-id="6">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Hair Coloring</h3>
                     <span class="service-price">₹500</span>
@@ -199,8 +199,8 @@
               </div>
 
               <!-- Service 7: Hot Towel Shave -->
-              <div class="carousel-3d-card service-carousel-card" data-service-id="2">
-                <div>
+              <div class="carousel-service-card carousel-3d-card" data-service-id="2">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Hot Towel Shave</h3>
                     <span class="service-price">₹180</span>
@@ -212,8 +212,8 @@
               </div>
 
               <!-- Service 8: Scalp Detox Ritual -->
-              <div class="carousel-3d-card service-carousel-card" data-service-id="5">
-                <div>
+              <div class="carousel-service-card carousel-3d-card" data-service-id="5">
+                <div class="service-card-top">
                   <div class="service-header">
                     <h3 class="service-title">Scalp Detox Ritual</h3>
                     <span class="service-price">₹220</span>
@@ -227,21 +227,22 @@
             </div>
           </div>
 
-          <!-- Carousel Controls -->
-          <div class="carousel-3d-controls">
+          <!-- Carousel Controls: Left & Right navigation, Drag hint, Dots indicator -->
+          <div class="carousel-controls-bar carousel-3d-controls">
             <div class="carousel-drag-hint">
-              <span>↔ Drag to spin</span>
-              <span>•</span>
-              <span>Click service to focus</span>
+              <span>↔ Scroll or drag right &amp; left</span>
             </div>
+
+            <div class="carousel-dots-indicator" id="carousel-dots"></div>
+
             <div class="carousel-nav-buttons">
-              <button class="carousel-nav-btn carousel-btn-prev" aria-label="Previous Service">←</button>
-              <button class="carousel-nav-btn carousel-btn-next" aria-label="Next Service">→</button>
+              <button class="carousel-nav-btn carousel-btn-prev" aria-label="Previous Service" title="Scroll Left">←</button>
+              <button class="carousel-nav-btn carousel-btn-next" aria-label="Next Service" title="Scroll Right">→</button>
             </div>
           </div>
 
           <!-- View All Services & Pricing Button (Matches Uploaded Screenshot) -->
-          <div style="text-align:center; margin-top:36px;">
+          <div style="text-align:center; margin-top:32px;">
             <a href="services.html" class="btn btn-outline" style="padding: 12px 28px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;">VIEW ALL SERVICES &amp; PRICING</a>
           </div>
 

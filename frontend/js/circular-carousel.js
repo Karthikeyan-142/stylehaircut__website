@@ -1,277 +1,248 @@
 /**
- * StyleCut by Scissors - 3D Circular Carousel Engine
- * 3D ring of images with bendable cards, momentum drag, snapping and click to focus.
+ * StyleCut by Scissors - Right & Left Scroll Carousel Engine
+ * Smooth right and left horizontal scrolling, momentum drag, snapping, and arrow controls
  * Strict Monochrome Black-and-White Design
  */
 
-class CircularCarousel {
-  constructor(container, options = {}) {
-    this.container = typeof container === 'string' ? document.querySelector(container) : container;
-    if (!this.container) return;
+class ServiceScrollCarousel {
+  constructor(viewportSelector = '.carousel-scroll-viewport, .carousel-3d-viewport') {
+    this.viewport = document.querySelector(viewportSelector);
+    if (!this.viewport) return;
 
-    this.options = {
-      cardWidth: 260,
-      cardHeight: 360,
-      radius: options.radius || 440,
-      friction: 0.92,
-      snapSpring: 0.12,
-      dragSensitivity: 0.28,
-      ...options
-    };
+    this.track = this.viewport.querySelector('.carousel-scroll-track, .carousel-3d-ring');
+    this.cards = Array.from(this.viewport.querySelectorAll('.carousel-service-card, .carousel-3d-card'));
+    if (this.cards.length === 0) return;
 
-    this.ring = this.container.querySelector('.carousel-3d-ring');
-    this.cards = Array.from(this.container.querySelectorAll('.carousel-3d-card'));
-    this.count = this.cards.length;
-    if (this.count === 0) return;
-
-    this.angleStep = 360 / this.count;
-    this.currentRotation = 0;
-    this.targetRotation = 0;
-    this.velocity = 0;
-    this.isDragging = false;
-    this.dragStartX = 0;
-    this.dragStartRotation = 0;
-    this.lastX = 0;
-    this.lastTime = 0;
-    this.cardBend = 0;
-    this.activeIndex = 0;
-
-    // UI elements
+    // Controls
     this.prevBtn = document.querySelector('.carousel-btn-prev');
     this.nextBtn = document.querySelector('.carousel-btn-next');
-    this.inspectorTitle = document.querySelector('.focus-inspector-title');
-    this.inspectorDesc = document.querySelector('.focus-inspector-desc');
-    this.inspectorBadge = document.querySelector('.focus-inspector-badge');
-    this.inspectorBtn = document.querySelector('.focus-inspector-btn');
+    this.dotsContainer = document.getElementById('carousel-dots') || document.querySelector('.carousel-dots-indicator');
 
-    this.initCards();
+    // Drag state
+    this.isPointerDown = false;
+    this.isDragging = false;
+    this.startX = 0;
+    this.scrollLeftStart = 0;
+    this.lastX = 0;
+    this.lastTime = 0;
+    this.velocity = 0;
+    this.dragThreshold = 6; // px to consider a drag rather than a click
+
+    this.initDots();
     this.bindEvents();
-    this.startPhysicsLoop();
-    this.updateActiveCard(true);
+    this.updateControls();
   }
 
-  initCards() {
-    // Adapt radius responsively for mobile screens
-    if (window.innerWidth < 768) {
-      this.options.radius = 320;
+  getStepSize() {
+    if (this.cards.length === 0) return 360;
+    const firstCard = this.cards[0];
+    const cardRect = firstCard.getBoundingClientRect();
+    const style = window.getComputedStyle(this.track || this.viewport);
+    const gap = parseFloat(style.gap) || 24;
+    return cardRect.width + gap;
+  }
+
+  initDots() {
+    if (!this.dotsContainer) return;
+    this.dotsContainer.innerHTML = '';
+
+    this.cards.forEach((card, index) => {
+      const dot = document.createElement('button');
+      dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
+      dot.setAttribute('aria-label', `Go to service ${index + 1}`);
+      dot.dataset.index = index;
+
+      dot.addEventListener('click', () => {
+        this.scrollToIndex(index);
+      });
+
+      this.dotsContainer.appendChild(dot);
+    });
+  }
+
+  scrollToIndex(index) {
+    if (index < 0 || index >= this.cards.length) return;
+    const targetCard = this.cards[index];
+    const viewportRect = this.viewport.getBoundingClientRect();
+    const targetRect = targetCard.getBoundingClientRect();
+    const currentScroll = this.viewport.scrollLeft;
+
+    const offset = targetRect.left - viewportRect.left;
+    this.viewport.scrollTo({
+      left: currentScroll + offset - 8,
+      behavior: 'smooth'
+    });
+  }
+
+  scrollByStep(direction = 1) {
+    const step = this.getStepSize();
+    this.viewport.scrollBy({
+      left: direction * step,
+      behavior: 'smooth'
+    });
+  }
+
+  updateControls() {
+    const maxScroll = this.viewport.scrollWidth - this.viewport.clientWidth;
+    const current = this.viewport.scrollLeft;
+
+    // Prev / Next button states
+    if (this.prevBtn) {
+      this.prevBtn.disabled = current <= 5;
+    }
+    if (this.nextBtn) {
+      this.nextBtn.disabled = current >= maxScroll - 5;
     }
 
-    this.cards.forEach((card, index) => {
-      card.dataset.index = index;
-      const baseAngle = index * this.angleStep;
-      card.dataset.baseAngle = baseAngle;
-    });
+    // Active card and dots detection
+    const step = this.getStepSize();
+    const activeIndex = Math.max(0, Math.min(this.cards.length - 1, Math.round(current / step)));
 
-    this.render();
-  }
-
-  render() {
-    const ringAngle = this.currentRotation;
-    this.ring.style.transform = `translate(-50%, -50%) rotateY(${ringAngle}deg)`;
-
-    // Calculate facing angle for each card to determine active state, bend, and depth dimming
-    let minDistance = Infinity;
-    let closestIndex = 0;
-
-    this.cards.forEach((card, index) => {
-      const baseAngle = parseFloat(card.dataset.baseAngle);
-      // Normalized angle relative to viewer front (0 deg)
-      let relativeAngle = ((baseAngle + ringAngle) % 360);
-      if (relativeAngle > 180) relativeAngle -= 360;
-      if (relativeAngle < -180) relativeAngle += 360;
-
-      const absAngle = Math.abs(relativeAngle);
-      if (absAngle < minDistance) {
-        minDistance = absAngle;
-        closestIndex = index;
-      }
-
-      // Bendable Cards: curvature proportional to velocity and position in ring
-      const dynamicBend = this.cardBend * (1 - (absAngle / 180));
-      const velocitySkew = this.velocity * 0.35;
-
-      // Depth scaling and opacity: front card is crisp, rear cards fade smoothly
-      const depthFactor = Math.cos((relativeAngle * Math.PI) / 180); // 1 at front, -1 at back
-      const opacity = Math.max(0.35, (depthFactor + 1.2) / 2.2);
-      const scale = Math.max(0.82, (depthFactor + 2) / 3);
-
-      card.style.transform = `
-        rotateY(${baseAngle}deg) 
-        translateZ(${this.options.radius}px) 
-        rotateY(${dynamicBend}deg) 
-        skewY(${velocitySkew}deg) 
-        scale(${scale})
-      `;
-      card.style.opacity = opacity;
-
-      // Adjust specular sheen overlay
-      const sheen = card.querySelector('.carousel-card-sheen');
-      if (sheen) {
-        sheen.style.opacity = Math.max(0.1, (1 - absAngle / 90) * 0.7);
-      }
-    });
-
-    if (closestIndex !== this.activeIndex && !this.isDragging) {
-      this.activeIndex = closestIndex;
-      this.updateActiveCard(false);
-    }
-  }
-
-  updateActiveCard(immediate = false) {
-    this.cards.forEach((card, index) => {
-      if (index === this.activeIndex) {
+    this.cards.forEach((card, idx) => {
+      if (idx === activeIndex) {
         card.classList.add('card-active');
-        if (this.inspectorTitle) {
-          const title = card.querySelector('.carousel-card-title, .service-title')?.textContent || 'Selected Item';
-          const desc = card.querySelector('.carousel-card-desc, .service-desc')?.textContent || '';
-          const tag = card.querySelector('.carousel-card-tag, .service-duration')?.textContent || '';
-          const serviceId = card.dataset.serviceId || card.dataset.styleId || (index + 1);
-
-          this.inspectorTitle.textContent = title;
-          if (this.inspectorDesc) this.inspectorDesc.textContent = desc;
-          if (this.inspectorBadge) this.inspectorBadge.textContent = tag;
-          if (this.inspectorBtn) this.inspectorBtn.href = card.dataset.serviceId ? `booking.html?serviceId=${serviceId}` : `booking.html?hairstyleId=${serviceId}`;
-        }
       } else {
         card.classList.remove('card-active');
       }
     });
-  }
 
-  startPhysicsLoop() {
-    const loop = () => {
-      if (!this.isDragging) {
-        if (Math.abs(this.velocity) > 0.12) {
-          // Momentum free-spin deceleration
-          this.currentRotation += this.velocity;
-          this.velocity *= this.options.friction;
-          this.cardBend = this.velocity * 1.8;
+    if (this.dotsContainer) {
+      const dots = this.dotsContainer.querySelectorAll('.carousel-dot');
+      dots.forEach((dot, idx) => {
+        if (idx === activeIndex) {
+          dot.classList.add('active');
         } else {
-          // Snapping: smooth spring damping to nearest card facing front
-          const nearestStep = Math.round(this.currentRotation / this.angleStep);
-          const snapAngle = nearestStep * this.angleStep;
-          const diff = snapAngle - this.currentRotation;
-
-          this.currentRotation += diff * this.options.snapSpring;
-          this.velocity = 0;
-          this.cardBend *= 0.82; // spring back card flex
-
-          if (Math.abs(diff) < 0.05) {
-            this.currentRotation = snapAngle;
-            this.cardBend = 0;
-          }
+          dot.classList.remove('active');
         }
-        this.render();
-      }
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-  }
-
-  focusCard(index) {
-    const baseAngle = parseFloat(this.cards[index].dataset.baseAngle);
-    // Find shortest angular path to bring baseAngle + currentRotation to 0 (or multiple of 360)
-    const targetRelative = -baseAngle;
-    let delta = (targetRelative - (this.currentRotation % 360)) % 360;
-    if (delta > 180) delta -= 360;
-    if (delta < -180) delta += 360;
-
-    this.velocity = delta * 0.16;
-  }
-
-  rotateBy(stepCount) {
-    this.velocity += (-stepCount * this.angleStep) * 0.18;
+      });
+    }
   }
 
   bindEvents() {
-    // 1. Momentum Drag Events
-    this.container.addEventListener('pointerdown', (e) => {
-      this.isDragging = true;
-      this.container.classList.add('is-dragging');
-      this.dragStartX = e.clientX;
-      this.dragStartRotation = this.currentRotation;
+    // 1. Navigation Button Clicks
+    if (this.prevBtn) {
+      this.prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.scrollByStep(-1);
+      });
+    }
+
+    if (this.nextBtn) {
+      this.nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.scrollByStep(1);
+      });
+    }
+
+    // 2. Scroll Listener
+    let scrollTimeout;
+    this.viewport.addEventListener('scroll', () => {
+      this.updateControls();
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => this.updateControls(), 60);
+    }, { passive: true });
+
+    // 3. Pointer Drag Events (Mouse & Touch)
+    this.viewport.addEventListener('pointerdown', (e) => {
+      // Allow clicking on button without preventing interaction
+      this.isPointerDown = true;
+      this.isDragging = false;
+      this.startX = e.clientX;
+      this.scrollLeftStart = this.viewport.scrollLeft;
       this.lastX = e.clientX;
       this.lastTime = performance.now();
       this.velocity = 0;
     });
 
     window.addEventListener('pointermove', (e) => {
-      if (!this.isDragging) return;
-      const now = performance.now();
-      const dt = now - this.lastTime;
-      const dx = e.clientX - this.lastX;
+      if (!this.isPointerDown) return;
+      const dx = e.clientX - this.startX;
 
-      const totalDx = e.clientX - this.dragStartX;
-      this.currentRotation = this.dragStartRotation + (totalDx * this.options.dragSensitivity);
+      if (Math.abs(dx) > this.dragThreshold) {
+        if (!this.isDragging) {
+          this.isDragging = true;
+          this.viewport.classList.add('is-dragging');
+        }
+        this.viewport.scrollLeft = this.scrollLeftStart - dx;
 
-      if (dt > 0) {
-        // Instantaneous drag velocity
-        this.velocity = (dx / dt) * 12;
-        this.cardBend = Math.max(-22, Math.min(22, this.velocity * 2));
+        const now = performance.now();
+        const dt = now - this.lastTime;
+        if (dt > 0) {
+          this.velocity = (e.clientX - this.lastX) / dt;
+        }
+        this.lastX = e.clientX;
+        this.lastTime = now;
       }
-
-      this.lastX = e.clientX;
-      this.lastTime = now;
-      this.render();
     });
 
-    const endDrag = () => {
-      if (!this.isDragging) return;
-      this.isDragging = false;
-      this.container.classList.remove('is-dragging');
-      // Bound velocity to avoid runaway spinning
-      this.velocity = Math.max(-18, Math.min(18, this.velocity));
+    const finishDrag = (e) => {
+      if (!this.isPointerDown) return;
+      this.isPointerDown = false;
+
+      if (this.isDragging) {
+        this.viewport.classList.remove('is-dragging');
+
+        // Apply momentum scroll
+        if (Math.abs(this.velocity) > 0.3) {
+          const flingDistance = -this.velocity * 220;
+          this.viewport.scrollBy({
+            left: flingDistance,
+            behavior: 'smooth'
+          });
+        }
+
+        // Prevent click trigger if dragged
+        setTimeout(() => {
+          this.isDragging = false;
+        }, 50);
+      }
     };
 
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
 
-    // 2. Click to Focus on Cards
-    this.cards.forEach((card, index) => {
-      card.addEventListener('click', (e) => {
-        // If clicking the booking CTA button inside the card, allow normal navigation
-        if (e.target.closest('.carousel-card-btn, .service-btn, .btn')) return;
-        
-        // If it was just a tiny click (not a drag), focus that card!
-        if (Math.abs(this.velocity) < 1.5) {
-          this.focusCard(index);
-        }
-      });
-    });
+    // Suppress links/buttons if user was dragging
+    this.viewport.addEventListener('click', (e) => {
+      if (this.isDragging) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
 
-    // 3. Navigation Controls
-    if (this.prevBtn) {
-      this.prevBtn.addEventListener('click', () => this.rotateBy(-1));
-    }
-    if (this.nextBtn) {
-      this.nextBtn.addEventListener('click', () => this.rotateBy(1));
-    }
+    // 4. Mouse Wheel Horizontal Scroll
+    this.viewport.addEventListener('wheel', (e) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) > 5) {
+        e.preventDefault();
+        this.viewport.scrollBy({
+          left: delta > 0 ? 120 : -120,
+          behavior: 'smooth'
+        });
+      }
+    }, { passive: false });
 
-    // 4. Keyboard Arrow Navigation when viewport is focused or hovered
-    window.addEventListener('keydown', (e) => {
-      const rect = this.container.getBoundingClientRect();
-      const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-      if (!isVisible) return;
-
+    // 5. Keyboard Navigation (Left / Right Arrow Keys)
+    this.viewport.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') {
-        this.rotateBy(-1);
+        e.preventDefault();
+        this.scrollByStep(-1);
       } else if (e.key === 'ArrowRight') {
-        this.rotateBy(1);
+        e.preventDefault();
+        this.scrollByStep(1);
       }
     });
 
-    // 5. Responsive Resize
+    // Make viewport focusable via tab
+    this.viewport.setAttribute('tabindex', '0');
+
+    // 6. Window Resize
     window.addEventListener('resize', () => {
-      this.options.radius = window.innerWidth < 768 ? 320 : 440;
-      this.render();
+      this.updateControls();
     });
   }
 }
 
-// Auto-initialize on DOM ready
+// Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
-  const carouselEl = document.querySelector('.carousel-3d-viewport');
-  if (carouselEl) {
-    window.mainCircularCarousel = new CircularCarousel(carouselEl);
-  }
+  window.serviceCarousel = new ServiceScrollCarousel();
 });
