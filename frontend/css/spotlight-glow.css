@@ -110,236 +110,487 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. UPGRADED EXCLUSIVE MULTI-OFFER BANNER (Dynamic One-After-Another Rotator)
+   2. BILLBOARD PROMO BANNER CAROUSEL (Exact match to media_1791975134448.png)
+   - Category filter tabs at top ("★ For You", "✂ Haircuts", "🧔 Beard & Shave", etc.)
+   - Horizontal multi-card billboard cards with vibrant celebration gradients
+   - Hanging festive fairy lights & glowing lanterns across top edge
+   - Starburst "THE BIG GROOMING DAYS" seal badge
+   - Golden "NOW OR NEVER - Lowest prices ever" top ribbon pill
+   - Prominent large pricing ("Starts ₹249*", "From ₹149*")
+   - Bottom bank partner discount bar (Axis Bank, ICICI Bank, 10% Instant Discount*)
+   - 3D circular illuminated podium stage showcasing barber equipment & pomades
+   - Centered pagination dots & side scroll arrows
    -------------------------------------------------------------------------- */
-.offer-banner-vip {
+.bbd-offers-section {
   position: relative;
-  background-color: #FFFFFF;
-  border: 1px solid #D9D9D9;
-  border-radius: 8px;
-  padding: 30px 36px 24px;
-  margin: 32px 0 40px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  box-sizing: border-box;
-  overflow: hidden;
+  margin: 28px 0 44px;
+  overflow: visible;
+}
+
+/* Category Filter Bar (Top of image) */
+.bbd-category-nav {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #EBEBEB;
+  scrollbar-width: none;
 }
 
-.offer-slider-wrapper {
+.bbd-category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.bbd-cat-tab {
+  background: none;
+  border: none;
+  color: #555555;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.bbd-cat-tab:hover {
+  color: #000000;
+  background-color: #F5F5F5;
+}
+
+.bbd-cat-tab.active {
+  color: #000000;
+  background-color: #F0F0F0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.bbd-cat-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background-color: #1A56DB;
+  border-radius: 3px;
+}
+
+/* Carousel Outer Stage */
+.bbd-carousel-stage {
   position: relative;
   width: 100%;
-  z-index: 2;
 }
 
-.offer-slides-track {
-  position: relative;
+.bbd-cards-viewport {
   width: 100%;
-  min-height: 120px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 6px 4px 18px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* Individual Offer Slide */
-.offer-slide-item {
+.bbd-cards-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.bbd-cards-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+
+/* Individual Billboard Banner Card */
+.bbd-billboard-card {
+  flex: 0 0 660px;
+  width: 660px;
+  height: 310px;
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  isolation: isolate;
+  display: flex;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.bbd-billboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
+}
+
+/* Theme Gradients matching uploaded image */
+.bbd-theme-purple {
+  background: linear-gradient(135deg, #180047 0%, #3d00b8 40%, #7b1fa2 100%);
+}
+
+.bbd-theme-blue {
+  background: linear-gradient(135deg, #05163b 0%, #003db3 40%, #0088ff 100%);
+}
+
+.bbd-theme-crimson {
+  background: linear-gradient(135deg, #350012 0%, #82002e 40%, #c2185b 100%);
+}
+
+.bbd-theme-emerald {
+  background: linear-gradient(135deg, #002213 0%, #004d26 40%, #008f4c 100%);
+}
+
+/* Top Decorative Hanging Fairy Lights & Lanterns */
+.bbd-lanterns-glow {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.4, 1),
-              transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1),
-              visibility 0.4s ease;
+  right: 0;
+  height: 70px;
   pointer-events: none;
-}
-
-.offer-slide-item.active {
-  position: relative;
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.offer-slide-item .offer-left {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 760px;
-  position: relative;
   z-index: 2;
+  opacity: 0.95;
 }
 
-.offer-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #000000;
-  background-color: #F5F5F5;
-  border: 1px solid #D9D9D9;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  width: fit-content;
-}
-
-.offer-banner-vip h3 {
-  font-family: var(--font-family-heading, 'Inter', sans-serif);
-  font-size: 1.42rem;
-  font-weight: 800;
-  color: #000000;
-  margin: 2px 0 4px;
-  line-height: 1.25;
-}
-
-.offer-banner-vip p {
-  font-size: 0.93rem;
-  color: #444444;
-  line-height: 1.5;
-  margin: 0;
-}
-
-.offer-perks-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
-}
-
-.offer-perk-pill {
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #333333;
-  background-color: #FAFAFA;
-  border: 1px dashed #D9D9D9;
-  padding: 3px 10px;
-  border-radius: 4px;
-}
-
-.offer-slide-item .offer-right {
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2;
-}
-
-/* Multi-Offer Controls Bar */
-.offer-controls-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid #EEEEEE;
-  position: relative;
-  z-index: 2;
-}
-
-.offer-controls-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.offer-indicators-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.offer-dot-indicator {
-  width: 24px;
-  height: 4px;
-  border-radius: 2px;
-  background-color: #E0E0E0;
-  cursor: pointer;
-  transition: all 0.28s ease;
-  border: none;
-  padding: 0;
-}
-
-.offer-dot-indicator.active {
-  width: 44px;
-  background-color: #000000;
-}
-
-.offer-counter-pill {
-  font-family: monospace;
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #555555;
-  letter-spacing: 0.08em;
-}
-
-.offer-arrows-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.offer-arrow-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid #D9D9D9;
-  background-color: #FFFFFF;
-  color: #000000;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-  transition: all 0.18s ease;
-  user-select: none;
-}
-
-.offer-arrow-btn:hover {
-  background-color: #000000;
-  color: #FFFFFF;
-  border-color: #000000;
-}
-
-/* Luminous Bottom Progress Line */
-.offer-progress-track {
+/* City Skyline Silhouette Backdrop */
+.bbd-city-backdrop {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 100%;
-  height: 3px;
-  background-color: rgba(0, 0, 0, 0.06);
-  z-index: 5;
-  overflow: hidden;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent);
+  pointer-events: none;
+  z-index: 1;
 }
 
-.offer-progress-bar {
-  height: 100%;
-  width: 0%;
-  background-color: #000000;
-  transition: width 0.1s linear;
+/* Starburst Circular Seal Badge ("THE BIG GROOMING DAYS") */
+.bbd-seal-badge {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bbd-seal-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #FFD200;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.bbd-seal-ribbon {
+  position: absolute;
+  bottom: -4px;
+  background: #002366;
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #FFD200;
+  white-space: nowrap;
+}
+
+.bbd-seal-txt-sm {
+  font-size: 0.52rem;
+  font-weight: 900;
+  color: #002366;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.bbd-seal-txt-lg {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #002366;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+/* Top Golden Ribbon Pill ("NOW OR NEVER") */
+.bbd-gold-pill {
+  position: absolute;
+  top: 18px;
+  left: 110px;
+  background: linear-gradient(180deg, #FFF3A7 0%, #F5C544 50%, #E69D00 100%);
+  color: #3B1F00;
+  padding: 5px 16px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid #FFF8CC;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.bbd-gold-title {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3B1F00;
+}
+
+.bbd-gold-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4A2800;
+}
+
+/* Left Content Area */
+.bbd-content-left {
+  position: relative;
+  z-index: 3;
+  padding: 104px 0 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-width: 380px;
+}
+
+.bbd-service-title {
+  font-family: var(--font-family-heading, 'Inter', sans-serif);
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.22;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.bbd-price-highlight {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.02em;
+}
+
+.bbd-price-highlight span {
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.bbd-service-specs {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.35;
+  margin-bottom: 14px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Bottom Bank & Discount Strip (Matches uploaded image strip) */
+.bbd-bank-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  width: fit-content;
+}
+
+.bbd-bank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.bbd-bank-badge.axis {
+  background-color: #861F41;
+  color: #FFFFFF;
+}
+
+.bbd-bank-badge.icici {
+  background-color: #F37021;
+  color: #FFFFFF;
+}
+
+.bbd-bank-badge.razorpay {
+  background-color: #0C2340;
+  color: #FFFFFF;
+}
+
+.bbd-bank-discount-text {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+/* Right Side: 3D Illuminated Circular Podium & Product Showcase */
+.bbd-showcase-right {
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  width: 260px;
+  height: 270px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Elevated Circular Stage Podium */
+.bbd-stage-podium {
+  position: absolute;
+  bottom: 8px;
+  width: 240px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 215, 0, 0.45) 30%, #150035 80%);
+  border: 2px solid rgba(255, 215, 0, 0.85);
+  box-shadow: 
+    0 0 18px rgba(255, 215, 0, 0.6),
+    0 12px 28px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+/* Showcase Graphic on top of podium */
+.bbd-product-visual {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+  transition: transform 0.25s ease;
+}
+
+.bbd-billboard-card:hover .bbd-product-visual {
+  transform: scale(1.06) translateY(-4px);
+}
+
+/* Super Select Gold Badge */
+.bbd-super-badge {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: linear-gradient(135deg, #FFE873 0%, #F5C544 100%);
+  color: #381E00;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+}
+
+/* Navigation Arrows */
+.bbd-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #D9D9D9;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.bbd-arrow-btn:hover {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.bbd-prev {
+  left: -18px;
+}
+
+.bbd-next {
+  right: -18px;
+}
+
+/* Centered Pagination Dots (Matches bottom of image) */
+.bbd-pagination-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.bbd-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #D1D5DB;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.bbd-dot.active {
+  width: 22px;
+  border-radius: 4px;
+  background-color: #111827;
 }
 
 @media (max-width: 860px) {
-  .offer-banner-vip {
-    padding: 24px 20px 18px;
+  .bbd-billboard-card {
+    flex: 0 0 88vw;
+    width: 88vw;
+    height: 290px;
   }
-  .offer-slide-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
+  .bbd-prev {
+    left: 4px;
   }
-  .offer-slide-item .offer-right {
-    width: 100%;
+  .bbd-next {
+    right: 4px;
   }
-  .offer-slide-item .star-border-btn {
-    width: 100%;
+  .bbd-showcase-right {
+    width: 180px;
+    right: 8px;
+  }
+  .bbd-stage-podium {
+    width: 170px;
+  }
+  .bbd-service-title {
+    font-size: 1.2rem;
+  }
+  .bbd-price-highlight {
+    font-size: 1.4rem;
   }
 }
 

@@ -244,148 +244,146 @@
   }
 
   /* ==========================================================================
-     3. MULTIPLE OFFER ROTATOR ENGINE (ONE AFTER ANOTHER)
-     Cycles through multiple offers with progress bar, indicators & pause on hover
+     3. BBD BILLBOARD CAROUSEL ENGINE (Exact match to media_1791975134448.png)
+     Horizontal scrolling card track, category filter, snap tracking,
+     auto-scroll, and pagination dots
      ========================================================================== */
-  class MultipleOfferRotator {
+  class BbdBillboardCarouselEngine {
     constructor() {
-      this.wrapper = document.querySelector('.offer-slider-wrapper');
-      if (!this.wrapper) return;
+      this.viewport = document.querySelector('.bbd-cards-viewport');
+      if (!this.viewport) return;
 
-      this.slides = Array.from(this.wrapper.querySelectorAll('.offer-slide-item'));
-      if (this.slides.length <= 1) return;
+      this.cards = Array.from(this.viewport.querySelectorAll('.bbd-billboard-card'));
+      if (this.cards.length === 0) return;
 
-      this.dots = Array.from(document.querySelectorAll('.offer-dot-indicator'));
-      this.counter = document.querySelector('.offer-counter-pill');
-      this.progressBar = document.querySelector('.offer-progress-bar');
-      this.prevBtn = document.querySelector('.offer-arrow-prev');
-      this.nextBtn = document.querySelector('.offer-arrow-next');
+      this.prevBtn = document.querySelector('.bbd-prev');
+      this.nextBtn = document.querySelector('.bbd-next');
+      this.dots = Array.from(document.querySelectorAll('.bbd-dot'));
+      this.tabs = Array.from(document.querySelectorAll('.bbd-cat-tab'));
 
       this.currentIndex = 0;
-      this.duration = 5000; // 5 seconds per offer
-      this.progressInterval = null;
-      this.progress = 0;
+      this.autoScrollTimer = null;
       this.isPaused = false;
 
       this.init();
     }
 
     init() {
-      // Set initial slide
-      this.goToSlide(0);
-
-      // Bind controls
+      // Prev / Next button listeners
       if (this.prevBtn) {
         this.prevBtn.addEventListener('click', (e) => {
           e.preventDefault();
-          this.prev();
+          this.scrollPrev();
         });
       }
 
       if (this.nextBtn) {
         this.nextBtn.addEventListener('click', (e) => {
           e.preventDefault();
-          this.next();
+          this.scrollNext();
         });
       }
 
+      // Pagination dots click
       this.dots.forEach((dot, idx) => {
-        dot.addEventListener('click', (e) => {
-          e.preventDefault();
-          this.goToSlide(idx);
+        dot.addEventListener('click', () => {
+          this.scrollToIndex(idx);
         });
       });
 
-      // Pause on hover
-      const banner = this.wrapper.closest('.offer-banner-vip') || this.wrapper;
-      banner.addEventListener('mouseenter', () => {
-        this.isPaused = true;
+      // Category tab click
+      this.tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          this.tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          const filter = tab.dataset.filter || 'all';
+          this.handleFilter(filter);
+        });
       });
 
-      banner.addEventListener('mouseleave', () => {
+      // Track scroll position to update dots
+      this.viewport.addEventListener('scroll', () => {
+        this.updateActiveDotOnScroll();
+      }, { passive: true });
+
+      // Pause on hover
+      const stage = this.viewport.closest('.bbd-offers-section') || this.viewport;
+      stage.addEventListener('mouseenter', () => {
+        this.isPaused = true;
+      });
+      stage.addEventListener('mouseleave', () => {
         this.isPaused = false;
       });
 
-      this.startTimer();
+      // Auto scroll every 4.5 seconds
+      this.startAutoScroll();
     }
 
-    startTimer() {
-      this.clearTimers();
-      this.progress = 0;
-      const step = 50; // update progress every 50ms
-      const increment = (step / this.duration) * 100;
-
-      this.progressInterval = setInterval(() => {
+    startAutoScroll() {
+      this.autoScrollTimer = setInterval(() => {
         if (!this.isPaused) {
-          this.progress += increment;
-          if (this.progressBar) {
-            this.progressBar.style.width = `${Math.min(100, this.progress)}%`;
-          }
-
-          if (this.progress >= 100) {
-            this.next();
-          }
+          this.scrollNext();
         }
-      }, step);
+      }, 4500);
     }
 
-    clearTimers() {
-      if (this.progressInterval) {
-        clearInterval(this.progressInterval);
-        this.progressInterval = null;
-      }
-    }
+    updateActiveDotOnScroll() {
+      const scrollLeft = this.viewport.scrollLeft;
+      const cardWidth = this.cards[0] ? this.cards[0].offsetWidth + 20 : 680;
+      const activeIdx = Math.round(scrollLeft / cardWidth);
+      const boundedIdx = Math.max(0, Math.min(this.cards.length - 1, activeIdx));
 
-    goToSlide(index) {
-      if (index < 0) index = this.slides.length - 1;
-      if (index >= this.slides.length) index = 0;
-
-      this.currentIndex = index;
-
-      // Update slides
-      this.slides.forEach((slide, idx) => {
-        if (idx === index) {
-          slide.classList.add('active');
-        } else {
-          slide.classList.remove('active');
-        }
-      });
-
-      // Update dots
+      this.currentIndex = boundedIdx;
       this.dots.forEach((dot, idx) => {
-        if (idx === index) {
+        if (idx === boundedIdx) {
           dot.classList.add('active');
-          dot.setAttribute('aria-current', 'true');
         } else {
           dot.classList.remove('active');
-          dot.removeAttribute('aria-current');
         }
       });
-
-      // Update counter
-      if (this.counter) {
-        const currentStr = String(index + 1).padStart(2, '0');
-        const totalStr = String(this.slides.length).padStart(2, '0');
-        this.counter.textContent = `${currentStr} / ${totalStr}`;
-      }
-
-      // Re-register button with StarBorderEngine
-      if (window.starBorderEngine) {
-        const activeBtn = this.slides[index].querySelector('.star-border-btn');
-        if (activeBtn) {
-          window.starBorderEngine.registerButton(activeBtn);
-        }
-      }
-
-      this.startTimer();
     }
 
-    next() {
-      this.goToSlide(this.currentIndex + 1);
+    scrollToIndex(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= this.cards.length) idx = this.cards.length - 1;
+
+      this.currentIndex = idx;
+      const card = this.cards[idx];
+      if (card) {
+        this.viewport.scrollTo({
+          left: card.offsetLeft - this.viewport.offsetLeft,
+          behavior: 'smooth'
+        });
+      }
     }
 
-    prev() {
-      this.goToSlide(this.currentIndex - 1);
+    scrollNext() {
+      if (this.currentIndex >= this.cards.length - 1) {
+        this.scrollToIndex(0);
+      } else {
+        this.scrollToIndex(this.currentIndex + 1);
+      }
+    }
+
+    scrollPrev() {
+      if (this.currentIndex <= 0) {
+        this.scrollToIndex(this.cards.length - 1);
+      } else {
+        this.scrollToIndex(this.currentIndex - 1);
+      }
+    }
+
+    handleFilter(category) {
+      if (category === 'all') {
+        this.scrollToIndex(0);
+        return;
+      }
+
+      const matchIdx = this.cards.findIndex(card => card.dataset.category === category);
+      if (matchIdx !== -1) {
+        this.scrollToIndex(matchIdx);
+      }
     }
   }
 
@@ -393,6 +391,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     window.spotlightManager = new SpotlightGlowManager();
     window.starBorderEngine = new StarBorderEngine();
-    window.offerRotator = new MultipleOfferRotator();
+    window.bbdCarousel = new BbdBillboardCarouselEngine();
   });
 })();
