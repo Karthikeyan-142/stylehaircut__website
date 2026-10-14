@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | StyleCut by Scissors</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+        <div class="brand-text">
+          <span class="brand-name">StyleCut</span>
+          <span class="brand-sub">Admin Console</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">Public Site</a>
+        <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:24px;">
+    <div class="container">
+      <!-- Admin Header -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <div>
+          <h2>Salon Administration &amp; Operations</h2>
+          <p style="font-size:0.9rem;">Real-time booking oversight, payment reconciliation, catalog, and WhatsApp logs.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="loadDashboardData()">↻ Refresh Data</button>
+      </div>
+
+      <!-- KPI Statistics Grid -->
+      <div id="adminStatsGrid" class="admin-stats-grid">
+        <!-- Rendered dynamically by admin.js -->
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="wizard-steps" style="margin-bottom:20px;">
+        <button class="admin-tab-btn filter-btn active" data-target="tabBookings">Appointments</button>
+        <button class="admin-tab-btn filter-btn" data-target="tabServices">Services &amp; Pricing</button>
+        <button class="admin-tab-btn filter-btn" data-target="tabHairstyles">Hairstyles Catalog</button>
+        <button class="admin-tab-btn filter-btn" data-target="tabBarbers">Barbers &amp; Schedules</button>
+        <button class="admin-tab-btn filter-btn" data-target="tabPayments">Payments &amp; Refunds</button>
+        <button class="admin-tab-btn filter-btn" data-target="tabNotifications">WhatsApp Logs</button>
+      </div>
+
+      <!-- Tab 1: Bookings Management -->
+      <div id="tabBookings" class="admin-tab-pane">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking Ref</th>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Barber</th>
+                <th>Date &amp; Time</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Services Management -->
+      <div id="tabServices" class="admin-tab-pane" style="display:none;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Service Name</th>
+                <th>Current Price</th>
+                <th>Duration</th>
+                <th>Catalog Status</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="adminServicesTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Hairstyles Management -->
+      <div id="tabHairstyles" class="admin-tab-pane" style="display:none;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Hairstyle Name</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="adminHairstylesTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 4: Barbers Management -->
+      <div id="tabBarbers" class="admin-tab-pane" style="display:none;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Barber Name</th>
+                <th>Experience</th>
+                <th>Working Hours</th>
+                <th>Status</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="adminBarbersTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 5: Payments & Refunds -->
+      <div id="tabPayments" class="admin-tab-pane" style="display:none;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking Ref</th>
+                <th>Razorpay Payment ID</th>
+                <th>Amount</th>
+                <th>Payment Status</th>
+                <th>Signature Verified</th>
+                <th>Refund Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminPaymentsTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 6: WhatsApp Notification Logs -->
+      <div id="tabNotifications" class="admin-tab-pane" style="display:none;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Event Type</th>
+                <th>Booking Ref</th>
+                <th>Recipient Phone</th>
+                <th>Delivery Status</th>
+                <th>Provider Msg ID</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminNotificationsTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 StyleCut by Scissors - Internal Administration Console</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

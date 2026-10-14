@@ -1,0 +1,13 @@
+# Maven build output
+backend/target/
+*.class
+
+# Log files
+*.log
+
+# Environment secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

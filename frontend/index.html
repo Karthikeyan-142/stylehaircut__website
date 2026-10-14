@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleCut by Scissors | Premium Men's Haircut &amp; Barbershop</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+      <div class="top-bar-info">
+        <span>📍 104 Heritage Avenue, MG Road, Bangalore</span>
+        <span>🕒 Mon - Sun: 09:00 AM - 09:00 PM</span>
+      </div>
+      <div>
+        <span>📞 Inquiries &amp; WhatsApp: +91 98765 43210</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo" aria-label="StyleCut Home">
+        <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+        <div class="brand-text">
+          <span class="brand-name">StyleCut</span>
+          <span class="brand-sub">By Scissors</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="hairstyles.html" class="nav-link">Hairstyles</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="barbers.html" class="nav-link">Barbers</a></li>
+          <li><a href="contact.html" class="nav-link">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-auth-state">
+          <!-- Populated dynamically by app.js -->
+        </div>
+        <button class="hamburger" aria-label="Toggle Navigation Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu" role="dialog" aria-modal="true">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="hairstyles.html" class="nav-link">Hairstyles</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="barbers.html" class="nav-link">Barbers</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-tagline">Look Good. Feel Good.</span>
+          <h1 class="hero-title">Your Style,<br>Our Passion.</h1>
+          <p class="hero-desc">
+            Discover your perfect haircut with professional barbers and personalized styling. Masterful scissor craft, razor skin fades, and bespoke grooming rituals designed exclusively for modern gentlemen.
+          </p>
+          <div class="hero-cta">
+            <a href="booking.html" class="btn btn-primary btn-lg">Book Now</a>
+            <a href="hairstyles.html" class="btn btn-secondary btn-lg">Explore Hairstyles</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-visual-inner">
+            <img src="assets/images/hero-haircut.svg" alt="Master Haircut Grooming Profile">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offer Banner -->
+    <div class="container">
+      <div class="offer-banner">
+        <div class="offer-content">
+          <h3>Exclusive Online Booking Offer</h3>
+          <p>Book any Premium Haircut or Haircut &amp; Beard Combo online to receive a complimentary clarifying scalp cleanse &amp; style consultation.</p>
+        </div>
+        <a href="booking.html" class="btn btn-primary">Claim Offer</a>
+      </div>
+    </div>
+
+    <!-- Featured Services Section -->
+    <section class="section section-secondary">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tagline">Craftsmanship &amp; Precision</span>
+          <h2 class="section-title">Featured Services</h2>
+          <p class="section-subtitle">Every service includes a personalized face-shape consultation, scalp wash, and precision monochrome finishing.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="service-card">
+            <div class="service-header">
+              <h3 class="service-title">Regular Haircut</h3>
+              <span class="service-price">₹150</span>
+            </div>
+            <span class="service-duration">⏱ 30 Minutes</span>
+            <p class="service-desc">Classic scissor work, clipper graduation, clean neckline shave, and styling product finish.</p>
+            <a href="booking.html?serviceId=1" class="btn btn-primary btn-sm">Book Service</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-header">
+              <h3 class="service-title">Premium Haircut</h3>
+              <span class="service-price">₹250</span>
+            </div>
+            <span class="service-duration">⏱ 45 Minutes</span>
+            <p class="service-desc">Precision skin fade or tailored scissor cut, invigorating shampoo massage, hot towel treatment, and beard edge.</p>
+            <a href="booking.html?serviceId=2" class="btn btn-primary btn-sm">Book Service</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-header">
+              <h3 class="service-title">Haircut &amp; Beard Combo</h3>
+              <span class="service-price">₹350</span>
+            </div>
+            <span class="service-duration">⏱ 60 Minutes</span>
+            <p class="service-desc">Complete signature haircut paired with beard sculpt, straight razor contouring, hot oil treatment, and styling.</p>
+            <a href="booking.html?serviceId=3" class="btn btn-primary btn-sm">Book Service</a>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:32px;">
+          <a href="services.html" class="btn btn-outline">View All Services &amp; Pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Haircut Styles -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tagline">The Lookbook</span>
+          <h2 class="section-title">Popular Haircuts</h2>
+          <p class="section-subtitle">Explore 15 curated styles crafted with exacting geometric fades and natural texture profiles.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="hairstyle-card">
+            <div class="hairstyle-img-wrap">
+              <img src="assets/images/low-fade.svg" alt="Low Fade Haircut" class="hairstyle-img">
+              <span class="hairstyle-tag">Fade Styles</span>
+            </div>
+            <div class="hairstyle-body">
+              <h3 class="hairstyle-title">Low Fade</h3>
+              <p class="hairstyle-desc">Subtle taper starting just above the ears and neckline for an understated modern finish.</p>
+              <div class="hairstyle-actions">
+                <a href="hairstyles.html" class="btn btn-outline btn-sm">Details</a>
+                <a href="booking.html?hairstyleId=1" class="btn btn-primary btn-sm">Select Style</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hairstyle-card">
+            <div class="hairstyle-img-wrap">
+              <img src="assets/images/skin-fade.svg" alt="Skin Fade Haircut" class="hairstyle-img">
+              <span class="hairstyle-tag">Fade Styles</span>
+            </div>
+            <div class="hairstyle-body">
+              <h3 class="hairstyle-title">Skin Fade</h3>
+              <p class="hairstyle-desc">Razor precision cut down to the bare skin on temples with seamless gradient blending.</p>
+              <div class="hairstyle-actions">
+                <a href="hairstyles.html" class="btn btn-outline btn-sm">Details</a>
+                <a href="booking.html?hairstyleId=4" class="btn btn-primary btn-sm">Select Style</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hairstyle-card">
+            <div class="hairstyle-img-wrap">
+              <img src="assets/images/textured-crop.svg" alt="Textured Crop Haircut" class="hairstyle-img">
+              <span class="hairstyle-tag">Short Hair</span>
+            </div>
+            <div class="hairstyle-body">
+              <h3 class="hairstyle-title">Textured Crop</h3>
+              <p class="hairstyle-desc">Short layered top with natural movement, blunt fringe, and tight faded side contours.</p>
+              <div class="hairstyle-actions">
+                <a href="hairstyles.html" class="btn btn-outline btn-sm">Details</a>
+                <a href="booking.html?hairstyleId=5" class="btn btn-primary btn-sm">Select Style</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:32px;">
+          <a href="hairstyles.html" class="btn btn-outline">Explore Full 15 Styles Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Master Barbers Preview -->
+    <section class="section section-secondary">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tagline">Artisans of the Blade</span>
+          <h2 class="section-title">Meet Our Barbers</h2>
+          <p class="section-subtitle">Our barbers bring decades of collective scissor mastery and line-up craftsmanship.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="barber-card">
+            <div class="barber-photo-wrap">
+              <img src="assets/images/barber-arjun.svg" alt="Arjun Sharma" class="barber-photo">
+            </div>
+            <div class="barber-info">
+              <h3 class="barber-name">Arjun Sharma</h3>
+              <span class="barber-exp">Master Barber • 12 Years Experience</span>
+              <p class="barber-specialties">Specialist in surgical razor fades, classic beard sculpts, and executive scissor trims.</p>
+              <div class="barber-hours">Available: 09:00 AM - 06:00 PM</div>
+              <a href="booking.html?barberId=1" class="btn btn-primary btn-sm">Book with Arjun</a>
+            </div>
+          </div>
+
+          <div class="barber-card">
+            <div class="barber-photo-wrap">
+              <img src="assets/images/barber-marcus.svg" alt="Marcus Ray" class="barber-photo">
+            </div>
+            <div class="barber-info">
+              <h3 class="barber-name">Marcus Ray</h3>
+              <span class="barber-exp">Senior Stylist • 8 Years Experience</span>
+              <p class="barber-specialties">Master of modern textured quiffs, pompadours, and European scissors taper.</p>
+              <div class="barber-hours">Available: 10:00 AM - 07:00 PM</div>
+              <a href="booking.html?barberId=2" class="btn btn-primary btn-sm">Book with Marcus</a>
+            </div>
+          </div>
+
+          <div class="barber-card">
+            <div class="barber-photo-wrap">
+              <img src="assets/images/barber-dev.svg" alt="Dev Patel" class="barber-photo">
+            </div>
+            <div class="barber-info">
+              <h3 class="barber-name">Dev Patel</h3>
+              <span class="barber-exp">Fade Specialist • 6 Years Experience</span>
+              <p class="barber-specialties">High-contrast skin fades, razor edge work, drop tapers, and hair tattoo designs.</p>
+              <div class="barber-hours">Available: 11:00 AM - 08:00 PM</div>
+              <a href="booking.html?barberId=3" class="btn btn-primary btn-sm">Book with Dev</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tagline">Client Testimonials</span>
+          <h2 class="section-title">Verified Customer Reviews</h2>
+          <p class="section-subtitle">Real experiences from gentlemen who trust Scissors for their signature look.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="review-card">
+            <p class="review-text">"The skin fade with Arjun is on another level. The line-up is immaculate and booking online took 30 seconds. Seamless Razorpay checkout."</p>
+            <div class="review-author">
+              <div class="review-avatar">VK</div>
+              <div class="review-meta">
+                <h5>Vikram Krishnan</h5>
+                <span>Verified Client • Regular Guest</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-text">"Loved getting my WhatsApp confirmation with the exact appointment breakdown and barber details. Scissors Barbershop is the most professional salon in town."</p>
+            <div class="review-author">
+              <div class="review-avatar">RN</div>
+              <div class="review-meta">
+                <h5>Rahul Nair</h5>
+                <span>Verified Client • Mid Fade</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <p class="review-text">"Clean monochrome vibe, spotlessly hygienic chairs, and Marcus nailed the textured crop I showed in the gallery. Absolutely top-tier."</p>
+            <div class="review-author">
+              <div class="review-avatar">AS</div>
+              <div class="review-meta">
+                <h5>Aditya Sengupta</h5>
+                <span>Verified Client • Textured Crop</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+            <div class="brand-text">
+              <span class="brand-name">StyleCut</span>
+              <span class="brand-sub">By Scissors</span>
+            </div>
+          </a>
+          <p>Precision haircutting, skin fades, and artisanal grooming crafted exclusively for men who value excellence.</p>
+          <div style="font-size:0.85rem; font-weight:700;">Look Good. Feel Good.</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hairstyles.html">Hairstyles Gallery</a></li>
+            <li><a href="services.html">Services &amp; Pricing</a></li>
+            <li><a href="barbers.html">Barber Profiles</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Salon Hours</h4>
+          <ul class="footer-hours-list">
+            <li class="footer-hours-row"><span>Monday - Friday</span><strong>09:00 - 21:00</strong></li>
+            <li class="footer-hours-row"><span>Saturday</span><strong>08:30 - 21:30</strong></li>
+            <li class="footer-hours-row"><span>Sunday</span><strong>09:00 - 20:00</strong></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Location &amp; Contact</h4>
+          <p style="font-size:0.85rem; margin-bottom:8px;">104 Heritage Avenue, MG Road, Bangalore 560001</p>
+          <p style="font-size:0.85rem; margin-bottom:12px;">Email: contact@scissorsbarbers.in</p>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="width:100%;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 StyleCut by Scissors. All Rights Reserved.</div>
+        <div class="footer-legal-links">
+          <a href="contact.html">Privacy Policy</a>
+          <span>•</span>
+          <a href="contact.html">Terms of Service</a>
+          <span>•</span>
+          <a href="contact.html">Salon Policies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

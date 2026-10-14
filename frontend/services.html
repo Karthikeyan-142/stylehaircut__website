@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services &amp; Pricing | StyleCut by Scissors</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+        <div class="brand-text">
+          <span class="brand-name">StyleCut</span>
+          <span class="brand-sub">By Scissors</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="hairstyles.html" class="nav-link">Hairstyles</a></li>
+          <li><a href="services.html" class="nav-link active">Services</a></li>
+          <li><a href="barbers.html" class="nav-link">Barbers</a></li>
+          <li><a href="contact.html" class="nav-link">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-auth-state"></div>
+        <button class="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="hairstyles.html" class="nav-link">Hairstyles</a>
+    <a href="services.html" class="nav-link active">Services</a>
+    <a href="barbers.html" class="nav-link">Barbers</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+    <a href="booking.html" class="btn btn-primary">Book Appointment</a>
+  </div>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tagline">Artisanal Grooming Menu</span>
+        <h1 class="section-title">Salon Services &amp; Transparent Pricing</h1>
+        <p class="section-subtitle">
+          Prices are retrieved authoritatively from our backend salon database. No hidden charges or surprise extras.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="service-card">
+          <div class="service-header">
+            <h3 class="service-title">Regular Haircut</h3>
+            <span class="service-price">₹150</span>
+          </div>
+          <span class="service-duration">⏱ 30 Minutes</span>
+          <p class="service-desc">Classic scissor work, clipper graduation, clean neckline shave, and styling product finish.</p>
+          <a href="booking.html?serviceId=1" class="btn btn-primary btn-sm">Book Service</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-header">
+            <h3 class="service-title">Premium Haircut</h3>
+            <span class="service-price">₹250</span>
+          </div>
+          <span class="service-duration">⏱ 45 Minutes</span>
+          <p class="service-desc">Precision skin fade or tailored scissor cut, invigorating shampoo massage, hot towel treatment, and beard edge.</p>
+          <a href="booking.html?serviceId=2" class="btn btn-primary btn-sm">Book Service</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-header">
+            <h3 class="service-title">Haircut &amp; Beard Combo</h3>
+            <span class="service-price">₹350</span>
+          </div>
+          <span class="service-duration">⏱ 60 Minutes</span>
+          <p class="service-desc">Complete signature haircut paired with beard sculpt, straight razor contouring, hot oil treatment, and styling.</p>
+          <a href="booking.html?serviceId=3" class="btn btn-primary btn-sm">Book Service</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-header">
+            <h3 class="service-title">Beard Trim</h3>
+            <span class="service-price">₹100</span>
+          </div>
+          <span class="service-duration">⏱ 20 Minutes</span>
+          <p class="service-desc">Precision beard shaping, neckline definition, razor line cleanup, and beard oil nourishment.</p>
+          <a href="booking.html?serviceId=4" class="btn btn-primary btn-sm">Book Service</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-header">
+            <h3 class="service-title">Hair Wash &amp; Styling</h3>
+            <span class="service-price">₹150</span>
+          </div>
+          <span class="service-duration">⏱ 30 Minutes</span>
+          <p class="service-desc">Deep scalp scrub shampoo, conditioning rinse, blow-dry styling, and premium matte clay finish.</p>
+          <a href="booking.html?serviceId=5" class="btn btn-primary btn-sm">Book Service</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-header">
+            <h3 class="service-title">Hair Coloring</h3>
+            <span class="service-price">₹500</span>
+          </div>
+          <span class="service-duration">⏱ 60 Minutes</span>
+          <p class="service-desc">Natural grey blending, solid jet black monochrome tone, or subtle custom highlights using organic ammonia-free dye.</p>
+          <a href="booking.html?serviceId=6" class="btn btn-primary btn-sm">Book Service</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
+        <div class="footer-legal-links">
+          <a href="hairstyles.html">Hairstyles</a>
+          <span>•</span>
+          <a href="booking.html">Book Appointment</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

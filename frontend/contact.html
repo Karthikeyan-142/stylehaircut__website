@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Location | StyleCut by Scissors</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+        <div class="brand-text">
+          <span class="brand-name">StyleCut</span>
+          <span class="brand-sub">By Scissors</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="hairstyles.html" class="nav-link">Hairstyles</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="barbers.html" class="nav-link">Barbers</a></li>
+          <li><a href="contact.html" class="nav-link active">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-auth-state"></div>
+        <button class="hamburger">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tagline">Find Us &amp; Say Hello</span>
+        <h1 class="section-title">Visit Scissors Barbershop</h1>
+        <p class="section-subtitle">Located in the heart of the city, designed for comfort, sharp lines, and unmatched grooming standards.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 40px;">
+        <!-- Contact Details -->
+        <div>
+          <h3>Salon Information</h3>
+          <div style="margin: 20px 0; display:flex; flex-direction:column; gap:16px;">
+            <div style="border-left:3px solid #000; padding-left:12px;">
+              <strong>Address:</strong>
+              <p>104 Heritage Avenue, MG Road, Bangalore, Karnataka 560001, India</p>
+            </div>
+            <div style="border-left:3px solid #000; padding-left:12px;">
+              <strong>Telephone:</strong>
+              <p>+91 98765 43210 / 080 2345 6789</p>
+            </div>
+            <div style="border-left:3px solid #000; padding-left:12px;">
+              <strong>Email:</strong>
+              <p>contact@scissorsbarbers.in</p>
+            </div>
+            <div style="border-left:3px solid #000; padding-left:12px;">
+              <strong>Business Hours:</strong>
+              <p>Monday - Sunday: 09:00 AM - 09:00 PM (IST)</p>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <a href="https://wa.me/919876543210?text=Hello%20Scissors%20Barbershop!%20I%20have%20an%20inquiry%20regarding%20StyleCut%20services." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
+              💬 Instant WhatsApp Chat
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div style="border:1px solid var(--color-border); padding:32px; background:#FFFFFF;">
+          <h3 style="margin-bottom:16px;">Send Us an Inquiry</h3>
+          <form id="contactForm">
+            <div class="form-group">
+              <label class="form-label" for="cName">Your Name</label>
+              <input type="text" id="cName" class="form-control" placeholder="Rohan Sharma" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cPhone">Mobile Number</label>
+              <input type="tel" id="cPhone" class="form-control" placeholder="+91 9876543210" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cMessage">Message / Questions</label>
+              <textarea id="cMessage" class="form-control" placeholder="Inquire about custom styling, wedding grooming packages, or special requests..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
