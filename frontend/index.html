@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/split-text.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
+  <link rel="stylesheet" href="css/circular-carousel.css">
 </head>
 <body>
 
@@ -135,7 +136,7 @@
             <a href="booking.html?serviceId=2" class="btn btn-primary btn-sm">Book Service</a>
           </div>
 
-          <div class="service-card">
+          <div class="service-card service-card-featured">
             <div class="service-header">
               <h3 class="service-title">Haircut &amp; Beard Combo</h3>
               <span class="service-price">₹350</span>
@@ -152,64 +153,231 @@
       </div>
     </section>
 
-    <!-- Popular Haircut Styles -->
-    <section class="section">
+    <!-- Popular Haircut Styles: 3D Circular Carousel -->
+    <section class="section circular-carousel-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tagline">The Lookbook</span>
-          <h2 class="section-title">Popular Haircuts</h2>
-          <p class="section-subtitle">Explore 15 curated styles crafted with exacting geometric fades and natural texture profiles.</p>
+          <span class="section-tagline">Interactive 3D Experience</span>
+          <h2 class="section-title">Popular Haircuts Lookbook</h2>
+          <p class="section-subtitle">A 3D ring of haircut profiles with bendable cards, momentum drag, snapping and click to focus.</p>
         </div>
 
-        <div class="cards-grid">
-          <div class="hairstyle-card">
-            <div class="hairstyle-img-wrap">
-              <img src="assets/images/low-fade.svg" alt="Low Fade Haircut" class="hairstyle-img">
-              <span class="hairstyle-tag">Fade Styles</span>
-            </div>
-            <div class="hairstyle-body">
-              <h3 class="hairstyle-title">Low Fade</h3>
-              <p class="hairstyle-desc">Subtle taper starting just above the ears and neckline for an understated modern finish.</p>
-              <div class="hairstyle-actions">
-                <a href="hairstyles.html" class="btn btn-outline btn-sm">Details</a>
-                <a href="booking.html?hairstyleId=1" class="btn btn-primary btn-sm">Select Style</a>
+        <div class="circular-carousel-wrapper">
+          <!-- 3D Stage Viewport -->
+          <div class="carousel-3d-viewport" aria-label="3D Haircut Carousel">
+            <div class="carousel-3d-ring">
+
+              <!-- Card 1: Low Fade -->
+              <div class="carousel-3d-card" data-style-id="1">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/low-fade.svg" alt="Low Fade Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Fade Styles</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Low Fade</h3>
+                  <p class="carousel-card-desc">Subtle taper starting just above the ears and neckline for an understated modern finish.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 30 MIN</span>
+                    <span>₹150</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=1" class="carousel-card-btn">Book Style</a>
+                </div>
               </div>
+
+              <!-- Card 2: Mid Fade -->
+              <div class="carousel-3d-card" data-style-id="2">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/mid-fade.svg" alt="Mid Fade Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Fade Styles</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Mid Fade</h3>
+                  <p class="carousel-card-desc">Balanced fade starting midway up the head, providing versatile styling with contrast.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 35 MIN</span>
+                    <span>₹200</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=2" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 3: High Fade -->
+              <div class="carousel-3d-card" data-style-id="3">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/high-fade.svg" alt="High Fade Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Fade Styles</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">High Fade</h3>
+                  <p class="carousel-card-desc">Striking high-contrast taper beginning near the crown with clean precision graduation.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 35 MIN</span>
+                    <span>₹200</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=3" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 4: Skin Fade -->
+              <div class="carousel-3d-card" data-style-id="4">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/skin-fade.svg" alt="Skin Fade Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Fade Styles</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Skin Fade</h3>
+                  <p class="carousel-card-desc">Razor precision cut down to the bare skin on temples with seamless gradient blending.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 40 MIN</span>
+                    <span>₹250</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=4" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 5: Textured Crop -->
+              <div class="carousel-3d-card" data-style-id="5">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/textured-crop.svg" alt="Textured Crop Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Short Hair</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Textured Crop</h3>
+                  <p class="carousel-card-desc">Short layered top with natural movement, blunt fringe, and tight faded side contours.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 35 MIN</span>
+                    <span>₹220</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=5" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 6: Crew Cut -->
+              <div class="carousel-3d-card" data-style-id="6">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/crew-cut.svg" alt="Crew Cut Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Short Hair</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Crew Cut</h3>
+                  <p class="carousel-card-desc">Timeless athletic cut cropped short on top and tapered neatly on sides and neckline.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 30 MIN</span>
+                    <span>₹180</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=6" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 7: Undercut -->
+              <div class="carousel-3d-card" data-style-id="7">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/undercut.svg" alt="Undercut Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Classic Styles</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Undercut</h3>
+                  <p class="carousel-card-desc">Bold disconnected style featuring length on top with sharply clipped sides and back.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 40 MIN</span>
+                    <span>₹250</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=7" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 8: Modern Quiff -->
+              <div class="carousel-3d-card" data-style-id="8">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/modern-quiff.svg" alt="Modern Quiff Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Medium Hair</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Modern Quiff</h3>
+                  <p class="carousel-card-desc">Voluminous upward brushed styling with natural texture and structured taper graduation.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 45 MIN</span>
+                    <span>₹280</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=8" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 9: Pompadour -->
+              <div class="carousel-3d-card" data-style-id="9">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/pompadour.svg" alt="Pompadour Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Classic Styles</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Pompadour</h3>
+                  <p class="carousel-card-desc">Iconic sculpted volume rolled back smoothly from forehead with precision barbering.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 45 MIN</span>
+                    <span>₹300</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=9" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
+              <!-- Card 10: Buzz Cut -->
+              <div class="carousel-3d-card" data-style-id="10">
+                <div class="carousel-card-img-wrap">
+                  <img src="assets/images/buzz-cut.svg" alt="Buzz Cut Haircut" class="carousel-card-img">
+                  <span class="carousel-card-tag">Short Hair</span>
+                  <div class="carousel-card-sheen"></div>
+                </div>
+                <div class="carousel-card-body">
+                  <h3 class="carousel-card-title">Buzz Cut</h3>
+                  <p class="carousel-card-desc">Ultra-clean uniform length clipped close to scalp with razor lineup at edges.</p>
+                  <div class="carousel-card-meta">
+                    <span>⏱ 20 MIN</span>
+                    <span>₹150</span>
+                  </div>
+                  <a href="booking.html?hairstyleId=10" class="carousel-card-btn">Book Style</a>
+                </div>
+              </div>
+
             </div>
           </div>
 
-          <div class="hairstyle-card">
-            <div class="hairstyle-img-wrap">
-              <img src="assets/images/skin-fade.svg" alt="Skin Fade Haircut" class="hairstyle-img">
-              <span class="hairstyle-tag">Fade Styles</span>
+          <!-- Carousel Controls -->
+          <div class="carousel-3d-controls">
+            <div class="carousel-drag-hint">
+              <span>↔ Drag to spin</span>
+              <span>•</span>
+              <span>Click card to focus</span>
             </div>
-            <div class="hairstyle-body">
-              <h3 class="hairstyle-title">Skin Fade</h3>
-              <p class="hairstyle-desc">Razor precision cut down to the bare skin on temples with seamless gradient blending.</p>
-              <div class="hairstyle-actions">
-                <a href="hairstyles.html" class="btn btn-outline btn-sm">Details</a>
-                <a href="booking.html?hairstyleId=4" class="btn btn-primary btn-sm">Select Style</a>
-              </div>
+            <div class="carousel-nav-buttons">
+              <button class="carousel-nav-btn carousel-btn-prev" aria-label="Previous Haircut">←</button>
+              <button class="carousel-nav-btn carousel-btn-next" aria-label="Next Haircut">→</button>
             </div>
           </div>
 
-          <div class="hairstyle-card">
-            <div class="hairstyle-img-wrap">
-              <img src="assets/images/textured-crop.svg" alt="Textured Crop Haircut" class="hairstyle-img">
-              <span class="hairstyle-tag">Short Hair</span>
-            </div>
-            <div class="hairstyle-body">
-              <h3 class="hairstyle-title">Textured Crop</h3>
-              <p class="hairstyle-desc">Short layered top with natural movement, blunt fringe, and tight faded side contours.</p>
-              <div class="hairstyle-actions">
-                <a href="hairstyles.html" class="btn btn-outline btn-sm">Details</a>
-                <a href="booking.html?hairstyleId=5" class="btn btn-primary btn-sm">Select Style</a>
+          <!-- Live Focused Style Inspector Card -->
+          <div class="carousel-focus-inspector">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+                <h3 class="focus-inspector-title">Skin Fade</h3>
+                <span class="focus-inspector-badge">Fade Styles</span>
               </div>
+              <p class="focus-inspector-desc">Razor precision cut down to the bare skin on temples with seamless gradient blending.</p>
+            </div>
+            <div class="focus-inspector-actions">
+              <a href="booking.html?hairstyleId=4" class="btn btn-primary btn-sm focus-inspector-btn">Book This Hairstyle</a>
+              <a href="hairstyles.html" class="btn btn-outline btn-sm">Full Gallery</a>
             </div>
           </div>
-        </div>
 
-        <div style="text-align:center; margin-top:32px;">
-          <a href="hairstyles.html" class="btn btn-outline">Explore Full 15 Styles Gallery</a>
         </div>
       </div>
     </section>
@@ -377,5 +545,6 @@
   <script src="js/app.js"></script>
   <script src="js/split-text.js"></script>
   <script src="js/gooey-nav.js"></script>
+  <script src="js/circular-carousel.js"></script>
 </body>
 </html>

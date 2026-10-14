@@ -10,8 +10,6 @@ class GooeyNav {
     if (!this.nav) return;
 
     this.options = {
-      dropletCount: options.dropletCount || 3,
-      pillColor: options.pillColor || '#000000',
       activeClass: options.activeClass || 'active',
       ...options
     };
@@ -21,6 +19,7 @@ class GooeyNav {
 
     this.activeItem = this.findActiveItem();
     this.currentPosition = null;
+    this.isFlowing = false;
 
     this.initFilter();
     this.initDOM();
@@ -53,18 +52,18 @@ class GooeyNav {
     if (!document.getElementById('gooey-svg-filter')) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.id = 'gooey-svg-filter';
-      svg.setAttribute('style', 'position: absolute; width: 0; height: 0; pointer-events: none; overflow: hidden;');
+      // Use fixed offscreen container with explicit width/height to guarantee Chromium GPU filter compilation
+      svg.setAttribute('style', 'position: fixed; top: -9999px; left: -9999px; width: 100px; height: 100px; pointer-events: none;');
       svg.setAttribute('aria-hidden', 'true');
       svg.innerHTML = `
         <defs>
-          <filter id="gooey-nav-filter" x="-30%" y="-40%" width="160%" height="180%" color-interpolation-filters="sRGB">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
+          <filter id="gooey-nav-filter" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
             <feColorMatrix in="blur" mode="matrix" values="
               1 0 0 0 0  
               0 1 0 0 0  
               0 0 1 0 0  
-              0 0 0 24 -9.5" result="goo" />
-            <feBlend in="SourceGraphic" in2="goo" />
+              0 0 0 28 -11" result="goo" />
           </filter>
         </defs>
       `;
@@ -83,14 +82,18 @@ class GooeyNav {
     this.pill.className = 'gooey-pill';
     this.track.appendChild(this.pill);
 
-    // Satellites / breakaway droplets that detach during transit
-    this.droplets = [];
-    for (let i = 0; i < this.options.dropletCount; i++) {
-      const drop = document.createElement('div');
-      drop.className = `gooey-droplet gooey-droplet-${i + 1}`;
-      this.track.appendChild(drop);
-      this.droplets.push(drop);
-    }
+    // Satellites / breakaway droplets
+    this.leadDrop = document.createElement('div');
+    this.leadDrop.className = 'gooey-droplet gooey-droplet-lead';
+    this.track.appendChild(this.leadDrop);
+
+    this.midDrop = document.createElement('div');
+    this.midDrop.className = 'gooey-droplet gooey-droplet-mid';
+    this.track.appendChild(this.midDrop);
+
+    this.tailDrop = document.createElement('div');
+    this.tailDrop.className = 'gooey-droplet gooey-droplet-tail';
+    this.track.appendChild(this.tailDrop);
 
     this.nav.prepend(this.track);
   }
@@ -110,7 +113,7 @@ class GooeyNav {
     const currentW = this.currentPosition ? this.currentPosition.w : targetW;
     const distance = targetX - currentX;
 
-    // Update active text highlight immediately
+    // Immediately update active text contrast
     this.items.forEach(item => {
       if (item === targetItem) {
         item.classList.add('goo-active-text');
@@ -128,87 +131,102 @@ class GooeyNav {
       return;
     }
 
-    // Trigger Break-off Liquid Droplets if crossing significant distance
-    if (Math.abs(distance) > 28) {
-      this.releaseGooDroplets(currentX, currentW, targetX, targetW, targetY + (targetH / 2), distance);
+    const isMovingRight = distance > 0;
+    const absDist = Math.abs(distance);
+
+    if (absDist > 25) {
+      // 1. STAGGERED BREAK-OFF: Shoot the lead droplet out FIRST
+      const centerY = targetY + (targetH / 2);
+      this.fireBreakawayDroplet(this.leadDrop, 12, currentX, currentW, targetX, targetW, centerY, isMovingRight, 0, 320);
+      this.fireBreakawayDroplet(this.midDrop, 8, currentX, currentW, targetX, targetW, centerY + 3, isMovingRight, 40, 340);
+      this.fireBreakawayDroplet(this.tailDrop, 6, currentX, currentW, targetX, targetW, centerY - 2, isMovingRight, 80, 300);
+
+      // 2. Pill stretches elastically at origin first, creating a pulling neck towards the droplet
+      const stretchScale = Math.min(1.35, 1 + (absDist / 300));
+      const origin = isMovingRight ? 'left center' : 'right center';
+      this.pill.style.transformOrigin = origin;
+      this.pill.style.transition = 'transform 0.14s ease-out, width 0.14s ease-out';
+      this.pill.style.transform = `translate3d(${currentX}px, ${targetY}px, 0) scaleX(${stretchScale})`;
+
+      // 3. Pill glides rapidly over to target after the droplets break away
+      setTimeout(() => {
+        this.pill.style.transition = 'transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2), width 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15)';
+        this.pill.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scaleX(1)`;
+        this.pill.style.width = `${targetW}px`;
+        this.pill.style.height = `${targetH}px`;
+
+        // 4. Liquid squash and wobble on arrival
+        setTimeout(() => {
+          this.pill.classList.add('is-settling');
+          setTimeout(() => this.pill.classList.remove('is-settling'), 360);
+        }, 220);
+      }, 70);
+    } else {
+      // Small shift
+      this.pill.style.transition = 'transform 0.25s ease-out, width 0.25s ease-out';
+      this.pill.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+      this.pill.style.width = `${targetW}px`;
+      this.pill.style.height = `${targetH}px`;
     }
-
-    // Morph and stretch pill towards destination
-    const stretchRatio = Math.min(1.28, 1 + (Math.abs(distance) / 380));
-    const origin = distance > 0 ? 'left center' : 'right center';
-    this.pill.style.transformOrigin = origin;
-
-    this.pill.style.transition = 'transform 0.44s cubic-bezier(0.24, 1, 0.36, 1.15), width 0.38s cubic-bezier(0.24, 1, 0.36, 1.12)';
-    this.pill.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scaleX(${stretchRatio})`;
-    this.pill.style.width = `${targetW}px`;
-    this.pill.style.height = `${targetH}px`;
-
-    // Snap back from stretch to exact dimensions with liquid settle
-    setTimeout(() => {
-      this.pill.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) scaleX(1)`;
-      this.pill.classList.add('is-settling');
-      setTimeout(() => this.pill.classList.remove('is-settling'), 350);
-    }, 240);
 
     this.currentPosition = { x: targetX, y: targetY, w: targetW, h: targetH };
   }
 
-  releaseGooDroplets(startX, startW, targetX, targetW, centerY, distance) {
-    const isMovingRight = distance > 0;
-    const destCenterX = targetX + (targetW / 2);
+  fireBreakawayDroplet(drop, radius, startX, startW, targetX, targetW, centerY, isMovingRight, delay, duration) {
+    setTimeout(() => {
+      drop.style.transition = 'none';
+      drop.style.opacity = '1';
 
-    this.droplets.forEach((drop, idx) => {
-      const dropRadius = [12, 8, 5][idx] || 7;
-      const delay = idx * 45;
-      const duration = 320 + (idx * 50);
+      // Start position: INSIDE the leading edge of the origin pill
+      // (This guarantees the SVG filter fuses them together into a liquid neck)
+      const spawnX = isMovingRight ? (startX + startW - radius * 1.5) : (startX + (radius * 0.5));
+      const spawnY = centerY - radius;
+      drop.style.transform = `translate3d(${spawnX}px, ${spawnY}px, 0) scale(1)`;
 
+      void drop.offsetWidth; // Force synchronous reflow
+
+      // Detach, break surface tension neck, snap off and shoot across
+      drop.style.transition = `transform ${duration}ms cubic-bezier(0.15, 0.85, 0.25, 1), opacity ${duration}ms ease-out`;
+
+      const destX = targetX + (targetW / 2) - radius;
+      drop.style.transform = `translate3d(${destX}px, ${spawnY}px, 0) scale(0.9)`;
+
+      // Absorb into landing pill
       setTimeout(() => {
-        drop.style.transition = 'none';
-        drop.style.opacity = '1';
-
-        // Spawn initially inside the leading edge of the active pill
-        // (This causes the SVG goo filter to fuse them into a single liquid body)
-        const spawnX = isMovingRight ? (startX + startW - dropRadius * 1.5) : (startX + (dropRadius * 0.5));
-        const spawnY = centerY - dropRadius;
-
-        drop.style.transform = `translate3d(${spawnX}px, ${spawnY}px, 0) scale(1)`;
-
-        // Force reflow so subsequent transition kicks in smoothly
-        void drop.offsetWidth;
-
-        // Break away, stretch liquid bridge, snap, and fly ahead to destination
-        drop.style.transition = `transform ${duration}ms cubic-bezier(0.18, 0.85, 0.25, 1), opacity ${duration}ms ease-out`;
-
-        // Small vertical arc/wobble for fluid realism
-        const arcY = spawnY + ((idx % 2 === 0 ? -1 : 1) * (4 + idx * 2));
-        const finalX = destCenterX - dropRadius + ((idx - 1) * 6);
-
-        drop.style.transform = `translate3d(${finalX}px, ${arcY}px, 0) scale(${0.9 - idx * 0.15})`;
-
-        // Fade droplet as it merges cleanly into the landing pill
-        setTimeout(() => {
-          drop.style.opacity = '0';
-        }, duration - 70);
-      }, delay);
-    });
+        drop.style.opacity = '0';
+      }, duration - 80);
+    }, delay);
   }
 
   bindEvents() {
     this.items.forEach(item => {
+      // Hover preview
       item.addEventListener('mouseenter', () => {
         this.positionPill(item, true);
       });
 
-      item.addEventListener('click', () => {
+      // Click to pick item with visible liquid flow before navigation
+      item.addEventListener('click', (e) => {
+        const href = item.getAttribute('href');
+        const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+
         this.activeItem = item;
         this.items.forEach(i => i.classList.remove(this.options.activeClass));
         item.classList.add(this.options.activeClass);
         this.positionPill(item, true);
+
+        // If link navigates to another page, delay navigation so user SEES the liquid flow!
+        if (href && !href.startsWith('#') && href !== currentPath) {
+          e.preventDefault();
+          setTimeout(() => {
+            window.location.href = href;
+          }, 260);
+        }
       });
     });
 
+    // On mouse leave, flow liquid back to permanent active page item
     this.nav.addEventListener('mouseleave', () => {
-      // Liquid flows back to the permanent active page item
       this.positionPill(this.activeItem, true);
     });
 
@@ -220,20 +238,8 @@ class GooeyNav {
 
 // Auto-initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Initialize on main header navigation menu
   const headerNav = document.querySelector('.header .nav-menu');
   if (headerNav) {
-    window.mainGooeyNav = new GooeyNav(headerNav, {
-      dropletCount: 3
-    });
+    window.mainGooeyNav = new GooeyNav(headerNav);
   }
-
-  // 2. Initialize on all standalone .gooey-bar components
-  document.querySelectorAll('.gooey-bar, [data-gooey-nav]').forEach(el => {
-    // Avoid double initializing header nav if it also had the attribute
-    if (el === headerNav) return;
-    new GooeyNav(el, {
-      dropletCount: 3
-    });
-  });
 });
