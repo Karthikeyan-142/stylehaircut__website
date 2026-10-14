@@ -1,0 +1,195 @@
+/* ==========================================================================
+   StyleCut by Scissors - Gooey Navigation System
+   Active pill breaks into liquid goo that flows and merges into target items.
+   Strict Monochrome Black-and-White Design (#FFFFFF / #000000 / #333333)
+   ========================================================================== */
+
+/* Gooey Nav Showcase Wrapper */
+.gooey-showcase-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px var(--spacing-md) 8px;
+}
+
+.gooey-bar-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px;
+}
+
+.gooey-bar-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+/* Standalone Gooey Nav Bar (Matches user specification & reference image) */
+.gooey-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  padding: 4px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  user-select: none;
+  overflow: visible;
+}
+
+.gooey-bar .gooey-item {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #333333;
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: color 0.22s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gooey-bar .gooey-item:hover {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* Header Integration: transforms header nav into a sleek gooey track */
+.header .nav-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0;
+  padding: 3px;
+  background-color: transparent;
+  border-radius: 9999px;
+  overflow: visible;
+}
+
+.header .nav-menu li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.header .nav-link {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #444444;
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: color 0.22s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.header .nav-link:hover {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* Remove default underline when gooey nav is active */
+.header .nav-link.active::after {
+  display: none !important;
+}
+
+/* Text color state for the actively covered item: ALWAYS crisp white */
+.header .nav-link.goo-active-text,
+.gooey-bar .gooey-item.goo-active-text {
+  color: #FFFFFF !important;
+}
+
+/* Non-JS Fallback */
+.nav-menu:not(.gooey-ready) .nav-link.active,
+.gooey-bar:not(.gooey-ready) .gooey-item.active {
+  background-color: #000000;
+  color: #FFFFFF !important;
+}
+
+/* Gooey Filter Layer: houses the liquid pill & breakaway satellites */
+.gooey-filter-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: url('#gooey-nav-filter');
+  z-index: 2;
+  overflow: visible;
+}
+
+/* The Liquid Morphing Pill */
+.gooey-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 80px;
+  background-color: #000000;
+  border-radius: 9999px;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1.12),
+              width 0.38s cubic-bezier(0.22, 1, 0.36, 1.12);
+  will-change: transform, width;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Break-off Goo Satellites & Droplets */
+.gooey-droplet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #000000;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.gooey-droplet-1 {
+  width: 24px;
+  height: 24px;
+}
+
+.gooey-droplet-2 {
+  width: 16px;
+  height: 16px;
+}
+
+.gooey-droplet-3 {
+  width: 10px;
+  height: 10px;
+}
+
+/* Interactive Ripple on Arrival */
+@keyframes gooeyWobble {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.1, 0.92); }
+  65% { transform: scale(0.96, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+
+.gooey-pill.is-settling {
+  animation: gooeyWobble 0.35s ease-out;
+}

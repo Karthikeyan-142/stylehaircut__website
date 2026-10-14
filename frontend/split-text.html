@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/split-text.css">
+  <link rel="stylesheet" href="css/gooey-nav.css">
   <style>
     .split-showcase-wrapper {
       min-height: 80vh;
@@ -53,11 +54,11 @@
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="hairstyles.html" class="nav-link">Hairstyles</a></li>
-          <li><a href="services.html" class="nav-link">Services</a></li>
-          <li><a href="barbers.html" class="nav-link">Barbers</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="hairstyles.html" class="nav-link">HAIRSTYLES</a></li>
+          <li><a href="services.html" class="nav-link">SERVICES</a></li>
+          <li><a href="barbers.html" class="nav-link">BARBERS</a></li>
+          <li><a href="contact.html" class="nav-link">ABOUT &amp; CONTACT</a></li>
         </ul>
       </nav>
 
@@ -69,6 +70,22 @@
 
   <main class="container split-showcase-wrapper">
     <div style="max-width: 820px;">
+      
+      <!-- Gooey Nav Bar (Active pill breaks into goo that flows to the picked item) -->
+      <div style="margin-bottom: 36px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+          <span class="badge-pill">Gooey Nav</span>
+          <span style="font-size:0.8rem; color:var(--color-text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">Interactive Flowing Liquid Pill</span>
+        </div>
+        <div class="gooey-bar" data-gooey-nav>
+          <a href="#home" class="gooey-item active">HOME</a>
+          <a href="#hairstyles" class="gooey-item">HAIRSTYLES</a>
+          <a href="#services" class="gooey-item">SERVICES</a>
+          <a href="#barbers" class="gooey-item">BARBERS</a>
+          <a href="#contact" class="gooey-item">ABOUT &amp; CONTACT</a>
+        </div>
+      </div>
+
       <!-- Tagline -->
       <span class="hero-tagline split-word-reveal">LOOK GOOD. FEEL GOOD.</span>
 
@@ -119,6 +136,7 @@
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/split-text.js"></script>
+  <script src="js/gooey-nav.js"></script>
   <script>
     function replayAnimation() {
       if (window.heroSplitText) {
