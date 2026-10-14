@@ -122,15 +122,15 @@ class CircularCarousel {
       if (index === this.activeIndex) {
         card.classList.add('card-active');
         if (this.inspectorTitle) {
-          const title = card.querySelector('.carousel-card-title')?.textContent || 'Selected Style';
-          const desc = card.querySelector('.carousel-card-desc')?.textContent || '';
-          const tag = card.querySelector('.carousel-card-tag')?.textContent || 'Lookbook';
-          const styleId = card.dataset.styleId || (index + 1);
+          const title = card.querySelector('.carousel-card-title, .service-title')?.textContent || 'Selected Item';
+          const desc = card.querySelector('.carousel-card-desc, .service-desc')?.textContent || '';
+          const tag = card.querySelector('.carousel-card-tag, .service-duration')?.textContent || '';
+          const serviceId = card.dataset.serviceId || card.dataset.styleId || (index + 1);
 
           this.inspectorTitle.textContent = title;
           if (this.inspectorDesc) this.inspectorDesc.textContent = desc;
           if (this.inspectorBadge) this.inspectorBadge.textContent = tag;
-          if (this.inspectorBtn) this.inspectorBtn.href = `booking.html?hairstyleId=${styleId}`;
+          if (this.inspectorBtn) this.inspectorBtn.href = card.dataset.serviceId ? `booking.html?serviceId=${serviceId}` : `booking.html?hairstyleId=${serviceId}`;
         }
       } else {
         card.classList.remove('card-active');
@@ -230,7 +230,7 @@ class CircularCarousel {
     this.cards.forEach((card, index) => {
       card.addEventListener('click', (e) => {
         // If clicking the booking CTA button inside the card, allow normal navigation
-        if (e.target.closest('.carousel-card-btn')) return;
+        if (e.target.closest('.carousel-card-btn, .service-btn, .btn')) return;
         
         // If it was just a tiny click (not a drag), focus that card!
         if (Math.abs(this.velocity) < 1.5) {

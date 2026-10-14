@@ -106,245 +106,122 @@
       </div>
     </div>
 
-    <!-- Featured Services Section -->
-    <section class="section section-secondary">
+    <!-- Featured Services: 3D Circular Carousel -->
+    <section class="section circular-carousel-section" id="featured-services-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" style="text-align:center;">
           <span class="section-tagline">Craftsmanship &amp; Precision</span>
           <h2 class="section-title">Featured Services</h2>
           <p class="section-subtitle">Every service includes a personalized face-shape consultation, scalp wash, and precision monochrome finishing.</p>
         </div>
 
-        <div class="cards-grid">
-          <div class="service-card">
-            <div class="service-header">
-              <h3 class="service-title">Regular Haircut</h3>
-              <span class="service-price">₹150</span>
-            </div>
-            <span class="service-duration">⏱ 30 Minutes</span>
-            <p class="service-desc">Classic scissor work, clipper graduation, clean neckline shave, and styling product finish.</p>
-            <a href="booking.html?serviceId=1" class="btn btn-primary btn-sm">Book Service</a>
-          </div>
-
-          <div class="service-card">
-            <div class="service-header">
-              <h3 class="service-title">Premium Haircut</h3>
-              <span class="service-price">₹250</span>
-            </div>
-            <span class="service-duration">⏱ 45 Minutes</span>
-            <p class="service-desc">Precision skin fade or tailored scissor cut, invigorating shampoo massage, hot towel treatment, and beard edge.</p>
-            <a href="booking.html?serviceId=2" class="btn btn-primary btn-sm">Book Service</a>
-          </div>
-
-          <div class="service-card service-card-featured">
-            <div class="service-header">
-              <h3 class="service-title">Haircut &amp; Beard Combo</h3>
-              <span class="service-price">₹350</span>
-            </div>
-            <span class="service-duration">⏱ 60 Minutes</span>
-            <p class="service-desc">Complete signature haircut paired with beard sculpt, straight razor contouring, hot oil treatment, and styling.</p>
-            <a href="booking.html?serviceId=3" class="btn btn-primary btn-sm">Book Service</a>
-          </div>
-        </div>
-
-        <div style="text-align:center; margin-top:32px;">
-          <a href="services.html" class="btn btn-outline">View All Services &amp; Pricing</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Popular Haircut Styles: 3D Circular Carousel -->
-    <section class="section circular-carousel-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tagline">Interactive 3D Experience</span>
-          <h2 class="section-title">Popular Haircuts Lookbook</h2>
-          <p class="section-subtitle">A 3D ring of haircut profiles with bendable cards, momentum drag, snapping and click to focus.</p>
-        </div>
-
         <div class="circular-carousel-wrapper">
           <!-- 3D Stage Viewport -->
-          <div class="carousel-3d-viewport" aria-label="3D Haircut Carousel">
+          <div class="carousel-3d-viewport" aria-label="3D Featured Services Carousel">
             <div class="carousel-3d-ring">
 
-              <!-- Card 1: Low Fade -->
-              <div class="carousel-3d-card" data-style-id="1">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/low-fade.svg" alt="Low Fade Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Fade Styles</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Low Fade</h3>
-                  <p class="carousel-card-desc">Subtle taper starting just above the ears and neckline for an understated modern finish.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 30 MIN</span>
-                    <span>₹150</span>
+              <!-- Service 1: Regular Haircut -->
+              <div class="carousel-3d-card service-carousel-card" data-service-id="1">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Regular Haircut</h3>
+                    <span class="service-price">₹150</span>
                   </div>
-                  <a href="booking.html?hairstyleId=1" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 30 MINUTES</span>
+                  <p class="service-desc">Classic scissor work, clipper graduation, clean neckline shave, and styling product finish.</p>
                 </div>
+                <a href="booking.html?serviceId=1" class="service-btn">BOOK SERVICE</a>
               </div>
 
-              <!-- Card 2: Mid Fade -->
-              <div class="carousel-3d-card" data-style-id="2">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/mid-fade.svg" alt="Mid Fade Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Fade Styles</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Mid Fade</h3>
-                  <p class="carousel-card-desc">Balanced fade starting midway up the head, providing versatile styling with contrast.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 35 MIN</span>
-                    <span>₹200</span>
+              <!-- Service 2: Premium Haircut -->
+              <div class="carousel-3d-card service-carousel-card" data-service-id="2">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Premium Haircut</h3>
+                    <span class="service-price">₹250</span>
                   </div>
-                  <a href="booking.html?hairstyleId=2" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 45 MINUTES</span>
+                  <p class="service-desc">Precision skin fade or tailored scissor cut, invigorating shampoo massage, hot towel treatment, and beard edge.</p>
                 </div>
+                <a href="booking.html?serviceId=2" class="service-btn">BOOK SERVICE</a>
               </div>
 
-              <!-- Card 3: High Fade -->
-              <div class="carousel-3d-card" data-style-id="3">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/high-fade.svg" alt="High Fade Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Fade Styles</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">High Fade</h3>
-                  <p class="carousel-card-desc">Striking high-contrast taper beginning near the crown with clean precision graduation.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 35 MIN</span>
-                    <span>₹200</span>
+              <!-- Service 3: Haircut & Beard Combo (BOX ONLY THIS FEATURE - Matches Uploaded Screenshot) -->
+              <div class="carousel-3d-card service-carousel-card service-box-featured" data-service-id="3">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Haircut &amp; Beard Combo</h3>
+                    <span class="service-price">₹350</span>
                   </div>
-                  <a href="booking.html?hairstyleId=3" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 60 MINUTES</span>
+                  <p class="service-desc">Complete signature haircut paired with beard sculpt, straight razor contouring, hot oil treatment, and styling.</p>
                 </div>
+                <a href="booking.html?serviceId=3" class="service-btn">BOOK SERVICE</a>
               </div>
 
-              <!-- Card 4: Skin Fade -->
-              <div class="carousel-3d-card" data-style-id="4">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/skin-fade.svg" alt="Skin Fade Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Fade Styles</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Skin Fade</h3>
-                  <p class="carousel-card-desc">Razor precision cut down to the bare skin on temples with seamless gradient blending.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 40 MIN</span>
-                    <span>₹250</span>
+              <!-- Service 4: Beard Trim & Sculpt -->
+              <div class="carousel-3d-card service-carousel-card" data-service-id="4">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Beard Trim</h3>
+                    <span class="service-price">₹100</span>
                   </div>
-                  <a href="booking.html?hairstyleId=4" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 20 MINUTES</span>
+                  <p class="service-desc">Freehand beard shaping, hot foam razor line-up, straight edge contouring, and organic oil finish.</p>
                 </div>
+                <a href="booking.html?serviceId=4" class="service-btn">BOOK SERVICE</a>
               </div>
 
-              <!-- Card 5: Textured Crop -->
-              <div class="carousel-3d-card" data-style-id="5">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/textured-crop.svg" alt="Textured Crop Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Short Hair</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Textured Crop</h3>
-                  <p class="carousel-card-desc">Short layered top with natural movement, blunt fringe, and tight faded side contours.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 35 MIN</span>
-                    <span>₹220</span>
+              <!-- Service 5: Hair Wash and Styling -->
+              <div class="carousel-3d-card service-carousel-card" data-service-id="5">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Hair Wash &amp; Styling</h3>
+                    <span class="service-price">₹150</span>
                   </div>
-                  <a href="booking.html?hairstyleId=5" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 30 MINUTES</span>
+                  <p class="service-desc">Deep purifying scalp cleanse, invigorating menthol massage, blow-dry finishing, and matte clay styling.</p>
                 </div>
+                <a href="booking.html?serviceId=5" class="service-btn">BOOK SERVICE</a>
               </div>
 
-              <!-- Card 6: Crew Cut -->
-              <div class="carousel-3d-card" data-style-id="6">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/crew-cut.svg" alt="Crew Cut Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Short Hair</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Crew Cut</h3>
-                  <p class="carousel-card-desc">Timeless athletic cut cropped short on top and tapered neatly on sides and neckline.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 30 MIN</span>
-                    <span>₹180</span>
+              <!-- Service 6: Hair Coloring -->
+              <div class="carousel-3d-card service-carousel-card" data-service-id="6">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Hair Coloring</h3>
+                    <span class="service-price">₹500</span>
                   </div>
-                  <a href="booking.html?hairstyleId=6" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 60 MINUTES</span>
+                  <p class="service-desc">Natural grey blending, solid jet black monochrome tone, or subtle custom highlights using organic dye.</p>
                 </div>
+                <a href="booking.html?serviceId=6" class="service-btn">BOOK SERVICE</a>
               </div>
 
-              <!-- Card 7: Undercut -->
-              <div class="carousel-3d-card" data-style-id="7">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/undercut.svg" alt="Undercut Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Classic Styles</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Undercut</h3>
-                  <p class="carousel-card-desc">Bold disconnected style featuring length on top with sharply clipped sides and back.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 40 MIN</span>
-                    <span>₹250</span>
+              <!-- Service 7: Hot Towel Shave -->
+              <div class="carousel-3d-card service-carousel-card" data-service-id="2">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Hot Towel Shave</h3>
+                    <span class="service-price">₹180</span>
                   </div>
-                  <a href="booking.html?hairstyleId=7" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 25 MINUTES</span>
+                  <p class="service-desc">Traditional straight razor shave with essential oil hot towels, pre-shave cream, and cool witch hazel splash.</p>
                 </div>
+                <a href="booking.html?serviceId=2" class="service-btn">BOOK SERVICE</a>
               </div>
 
-              <!-- Card 8: Modern Quiff -->
-              <div class="carousel-3d-card" data-style-id="8">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/modern-quiff.svg" alt="Modern Quiff Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Medium Hair</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Modern Quiff</h3>
-                  <p class="carousel-card-desc">Voluminous upward brushed styling with natural texture and structured taper graduation.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 45 MIN</span>
-                    <span>₹280</span>
+              <!-- Service 8: Scalp Detox Ritual -->
+              <div class="carousel-3d-card service-carousel-card" data-service-id="5">
+                <div>
+                  <div class="service-header">
+                    <h3 class="service-title">Scalp Detox Ritual</h3>
+                    <span class="service-price">₹220</span>
                   </div>
-                  <a href="booking.html?hairstyleId=8" class="carousel-card-btn">Book Style</a>
+                  <span class="service-duration">⏱ 30 MINUTES</span>
+                  <p class="service-desc">Exfoliating sea-salt scrub, therapeutic scalp acupressure massage, and cool nutrient rinse.</p>
                 </div>
-              </div>
-
-              <!-- Card 9: Pompadour -->
-              <div class="carousel-3d-card" data-style-id="9">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/pompadour.svg" alt="Pompadour Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Classic Styles</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Pompadour</h3>
-                  <p class="carousel-card-desc">Iconic sculpted volume rolled back smoothly from forehead with precision barbering.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 45 MIN</span>
-                    <span>₹300</span>
-                  </div>
-                  <a href="booking.html?hairstyleId=9" class="carousel-card-btn">Book Style</a>
-                </div>
-              </div>
-
-              <!-- Card 10: Buzz Cut -->
-              <div class="carousel-3d-card" data-style-id="10">
-                <div class="carousel-card-img-wrap">
-                  <img src="assets/images/buzz-cut.svg" alt="Buzz Cut Haircut" class="carousel-card-img">
-                  <span class="carousel-card-tag">Short Hair</span>
-                  <div class="carousel-card-sheen"></div>
-                </div>
-                <div class="carousel-card-body">
-                  <h3 class="carousel-card-title">Buzz Cut</h3>
-                  <p class="carousel-card-desc">Ultra-clean uniform length clipped close to scalp with razor lineup at edges.</p>
-                  <div class="carousel-card-meta">
-                    <span>⏱ 20 MIN</span>
-                    <span>₹150</span>
-                  </div>
-                  <a href="booking.html?hairstyleId=10" class="carousel-card-btn">Book Style</a>
-                </div>
+                <a href="booking.html?serviceId=5" class="service-btn">BOOK SERVICE</a>
               </div>
 
             </div>
@@ -355,27 +232,17 @@
             <div class="carousel-drag-hint">
               <span>↔ Drag to spin</span>
               <span>•</span>
-              <span>Click card to focus</span>
+              <span>Click service to focus</span>
             </div>
             <div class="carousel-nav-buttons">
-              <button class="carousel-nav-btn carousel-btn-prev" aria-label="Previous Haircut">←</button>
-              <button class="carousel-nav-btn carousel-btn-next" aria-label="Next Haircut">→</button>
+              <button class="carousel-nav-btn carousel-btn-prev" aria-label="Previous Service">←</button>
+              <button class="carousel-nav-btn carousel-btn-next" aria-label="Next Service">→</button>
             </div>
           </div>
 
-          <!-- Live Focused Style Inspector Card -->
-          <div class="carousel-focus-inspector">
-            <div>
-              <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
-                <h3 class="focus-inspector-title">Skin Fade</h3>
-                <span class="focus-inspector-badge">Fade Styles</span>
-              </div>
-              <p class="focus-inspector-desc">Razor precision cut down to the bare skin on temples with seamless gradient blending.</p>
-            </div>
-            <div class="focus-inspector-actions">
-              <a href="booking.html?hairstyleId=4" class="btn btn-primary btn-sm focus-inspector-btn">Book This Hairstyle</a>
-              <a href="hairstyles.html" class="btn btn-outline btn-sm">Full Gallery</a>
-            </div>
+          <!-- View All Services & Pricing Button (Matches Uploaded Screenshot) -->
+          <div style="text-align:center; margin-top:36px;">
+            <a href="services.html" class="btn btn-outline" style="padding: 12px 28px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;">VIEW ALL SERVICES &amp; PRICING</a>
           </div>
 
         </div>
