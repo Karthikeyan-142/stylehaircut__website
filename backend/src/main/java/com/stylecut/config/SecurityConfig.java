@@ -64,7 +64,9 @@ public class SecurityConfig {
                 // Public Static Assets & Frontend Pages
                 .requestMatchers(
                     "/",
+                    "/*.html",
                     "/index.html",
+                    "/split-text.html",
                     "/hairstyles.html",
                     "/services.html",
                     "/barbers.html",

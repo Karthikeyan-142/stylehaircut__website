@@ -1,0 +1,131 @@
+/* ==========================================================================
+   StyleCut by Scissors - SplitText Typography & Kinetic Reveal Effects
+   Pure Vanilla CSS & JS - High Performance 60FPS Hardware Accelerated
+   ========================================================================== */
+
+/* Split Text Base Wrappers */
+.split-text-container {
+  position: relative;
+  display: block;
+}
+
+.split-line {
+  display: block;
+  overflow: hidden;
+  line-height: 1.15;
+  padding-bottom: 0.08em; /* Prevent descender clipping */
+}
+
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.split-char {
+  display: inline-block;
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  transition-delay: calc(var(--char-index, 0) * 0.025s);
+}
+
+/* Active / Revealed State */
+.split-text-animated .split-char {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Subtitle & Tagline Word-by-Word Reveal */
+.split-word-reveal .split-word {
+  display: inline-block;
+  overflow: hidden;
+  margin-right: 0.28em;
+}
+
+.split-word-reveal .split-word-inner {
+  display: inline-block;
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.5s ease-out;
+  transition-delay: calc(var(--word-index, 0) * 0.04s);
+  will-change: transform, opacity;
+}
+
+.split-word-reveal.split-text-animated .split-word-inner {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Hero Section Specific Refinements */
+.hero-tagline.split-word-reveal {
+  border-left: 3px solid var(--color-bg-dark);
+  padding-left: var(--spacing-sm);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Interactive Hover Kinetic Effect for Split Headings */
+.hero-title:hover .split-char {
+  animation: charHoverWave 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-delay: calc(var(--char-index, 0) * 0.02s);
+}
+
+@keyframes charHoverWave {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(-8px) scaleY(1.08);
+  }
+  60% {
+    transform: translateY(2px) scaleY(0.96);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* Button & Description Smooth Entrance */
+.hero-desc {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.45s;
+}
+
+.hero-cta {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0.6s;
+}
+
+.hero-content.revealed .hero-desc,
+.hero-content.revealed .hero-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle Cursor Accent */
+.split-char:hover {
+  color: #000000;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Accessibility: respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .split-char,
+  .split-word-inner,
+  .hero-desc,
+  .hero-cta {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
