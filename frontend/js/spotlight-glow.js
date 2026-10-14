@@ -318,7 +318,7 @@
 
     updateActiveDotOnScroll() {
       const scrollLeft = this.viewport.scrollLeft;
-      const cardWidth = this.cards[0] ? this.cards[0].offsetWidth + 20 : 560;
+      const cardWidth = this.cards[0] ? this.cards[0].offsetWidth + 20 : 470;
       const activeIdx = Math.round(scrollLeft / cardWidth);
       const boundedIdx = Math.max(0, Math.min(this.cards.length - 1, activeIdx));
 
