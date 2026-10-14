@@ -259,7 +259,6 @@
       this.prevBtn = document.querySelector('.bbd-prev');
       this.nextBtn = document.querySelector('.bbd-next');
       this.dots = Array.from(document.querySelectorAll('.bbd-dot'));
-      this.tabs = Array.from(document.querySelectorAll('.bbd-cat-tab'));
 
       this.currentIndex = 0;
       this.autoScrollTimer = null;
@@ -291,17 +290,6 @@
         });
       });
 
-      // Category tab click
-      this.tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          this.tabs.forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-
-          const filter = tab.dataset.filter || 'all';
-          this.handleFilter(filter);
-        });
-      });
-
       // Track scroll position to update dots
       this.viewport.addEventListener('scroll', () => {
         this.updateActiveDotOnScroll();
@@ -330,7 +318,7 @@
 
     updateActiveDotOnScroll() {
       const scrollLeft = this.viewport.scrollLeft;
-      const cardWidth = this.cards[0] ? this.cards[0].offsetWidth + 20 : 570;
+      const cardWidth = this.cards[0] ? this.cards[0].offsetWidth + 20 : 560;
       const activeIdx = Math.round(scrollLeft / cardWidth);
       const boundedIdx = Math.max(0, Math.min(this.cards.length - 1, activeIdx));
 
@@ -371,18 +359,6 @@
         this.scrollToIndex(this.cards.length - 1);
       } else {
         this.scrollToIndex(this.currentIndex - 1);
-      }
-    }
-
-    handleFilter(category) {
-      if (category === 'all') {
-        this.scrollToIndex(0);
-        return;
-      }
-
-      const matchIdx = this.cards.findIndex(card => card.dataset.category === category);
-      if (matchIdx !== -1) {
-        this.scrollToIndex(matchIdx);
       }
     }
   }
