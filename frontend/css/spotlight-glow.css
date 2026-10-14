@@ -123,61 +123,8 @@
    -------------------------------------------------------------------------- */
 .bbd-offers-section {
   position: relative;
-  margin: 28px 0 44px;
+  margin: 20px 0 40px;
   overflow: visible;
-}
-
-/* Category Filter Bar (Top of image) */
-.bbd-category-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 4px 2px 12px;
-  margin-bottom: 18px;
-  border-bottom: 2px solid #EBEBEB;
-  scrollbar-width: none;
-}
-
-.bbd-category-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.bbd-cat-tab {
-  background: none;
-  border: none;
-  color: #555555;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 8px 18px;
-  border-radius: 9999px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-  position: relative;
-}
-
-.bbd-cat-tab:hover {
-  color: #000000;
-  background-color: #F5F5F5;
-}
-
-.bbd-cat-tab.active {
-  color: #000000;
-  background-color: #F0F0F0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.bbd-cat-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -14px;
-  left: 20%;
-  right: 20%;
-  height: 3px;
-  background-color: #1A56DB;
-  border-radius: 3px;
 }
 
 /* Carousel Outer Stage */
@@ -206,7 +153,7 @@
   width: max-content;
 }
 
-/* Individual Billboard Banner Card */
+/* Individual Billboard Banner Card - Strict Black & White Theme */
 .bbd-billboard-card {
   flex: 0 0 660px;
   width: 660px;
@@ -215,8 +162,9 @@
   position: relative;
   overflow: hidden;
   scroll-snap-align: start;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #27272A;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
   isolation: isolate;
   display: flex;
@@ -226,27 +174,28 @@
 
 .bbd-billboard-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
+  border-color: #52525B;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.65);
 }
 
-/* Theme Gradients matching uploaded image */
-.bbd-theme-purple {
-  background: linear-gradient(135deg, #180047 0%, #3d00b8 40%, #7b1fa2 100%);
+/* Luxury Monochrome Themes */
+.bbd-theme-obsidian {
+  background: linear-gradient(135deg, #000000 0%, #0d0d11 45%, #18181f 100%);
 }
 
-.bbd-theme-blue {
-  background: linear-gradient(135deg, #05163b 0%, #003db3 40%, #0088ff 100%);
+.bbd-theme-carbon {
+  background: linear-gradient(135deg, #09090b 0%, #151518 45%, #24242b 100%);
 }
 
-.bbd-theme-crimson {
-  background: linear-gradient(135deg, #350012 0%, #82002e 40%, #c2185b 100%);
+.bbd-theme-graphite {
+  background: linear-gradient(135deg, #050507 0%, #111114 45%, #1d1d23 100%);
 }
 
-.bbd-theme-emerald {
-  background: linear-gradient(135deg, #002213 0%, #004d26 40%, #008f4c 100%);
+.bbd-theme-monochrome {
+  background: linear-gradient(135deg, #08080a 0%, #16161a 45%, #27272e 100%);
 }
 
-/* Top Decorative Hanging Fairy Lights & Lanterns */
+/* Top Decorative Garland SVG */
 .bbd-lanterns-glow {
   position: absolute;
   top: 0;
@@ -255,22 +204,22 @@
   height: 70px;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.95;
+  opacity: 0.9;
 }
 
-/* City Skyline Silhouette Backdrop */
+/* Silhouette Backdrop */
 .bbd-city-backdrop {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 90px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent);
+  height: 100px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
   pointer-events: none;
   z-index: 1;
 }
 
-/* Starburst Circular Seal Badge ("THE BIG GROOMING DAYS") */
+/* Starburst Circular Seal Badge ("THE BIG HAIRCUT FESTIVAL") - Monochrome Black & White */
 .bbd-seal-badge {
   position: absolute;
   top: 18px;
@@ -285,9 +234,9 @@
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: #FFD200;
-  border: 3px solid #FFFFFF;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  background: #000000;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #27272A;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -299,63 +248,63 @@
 
 .bbd-seal-ribbon {
   position: absolute;
-  bottom: -4px;
-  background: #002366;
-  color: #FFFFFF;
+  bottom: -5px;
+  background: #FFFFFF;
+  color: #000000;
   font-size: 0.58rem;
   font-weight: 900;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   padding: 2px 8px;
   border-radius: 4px;
-  border: 1px solid #FFD200;
+  border: 1px solid #000000;
   white-space: nowrap;
 }
 
 .bbd-seal-txt-sm {
   font-size: 0.52rem;
   font-weight: 900;
-  color: #002366;
+  color: #A1A1AA;
   line-height: 1;
   letter-spacing: 0.06em;
 }
 
 .bbd-seal-txt-lg {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 900;
-  color: #002366;
-  line-height: 1.1;
+  color: #FFFFFF;
+  line-height: 1.15;
   letter-spacing: 0.04em;
 }
 
-/* Top Golden Ribbon Pill ("NOW OR NEVER") */
-.bbd-gold-pill {
+/* High-Contrast Monochrome Pill ("NOW OR NEVER" / "SIGNATURE CRAFT") */
+.bbd-mono-pill {
   position: absolute;
   top: 18px;
   left: 110px;
-  background: linear-gradient(180deg, #FFF3A7 0%, #F5C544 50%, #E69D00 100%);
-  color: #3B1F00;
+  background: #FFFFFF;
+  color: #000000;
   padding: 5px 16px;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  border: 1px solid #FFF8CC;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  border: 1px solid #E4E4E7;
   z-index: 4;
   display: flex;
   flex-direction: column;
   line-height: 1.15;
 }
 
-.bbd-gold-title {
-  font-size: 0.78rem;
+.bbd-pill-title {
+  font-size: 0.76rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #3B1F00;
+  color: #000000;
 }
 
-.bbd-gold-sub {
+.bbd-pill-sub {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #4A2800;
+  color: #52525B;
 }
 
 /* Left Content Area */
@@ -376,7 +325,7 @@
   color: #FFFFFF;
   line-height: 1.22;
   margin-bottom: 4px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .bbd-price-highlight {
@@ -385,34 +334,35 @@
   color: #FFFFFF;
   line-height: 1.15;
   margin-bottom: 6px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
   letter-spacing: -0.02em;
 }
 
 .bbd-price-highlight span {
   font-size: 1rem;
   font-weight: 700;
-  opacity: 0.9;
+  color: #D4D4D8;
 }
 
 .bbd-service-specs {
   font-size: 0.85rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: #A1A1AA;
   line-height: 1.35;
   margin-bottom: 14px;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Bottom Bank & Discount Strip (Matches uploaded image strip) */
+/* Bottom Strip - Strict Monochrome */
 .bbd-bank-strip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: #FFFFFF;
+  background-color: #09090B;
   padding: 4px 10px;
   border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid #27272A;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   width: fit-content;
 }
 
@@ -422,30 +372,25 @@
   gap: 4px;
   font-size: 0.68rem;
   font-weight: 800;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 3px;
+  background-color: #FFFFFF;
+  color: #000000;
+  letter-spacing: 0.04em;
 }
 
-.bbd-bank-badge.axis {
-  background-color: #861F41;
-  color: #FFFFFF;
-}
-
-.bbd-bank-badge.icici {
-  background-color: #F37021;
-  color: #FFFFFF;
-}
-
-.bbd-bank-badge.razorpay {
-  background-color: #0C2340;
-  color: #FFFFFF;
+.bbd-bank-badge.outline {
+  background-color: transparent;
+  border: 1px solid #52525B;
+  color: #D4D4D8;
 }
 
 .bbd-bank-discount-text {
   font-size: 0.68rem;
   font-weight: 800;
-  color: #000000;
+  color: #FFFFFF;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 /* Right Side: 3D Illuminated Circular Podium & Product Showcase */
@@ -461,18 +406,18 @@
   justify-content: center;
 }
 
-/* Elevated Circular Stage Podium */
+/* Elevated Circular Stage Podium - Monochrome Lighting */
 .bbd-stage-podium {
   position: absolute;
   bottom: 8px;
   width: 240px;
   height: 44px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 215, 0, 0.45) 30%, #150035 80%);
-  border: 2px solid rgba(255, 215, 0, 0.85);
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 40%, #000000 80%);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
   box-shadow: 
-    0 0 18px rgba(255, 215, 0, 0.6),
-    0 12px 28px rgba(0, 0, 0, 0.8);
+    0 0 18px rgba(255, 255, 255, 0.15),
+    0 12px 28px rgba(0, 0, 0, 0.9);
   z-index: 1;
 }
 
@@ -481,7 +426,7 @@
   position: relative;
   z-index: 2;
   margin-bottom: 24px;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.75));
   transition: transform 0.25s ease;
 }
 
@@ -489,35 +434,35 @@
   transform: scale(1.06) translateY(-4px);
 }
 
-/* Super Select Gold Badge */
+/* Super Select Monochrome Badge */
 .bbd-super-badge {
   position: absolute;
   top: 10px;
   right: 14px;
-  background: linear-gradient(135deg, #FFE873 0%, #F5C544 100%);
-  color: #381E00;
+  background: #FFFFFF;
+  color: #000000;
   font-size: 0.62rem;
   font-weight: 900;
   letter-spacing: 0.08em;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 9999px;
-  border: 1px solid #FFFFFF;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   z-index: 4;
 }
 
-/* Navigation Arrows */
+/* Navigation Arrows - High-Contrast Black & White */
 .bbd-arrow-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #FFFFFF;
-  color: #000000;
-  border: 1px solid #D9D9D9;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  background: #09090B;
+  color: #FFFFFF;
+  border: 1px solid #3F3F46;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -529,9 +474,9 @@
 }
 
 .bbd-arrow-btn:hover {
-  background: #000000;
-  color: #FFFFFF;
-  border-color: #000000;
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
   transform: translateY(-50%) scale(1.1);
 }
 
@@ -543,7 +488,7 @@
   right: -18px;
 }
 
-/* Centered Pagination Dots (Matches bottom of image) */
+/* Centered Pagination Dots - Monochrome */
 .bbd-pagination-dots {
   display: flex;
   align-items: center;
@@ -556,15 +501,15 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #D1D5DB;
+  background-color: #3F3F46;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .bbd-dot.active {
-  width: 22px;
+  width: 24px;
   border-radius: 4px;
-  background-color: #111827;
+  background-color: #FFFFFF;
 }
 
 @media (max-width: 860px) {
