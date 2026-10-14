@@ -286,8 +286,8 @@ SALON_OWNER_WHATSAPP=+919876543210
 
 | Role | Email | Password |
 |---|---|---|
-| **Admin** | `admin@scissorsbarbers.in` | `Admin@123` |
-| **Customer** | `client@example.com` | `Client@123` |
+| **Admin** | `admin@scissorsbarbers.in` | `Password@123` |
+| **Customer** | `client@example.com` | `Password@123` |
 
 ---
 

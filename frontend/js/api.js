@@ -4,7 +4,7 @@
  */
 
 const API_BASE_URL = window.location.origin.includes(':5500') || window.location.origin.includes(':3000') || window.location.protocol === 'file:'
-  ? 'http://localhost:8080/api'
+  ? 'http://localhost:8085/api'
   : '/api';
 
 const API = {

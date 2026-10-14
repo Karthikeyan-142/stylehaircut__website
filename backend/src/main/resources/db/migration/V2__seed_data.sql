@@ -6,16 +6,14 @@
 INSERT INTO roles (id, name) VALUES (1, 'ROLE_CUSTOMER') ON DUPLICATE KEY UPDATE name=name;
 INSERT INTO roles (id, name) VALUES (2, 'ROLE_ADMIN') ON DUPLICATE KEY UPDATE name=name;
 
--- 2. Seed Admin & Customer Users (BCrypt hash for 'Admin@123' and 'Client@123')
--- BCrypt of 'Admin@123': $2a$10$7Z8q2Uf79F1K0R1fR9J90.C76q83kXk7r4aQ0q65Y4C88219o8y/W
--- BCrypt of 'Client@123': $2a$10$J52oF9wV3aG4/3B8qE392u.9/tQjZlK5Wq9jB1tZqY7s9E0D4/Eey
+-- 2. Seed Admin & Customer Users (BCrypt hash for 'Password@123')
 INSERT INTO users (id, full_name, email, phone, password_hash, active) 
-VALUES (1, 'Scissors Administrator', 'admin@scissorsbarbers.in', '+919876543210', '$2a$10$7Z8q2Uf79F1K0R1fR9J90.C76q83kXk7r4aQ0q65Y4C88219o8y/W', TRUE)
-ON DUPLICATE KEY UPDATE full_name=full_name;
+VALUES (1, 'Scissors Administrator', 'admin@scissorsbarbers.in', '+919876543210', '$2a$10$RRpKDwd1hsFUe8ET..ihvevwMPUNsXFuubY8YHtQrjVGRwSzoojFm', TRUE)
+ON DUPLICATE KEY UPDATE full_name=full_name, password_hash=VALUES(password_hash);
 
 INSERT INTO users (id, full_name, email, phone, password_hash, active) 
-VALUES (2, 'Rahul Sharma', 'client@example.com', '+919876543211', '$2a$10$J52oF9wV3aG4/3B8qE392u.9/tQjZlK5Wq9jB1tZqY7s9E0D4/Eey', TRUE)
-ON DUPLICATE KEY UPDATE full_name=full_name;
+VALUES (2, 'Rahul Sharma', 'client@example.com', '+919876543211', '$2a$10$RRpKDwd1hsFUe8ET..ihvevwMPUNsXFuubY8YHtQrjVGRwSzoojFm', TRUE)
+ON DUPLICATE KEY UPDATE full_name=full_name, password_hash=VALUES(password_hash);
 
 -- Assign Admin and Customer roles
 INSERT INTO user_roles (user_id, role_id) VALUES (1, 2) ON DUPLICATE KEY UPDATE role_id=role_id;
