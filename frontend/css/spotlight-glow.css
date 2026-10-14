@@ -1,0 +1,352 @@
+/* ==========================================================================
+   StyleCut by Scissors - Spotlight Card, Border Glow & Star Border
+   - Spotlight Card: Lit by soft spotlight that follows pointer and reaches nearby cards
+   - Border Glow: Glowing mesh-gradient border that follows cursor & intensifies near edges
+   - Star Border: Twinkling star travelling exact outline of button trailing light & stardust
+   Strict Monochrome Black-and-White Design (#FFFFFF / #000000 / #E0E0E0)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SPOTLIGHT CARD & BORDER GLOW (Applied across all card templates)
+   -------------------------------------------------------------------------- */
+.spotlight-card,
+.service-card,
+.carousel-service-card,
+.barber-card,
+.review-card,
+.hairstyle-card,
+.offer-banner-vip {
+  position: relative;
+  isolation: isolate;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border, #D9D9D9);
+  transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.4, 1),
+              box-shadow 0.24s cubic-bezier(0.2, 0.9, 0.4, 1),
+              border-color 0.2s ease;
+  overflow: visible;
+}
+
+/* Inner card surface spotlight (soft luminous ambient lighting) */
+.spotlight-card::before,
+.service-card::before,
+.carousel-service-card::before,
+.barber-card::before,
+.review-card::before,
+.hairstyle-card::before,
+.offer-banner-vip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    480px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    rgba(0, 0, 0, 0.038) 0%,
+    rgba(0, 0, 0, 0.012) 40%,
+    transparent 75%
+  );
+  opacity: var(--spotlight-opacity, 0);
+  transition: opacity 0.3s ease;
+}
+
+/* Glowing Mesh-Gradient Border that follows cursor direction & intensifies near edges */
+.spotlight-card::after,
+.service-card::after,
+.carousel-service-card::after,
+.barber-card::after,
+.review-card::after,
+.hairstyle-card::after,
+.offer-banner-vip::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  padding: 2px;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000000 0%,
+    rgba(0, 0, 0, 0.6) 25%,
+    rgba(0, 0, 0, 0.18) 55%,
+    transparent 80%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--border-glow-opacity, 0);
+  transition: opacity 0.25s ease;
+}
+
+/* When pointer is active near or inside card */
+.is-spotlit::before,
+.spotlight-card:hover::before,
+.service-card:hover::before,
+.carousel-service-card:hover::before,
+.barber-card:hover::before,
+.review-card:hover::before {
+  --spotlight-opacity: 1;
+}
+
+.is-spotlit::after,
+.spotlight-card:hover::after,
+.service-card:hover::after,
+.carousel-service-card:hover::after,
+.barber-card:hover::after,
+.review-card:hover::after {
+  --border-glow-opacity: 1;
+}
+
+/* Card 3 Highlighted Box synergy with Border Glow */
+.carousel-service-card.service-box-featured::after {
+  background: radial-gradient(
+    420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    #000000 0%,
+    rgba(0, 0, 0, 0.8) 35%,
+    rgba(0, 0, 0, 0.3) 65%,
+    transparent 85%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   2. UPGRADED EXCLUSIVE OFFER BANNER TEMPLATE (Matches user upload)
+   -------------------------------------------------------------------------- */
+.offer-banner-vip {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid #D9D9D9;
+  border-radius: 8px;
+  padding: 32px 36px;
+  margin: 32px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.offer-banner-vip .offer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 760px;
+  position: relative;
+  z-index: 2;
+}
+
+.offer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #000000;
+  background-color: #F5F5F5;
+  border: 1px solid #D9D9D9;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  width: fit-content;
+}
+
+.offer-banner-vip h3 {
+  font-family: var(--font-family-heading, 'Inter', sans-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 2px 0 4px;
+  line-height: 1.25;
+}
+
+.offer-banner-vip p {
+  font-size: 0.95rem;
+  color: #444444;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.offer-perks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.offer-perk-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #333333;
+  background-color: #FAFAFA;
+  border: 1px dashed #D9D9D9;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.offer-banner-vip .offer-right {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 860px) {
+  .offer-banner-vip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    gap: 20px;
+  }
+  .offer-banner-vip .offer-right {
+    width: 100%;
+  }
+  .offer-banner-vip .star-border-btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. STAR BORDER BUTTON ENGINE
+   "A twinkling star that travels the exact outline of any button, pill or card,
+    trailing light and stardust."
+   -------------------------------------------------------------------------- */
+.star-border-btn,
+.service-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  background-color: #000000;
+  color: #FFFFFF !important;
+  font-family: var(--font-family-base, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border-radius: 4px;
+  border: 1px solid #000000;
+  overflow: visible;
+  isolation: isolate;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.star-border-btn:hover,
+.service-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  background-color: #111111;
+  color: #FFFFFF !important;
+}
+
+/* Button Surface Label */
+.star-border-label {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  color: #FFFFFF;
+  width: 100%;
+}
+
+/* Star Track Overlay Layer */
+.star-border-track {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+/* Traveling Star Head (Twinkling 4-point star with radiant glow) */
+.star-comet-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  margin-left: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.star-comet-glyph {
+  font-size: 13px;
+  line-height: 1;
+  color: #FFFFFF;
+  text-shadow: 
+    0 0 4px #FFFFFF,
+    0 0 10px #FFFFFF,
+    0 0 18px rgba(255, 255, 255, 0.95);
+  animation: starTwinkle 1.2s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes starTwinkle {
+  0% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.3) rotate(90deg);
+    opacity: 1;
+  }
+}
+
+/* Stardust Tail Particles trailing behind the traveling star */
+.star-dust-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  pointer-events: none;
+  will-change: transform, opacity;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.star-dust-1 {
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  margin-left: -2.5px;
+  opacity: 0.85;
+}
+
+.star-dust-2 {
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  margin-left: -2px;
+  opacity: 0.65;
+}
+
+.star-dust-3 {
+  width: 3px;
+  height: 3px;
+  margin-top: -1.5px;
+  margin-left: -1.5px;
+  opacity: 0.45;
+}
+
+.star-dust-4 {
+  width: 2px;
+  height: 2px;
+  margin-top: -1px;
+  margin-left: -1px;
+  opacity: 0.25;
+}
