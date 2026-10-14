@@ -1,31 +1,36 @@
 /* ==========================================================================
-   StyleCut by Scissors - Gooey Navigation System
-   Active pill breaks into liquid goo that flows and merges into target items.
+   StyleCut by Scissors - Smooth Fluid Navigation Pill
+   Active pill glides smoothly with liquid squash-and-stretch physics
    Strict Monochrome Black-and-White Design (#FFFFFF / #000000 / #333333)
    ========================================================================== */
 
-/* Header Integration: transforms header nav into a sleek gooey track */
+/* Header Navigation Track */
 .header .nav-menu {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   list-style: none;
-  gap: 0;
-  padding: 4px;
-  background-color: transparent;
+  gap: 4px;
+  padding: 4px 6px;
+  background-color: #F5F5F5;
+  border: 1px solid #E5E5E5;
   border-radius: 9999px;
   overflow: visible;
+  margin: 0;
 }
 
 .header .nav-menu li {
   position: relative;
   display: inline-flex;
   align-items: center;
+  margin: 0;
+  padding: 0;
 }
 
+/* Nav Link Item */
 .header .nav-link {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,12 +39,13 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #444444;
+  color: #333333;
   text-decoration: none;
   border-radius: 9999px;
-  transition: color 0.2s ease;
+  transition: color 0.22s ease;
   white-space: nowrap;
   cursor: pointer;
+  background: transparent;
 }
 
 .header .nav-link:hover {
@@ -47,85 +53,59 @@
   text-decoration: none;
 }
 
-/* Remove default underline when gooey nav is active */
+/* Remove default underline to allow the sliding pill to highlight */
 .header .nav-link.active::after {
   display: none !important;
 }
 
-/* Text color state for the actively covered item: ALWAYS crisp white */
-.header .nav-link.goo-active-text {
+/* When link is actively covered by the black pill: ALWAYS crisp white text */
+.header .nav-link.goo-active-text,
+.header .nav-link.active {
   color: #FFFFFF !important;
 }
 
-/* Non-JS Fallback */
+/* Fallback if JS is disabled or still initializing */
 .nav-menu:not(.gooey-ready) .nav-link.active {
   background-color: #000000;
   color: #FFFFFF !important;
 }
 
-/* Gooey Filter Layer: houses the liquid pill & breakaway satellites */
-.gooey-filter-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  filter: url('#gooey-nav-filter');
-  z-index: 2;
-  overflow: visible;
-}
-
-/* The Liquid Morphing Pill */
+/* The Sliding Liquid Pill */
 .gooey-pill {
   position: absolute;
-  top: 0;
+  top: 4px;
   left: 0;
-  height: 100%;
+  height: calc(100% - 8px);
   width: 80px;
   background-color: #000000;
   border-radius: 9999px;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.2),
-              width 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-  will-change: transform, width;
-}
-
-/* Break-off Goo Satellites & Droplets */
-.gooey-droplet {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: #000000;
-  border-radius: 50%;
-  opacity: 0;
   pointer-events: none;
-  will-change: transform, opacity;
+  z-index: 1;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1),
+              width 0.28s cubic-bezier(0.25, 1, 0.5, 1),
+              opacity 0.2s ease;
+  will-change: transform, width;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  opacity: 0;
 }
 
-.gooey-droplet-lead {
-  width: 24px;
-  height: 24px;
+.nav-menu.gooey-ready .gooey-pill {
+  opacity: 1;
 }
 
-.gooey-droplet-mid {
-  width: 16px;
-  height: 16px;
+/* Liquid Squash & Stretch dynamic classes applied during transition */
+.gooey-pill.stretch-right {
+  transform-origin: left center;
 }
 
-.gooey-droplet-tail {
-  width: 12px;
-  height: 12px;
+.gooey-pill.stretch-left {
+  transform-origin: right center;
 }
 
-/* Interactive Ripple on Arrival */
-@keyframes gooeyWobble {
-  0% { transform: scale(1, 1); }
-  35% { transform: scale(1.12, 0.9); }
-  65% { transform: scale(0.96, 1.05); }
-  100% { transform: scale(1, 1); }
-}
-
-.gooey-pill.is-settling {
-  animation: gooeyWobble 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+/* Mobile: clean standard navigation in mobile menu */
+@media (max-width: 900px) {
+  .header .nav-menu {
+    display: none;
+  }
 }

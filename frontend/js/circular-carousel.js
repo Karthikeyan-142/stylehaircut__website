@@ -1,6 +1,6 @@
 /**
- * StyleCut by Scissors - Right & Left Scroll Carousel Engine
- * Smooth right and left horizontal scrolling, momentum drag, snapping, and arrow controls
+ * StyleCut by Scissors - Smooth Right & Left Horizontal Scroll Engine
+ * Pure butter-smooth horizontal scrolling with momentum drag, inertia deceleration, wheel scroll, and snapping
  * Strict Monochrome Black-and-White Design
  */
 
@@ -13,12 +13,7 @@ class ServiceScrollCarousel {
     this.cards = Array.from(this.viewport.querySelectorAll('.carousel-service-card, .carousel-3d-card'));
     if (this.cards.length === 0) return;
 
-    // Controls
-    this.prevBtn = document.querySelector('.carousel-btn-prev');
-    this.nextBtn = document.querySelector('.carousel-btn-next');
-    this.dotsContainer = document.getElementById('carousel-dots') || document.querySelector('.carousel-dots-indicator');
-
-    // Drag state
+    // Drag & Physics State
     this.isPointerDown = false;
     this.isDragging = false;
     this.startX = 0;
@@ -26,125 +21,29 @@ class ServiceScrollCarousel {
     this.lastX = 0;
     this.lastTime = 0;
     this.velocity = 0;
-    this.dragThreshold = 6; // px to consider a drag rather than a click
+    this.dragThreshold = 5; // px to distinguish click from drag
+    this.momentumId = null;
 
-    this.initDots();
     this.bindEvents();
-    this.updateControls();
   }
 
   getStepSize() {
-    if (this.cards.length === 0) return 360;
-    const firstCard = this.cards[0];
-    const cardRect = firstCard.getBoundingClientRect();
+    if (this.cards.length === 0) return 364;
+    const cardRect = this.cards[0].getBoundingClientRect();
     const style = window.getComputedStyle(this.track || this.viewport);
     const gap = parseFloat(style.gap) || 24;
     return cardRect.width + gap;
   }
 
-  initDots() {
-    if (!this.dotsContainer) return;
-    this.dotsContainer.innerHTML = '';
-
-    this.cards.forEach((card, index) => {
-      const dot = document.createElement('button');
-      dot.className = `carousel-dot ${index === 0 ? 'active' : ''}`;
-      dot.setAttribute('aria-label', `Go to service ${index + 1}`);
-      dot.dataset.index = index;
-
-      dot.addEventListener('click', () => {
-        this.scrollToIndex(index);
-      });
-
-      this.dotsContainer.appendChild(dot);
-    });
-  }
-
-  scrollToIndex(index) {
-    if (index < 0 || index >= this.cards.length) return;
-    const targetCard = this.cards[index];
-    const viewportRect = this.viewport.getBoundingClientRect();
-    const targetRect = targetCard.getBoundingClientRect();
-    const currentScroll = this.viewport.scrollLeft;
-
-    const offset = targetRect.left - viewportRect.left;
-    this.viewport.scrollTo({
-      left: currentScroll + offset - 8,
-      behavior: 'smooth'
-    });
-  }
-
-  scrollByStep(direction = 1) {
-    const step = this.getStepSize();
-    this.viewport.scrollBy({
-      left: direction * step,
-      behavior: 'smooth'
-    });
-  }
-
-  updateControls() {
-    const maxScroll = this.viewport.scrollWidth - this.viewport.clientWidth;
-    const current = this.viewport.scrollLeft;
-
-    // Prev / Next button states
-    if (this.prevBtn) {
-      this.prevBtn.disabled = current <= 5;
-    }
-    if (this.nextBtn) {
-      this.nextBtn.disabled = current >= maxScroll - 5;
-    }
-
-    // Active card and dots detection
-    const step = this.getStepSize();
-    const activeIndex = Math.max(0, Math.min(this.cards.length - 1, Math.round(current / step)));
-
-    this.cards.forEach((card, idx) => {
-      if (idx === activeIndex) {
-        card.classList.add('card-active');
-      } else {
-        card.classList.remove('card-active');
-      }
-    });
-
-    if (this.dotsContainer) {
-      const dots = this.dotsContainer.querySelectorAll('.carousel-dot');
-      dots.forEach((dot, idx) => {
-        if (idx === activeIndex) {
-          dot.classList.add('active');
-        } else {
-          dot.classList.remove('active');
-        }
-      });
-    }
-  }
-
   bindEvents() {
-    // 1. Navigation Button Clicks
-    if (this.prevBtn) {
-      this.prevBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.scrollByStep(-1);
-      });
-    }
-
-    if (this.nextBtn) {
-      this.nextBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.scrollByStep(1);
-      });
-    }
-
-    // 2. Scroll Listener
-    let scrollTimeout;
-    this.viewport.addEventListener('scroll', () => {
-      this.updateControls();
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => this.updateControls(), 60);
-    }, { passive: true });
-
-    // 3. Pointer Drag Events (Mouse & Touch)
+    // 1. Mouse & Touch Drag (Pointer Events)
     this.viewport.addEventListener('pointerdown', (e) => {
-      // Allow clicking on button without preventing interaction
+      // Don't drag if clicking directly on a button or link with intent to click
+      if (this.momentumId) {
+        cancelAnimationFrame(this.momentumId);
+        this.momentumId = null;
+      }
+
       this.isPointerDown = true;
       this.isDragging = false;
       this.startX = e.clientX;
@@ -163,45 +62,42 @@ class ServiceScrollCarousel {
           this.isDragging = true;
           this.viewport.classList.add('is-dragging');
         }
+
         this.viewport.scrollLeft = this.scrollLeftStart - dx;
 
         const now = performance.now();
         const dt = now - this.lastTime;
         if (dt > 0) {
-          this.velocity = (e.clientX - this.lastX) / dt;
+          // Instantaneous velocity (px/ms)
+          const instantVel = (this.lastX - e.clientX) / dt;
+          this.velocity = this.velocity * 0.6 + instantVel * 0.4;
         }
         this.lastX = e.clientX;
         this.lastTime = now;
       }
     });
 
-    const finishDrag = (e) => {
+    const finishDrag = () => {
       if (!this.isPointerDown) return;
       this.isPointerDown = false;
 
       if (this.isDragging) {
         this.viewport.classList.remove('is-dragging');
 
-        // Apply momentum scroll
-        if (Math.abs(this.velocity) > 0.3) {
-          const flingDistance = -this.velocity * 220;
-          this.viewport.scrollBy({
-            left: flingDistance,
-            behavior: 'smooth'
-          });
-        }
+        // Apply smooth inertia fling deceleration
+        this.applyMomentum();
 
-        // Prevent click trigger if dragged
+        // Release drag flag after small delay to suppress accidental click
         setTimeout(() => {
           this.isDragging = false;
-        }, 50);
+        }, 60);
       }
     };
 
     window.addEventListener('pointerup', finishDrag);
     window.addEventListener('pointercancel', finishDrag);
 
-    // Suppress links/buttons if user was dragging
+    // Suppress clicks on child elements if user dragged
     this.viewport.addEventListener('click', (e) => {
       if (this.isDragging) {
         e.preventDefault();
@@ -209,40 +105,67 @@ class ServiceScrollCarousel {
       }
     }, true);
 
-    // 4. Mouse Wheel Horizontal Scroll
+    // 2. Mouse Wheel & Trackpad Horizontal Smooth Scroll
     this.viewport.addEventListener('wheel', (e) => {
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(delta) > 5) {
+      if (Math.abs(delta) > 3) {
         e.preventDefault();
+        // Smooth scroll step proportional to wheel delta
         this.viewport.scrollBy({
-          left: delta > 0 ? 120 : -120,
+          left: delta * 1.5,
           behavior: 'smooth'
         });
       }
     }, { passive: false });
 
-    // 5. Keyboard Navigation (Left / Right Arrow Keys)
+    // 3. Keyboard Left & Right Arrows
     this.viewport.addEventListener('keydown', (e) => {
+      const step = this.getStepSize();
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        this.scrollByStep(-1);
+        this.viewport.scrollBy({ left: -step, behavior: 'smooth' });
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        this.scrollByStep(1);
+        this.viewport.scrollBy({ left: step, behavior: 'smooth' });
       }
     });
+  }
 
-    // Make viewport focusable via tab
-    this.viewport.setAttribute('tabindex', '0');
+  applyMomentum() {
+    let vel = this.velocity * 16; // Convert to px per frame (~60fps)
+    const friction = 0.92;
 
-    // 6. Window Resize
-    window.addEventListener('resize', () => {
-      this.updateControls();
+    const flingStep = () => {
+      if (Math.abs(vel) > 0.5) {
+        this.viewport.scrollLeft += vel;
+        vel *= friction;
+        this.momentumId = requestAnimationFrame(flingStep);
+      } else {
+        this.momentumId = null;
+        // Snap to nearest card
+        this.snapToNearestCard();
+      }
+    };
+
+    if (Math.abs(vel) > 1.5) {
+      this.momentumId = requestAnimationFrame(flingStep);
+    } else {
+      this.snapToNearestCard();
+    }
+  }
+
+  snapToNearestCard() {
+    const step = this.getStepSize();
+    const current = this.viewport.scrollLeft;
+    const target = Math.round(current / step) * step;
+    this.viewport.scrollTo({
+      left: target,
+      behavior: 'smooth'
     });
   }
 }
 
-// Initialize on DOM ready
+// Auto-initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
   window.serviceCarousel = new ServiceScrollCarousel();
 });

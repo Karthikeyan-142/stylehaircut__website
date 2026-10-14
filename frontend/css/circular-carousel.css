@@ -1,12 +1,12 @@
 /* ==========================================================================
-   StyleCut by Scissors - Right & Left Scroll Carousel (Reduced Box Size)
-   Horizontal Right-and-Left Scrolling Service Carousel
-   Strict Monochrome Black-and-White Design
+   StyleCut by Scissors - Smooth Right & Left Scroll Services Carousel
+   Clean horizontal scroll row with reduced box size and momentum scrolling
+   Strict Monochrome Black-and-White Design (#FFFFFF / #000000 / #D9D9D9)
    ========================================================================== */
 
 .circular-carousel-section {
   position: relative;
-  padding: 48px 0 60px;
+  padding: 48px 0 64px;
   background-color: #FFFFFF;
   overflow: hidden;
   border-top: 1px solid var(--color-border);
@@ -20,7 +20,7 @@
   margin: 0 auto;
 }
 
-/* Horizontal Scroll Viewport (Right and Left Scroll) */
+/* Horizontal Scroll Viewport (Smooth Right and Left Scrolling) */
 .carousel-scroll-viewport,
 .carousel-3d-viewport {
   position: relative;
@@ -32,7 +32,7 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE / Edge */
-  padding: 12px 4px 20px;
+  padding: 16px 8px 24px;
   user-select: none;
   cursor: grab;
 }
@@ -56,10 +56,10 @@
   gap: 24px;
   width: max-content;
   align-items: stretch;
-  padding: 0 4px;
+  padding: 0 6px;
 }
 
-/* Reduced Box Size Service Card (Matches Uploaded Screenshot) */
+/* Reduced Box Size Service Card (Matches Uploaded Screenshot media_1791967654902.png) */
 .carousel-service-card,
 .carousel-3d-card {
   flex: 0 0 340px;
@@ -91,12 +91,6 @@
 .carousel-3d-card.service-box-featured {
   border: 2px solid #000000 !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10) !important;
-}
-
-/* Card Active / Focused State */
-.carousel-service-card.card-active,
-.carousel-3d-card.card-active {
-  border-color: #000000;
 }
 
 /* Top Content Container */
@@ -187,97 +181,6 @@
   text-decoration: none;
 }
 
-/* Controls Bar (Right & Left navigation, Drag hint, Dots) */
-.carousel-controls-bar,
-.carousel-3d-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-  padding: 0 4px;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.carousel-drag-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #666666;
-  background-color: #F5F5F5;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  border: 1px solid #D9D9D9;
-}
-
-/* Dots Indicator */
-.carousel-dots-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.carousel-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #D9D9D9;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.carousel-dot:hover {
-  background-color: #888888;
-}
-
-.carousel-dot.active {
-  width: 24px;
-  border-radius: 9999px;
-  background-color: #000000;
-}
-
-/* Prev / Next Circular Navigation Buttons */
-.carousel-nav-buttons {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.carousel-nav-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1.5px solid #000000;
-  background-color: #FFFFFF;
-  color: #000000;
-  font-size: 1.25rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  line-height: 1;
-}
-
-.carousel-nav-btn:hover:not(:disabled) {
-  background-color: #000000;
-  color: #FFFFFF;
-}
-
-.carousel-nav-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  border-color: #D9D9D9;
-  color: #999999;
-}
-
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .carousel-service-card,
@@ -286,14 +189,5 @@
     width: 285px;
     padding: 18px;
     min-height: 215px;
-  }
-
-  .carousel-controls-bar,
-  .carousel-3d-controls {
-    justify-content: center;
-  }
-
-  .carousel-drag-hint {
-    font-size: 0.72rem;
   }
 }
