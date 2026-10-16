@@ -140,8 +140,22 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  window.ChromaGridEngine = ChromaGridEngine;
+  window.initChromaGrids = function () {
     const grids = document.querySelectorAll('.chroma-grid');
-    window.chromaGrids = Array.from(grids).map(grid => new ChromaGridEngine(grid));
+    if (!window.chromaGrids) window.chromaGrids = [];
+    grids.forEach(grid => {
+      let existing = window.chromaGrids.find(g => g.root === grid);
+      if (!existing) {
+        window.chromaGrids.push(new ChromaGridEngine(grid));
+      } else {
+        existing.place();
+      }
+    });
+    return window.chromaGrids;
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    window.initChromaGrids();
   });
 })();

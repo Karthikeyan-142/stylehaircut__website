@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
+  <link rel="stylesheet" href="css/chroma-grid.css">
 </head>
 <body>
 
@@ -81,9 +82,11 @@
         </div>
       </div>
 
-      <!-- Hairstyles Grid -->
-      <div id="hairstylesGrid" class="cards-grid">
-        <!-- Injected dynamically by hairstyles.js -->
+      <!-- Hairstyles Grid (Chroma Grid Spotlight Color Reveal) -->
+      <div class="chroma-grid" id="hairstylesChromaGrid" data-reveal="spotlight">
+        <div id="hairstylesGrid" class="chroma-grid-inner">
+          <!-- Injected dynamically by hairstyles.js -->
+        </div>
       </div>
     </div>
   </main>
@@ -115,6 +118,7 @@
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
+  <script src="js/chroma-grid.js"></script>
   <script src="js/hairstyles.js"></script>
 </body>
 </html>
