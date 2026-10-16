@@ -471,8 +471,8 @@
       </div>
     </section>
 
-    <!-- Master Barbers (Chroma Grid Spotlight Style - Matches User Reference Image 3) -->
-    <section class="section chroma-section" id="barbers-section">
+    <!-- Master Barbers (3D Cursor-Tilt Holographic Profile Cards - Matches User Reference Screenshot) -->
+    <section class="section" id="barbers-section">
       <div class="container">
         <div class="section-header" style="text-align: center;">
           <span class="section-tagline">Artisans of the Blade</span>
@@ -480,73 +480,145 @@
           <p class="section-subtitle">Our barbers bring decades of collective scissor mastery and line-up craftsmanship.</p>
         </div>
 
-        <div class="chroma-grid" data-reveal="spotlight">
-          <div class="chroma-grid-inner" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <div class="profile-cards-grid">
+          <!-- Barber 1: Arjun Sharma -->
+          <div class="profile-card" data-barber-id="1">
+            <div class="profile-card__body">
+              <div class="profile-card__tile">
+                <img class="profile-card__photo" src="assets/images/barber-arjun-profile.jpg" alt="Arjun Sharma" loading="lazy">
+                <span class="profile-card__sheen"></span>
+                <span class="profile-card__holo">
+                  <span class="profile-card__holo-glow"></span>
+                  <span class="profile-card__holo-shift"></span>
+                </span>
+                <span class="profile-card__scrim"></span>
+                <div class="profile-card__info">
+                  <h3 class="profile-card__name">Arjun Sharma</h3>
+                  <p class="profile-card__title">Master Barber • 12 Years Exp</p>
+                </div>
+                <span class="profile-card__tile-rim"></span>
+              </div>
 
-            <!-- Barber 1: Arjun Sharma -->
-            <a href="booking.html?barberId=1" class="chroma-card" data-chroma-area="" style="--chroma-accent: #EAB308;">
-              <span class="chroma-wash" aria-hidden="true"></span>
-              <div class="chroma-media" data-chroma-area="">
-                <img class="chroma-mono" src="assets/images/barber-arjun-profile.jpg" alt="Arjun Sharma" loading="lazy">
-                <img class="chroma-color" src="assets/images/barber-arjun-profile.jpg" alt="" aria-hidden="true" loading="lazy">
-                <span class="chroma-media-rim" aria-hidden="true"></span>
+              <div class="profile-card__footer">
+                <div class="profile-card__meta">
+                  <span class="profile-card__handle">@arjun_cuts</span>
+                  <span class="profile-card__status">Online</span>
+                </div>
+                <a href="booking.html?barberId=1" class="profile-card__contact" aria-label="Book with Arjun Sharma">
+                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span>Contact</span>
+                </a>
               </div>
-              <div class="chroma-info">
-                <span class="chroma-title">Arjun Sharma</span>
-                <span class="chroma-subtitle">Master Barber • 12 Years Exp</span>
-              </div>
-              <span class="chroma-card-rim" aria-hidden="true"></span>
-              <span class="chroma-card-glow" aria-hidden="true"></span>
-            </a>
 
-            <!-- Barber 2: Marcus Ray -->
-            <a href="booking.html?barberId=2" class="chroma-card" data-chroma-area="" style="--chroma-accent: #38BDF8;">
-              <span class="chroma-wash" aria-hidden="true"></span>
-              <div class="chroma-media" data-chroma-area="">
-                <img class="chroma-mono" src="assets/images/barber-marcus-profile.jpg" alt="Marcus Ray" loading="lazy">
-                <img class="chroma-color" src="assets/images/barber-marcus-profile.jpg" alt="" aria-hidden="true" loading="lazy">
-                <span class="chroma-media-rim" aria-hidden="true"></span>
-              </div>
-              <div class="chroma-info">
-                <span class="chroma-title">Marcus Ray</span>
-                <span class="chroma-subtitle">Senior Stylist • 8 Years Exp</span>
-              </div>
-              <span class="chroma-card-rim" aria-hidden="true"></span>
-              <span class="chroma-card-glow" aria-hidden="true"></span>
-            </a>
+              <span class="profile-card__glare"></span>
+              <span class="profile-card__shade"></span>
+              <span class="profile-card__rim"></span>
+            </div>
+          </div>
 
-            <!-- Barber 3: Dev Patel -->
-            <a href="booking.html?barberId=3" class="chroma-card" data-chroma-area="" style="--chroma-accent: #F43F5E;">
-              <span class="chroma-wash" aria-hidden="true"></span>
-              <div class="chroma-media" data-chroma-area="">
-                <img class="chroma-mono" src="assets/images/barber-dev-profile.jpg" alt="Dev Patel" loading="lazy">
-                <img class="chroma-color" src="assets/images/barber-dev-profile.jpg" alt="" aria-hidden="true" loading="lazy">
-                <span class="chroma-media-rim" aria-hidden="true"></span>
+          <!-- Barber 2: Marcus Ray -->
+          <div class="profile-card" data-barber-id="2">
+            <div class="profile-card__body">
+              <div class="profile-card__tile">
+                <img class="profile-card__photo" src="assets/images/barber-marcus-profile.jpg" alt="Marcus Ray" loading="lazy">
+                <span class="profile-card__sheen"></span>
+                <span class="profile-card__holo">
+                  <span class="profile-card__holo-glow"></span>
+                  <span class="profile-card__holo-shift"></span>
+                </span>
+                <span class="profile-card__scrim"></span>
+                <div class="profile-card__info">
+                  <h3 class="profile-card__name">Marcus Ray</h3>
+                  <p class="profile-card__title">Senior Stylist • 8 Years Exp</p>
+                </div>
+                <span class="profile-card__tile-rim"></span>
               </div>
-              <div class="chroma-info">
-                <span class="chroma-title">Dev Patel</span>
-                <span class="chroma-subtitle">Fade Specialist • 6 Years Exp</span>
-              </div>
-              <span class="chroma-card-rim" aria-hidden="true"></span>
-              <span class="chroma-card-glow" aria-hidden="true"></span>
-            </a>
 
-            <!-- Barber 4: Vikram Singh -->
-            <a href="booking.html?barberId=4" class="chroma-card" data-chroma-area="" style="--chroma-accent: #10B981;">
-              <span class="chroma-wash" aria-hidden="true"></span>
-              <div class="chroma-media" data-chroma-area="">
-                <img class="chroma-mono" src="assets/images/barber-vikram-profile.jpg" alt="Vikram Singh" loading="lazy">
-                <img class="chroma-color" src="assets/images/barber-vikram-profile.jpg" alt="" aria-hidden="true" loading="lazy">
-                <span class="chroma-media-rim" aria-hidden="true"></span>
+              <div class="profile-card__footer">
+                <div class="profile-card__meta">
+                  <span class="profile-card__handle">@marcus_ray</span>
+                  <span class="profile-card__status">Online</span>
+                </div>
+                <a href="booking.html?barberId=2" class="profile-card__contact" aria-label="Book with Marcus Ray">
+                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span>Contact</span>
+                </a>
               </div>
-              <div class="chroma-info">
-                <span class="chroma-title">Vikram Singh</span>
-                <span class="chroma-subtitle">Classic Groomer • 10 Years Exp</span>
-              </div>
-              <span class="chroma-card-rim" aria-hidden="true"></span>
-              <span class="chroma-card-glow" aria-hidden="true"></span>
-            </a>
 
+              <span class="profile-card__glare"></span>
+              <span class="profile-card__shade"></span>
+              <span class="profile-card__rim"></span>
+            </div>
+          </div>
+
+          <!-- Barber 3: Dev Patel -->
+          <div class="profile-card" data-barber-id="3">
+            <div class="profile-card__body">
+              <div class="profile-card__tile">
+                <img class="profile-card__photo" src="assets/images/barber-dev-profile.jpg" alt="Dev Patel" loading="lazy">
+                <span class="profile-card__sheen"></span>
+                <span class="profile-card__holo">
+                  <span class="profile-card__holo-glow"></span>
+                  <span class="profile-card__holo-shift"></span>
+                </span>
+                <span class="profile-card__scrim"></span>
+                <div class="profile-card__info">
+                  <h3 class="profile-card__name">Dev Patel</h3>
+                  <p class="profile-card__title">Fade Specialist • 6 Years Exp</p>
+                </div>
+                <span class="profile-card__tile-rim"></span>
+              </div>
+
+              <div class="profile-card__footer">
+                <div class="profile-card__meta">
+                  <span class="profile-card__handle">@dev_fades</span>
+                  <span class="profile-card__status">Online</span>
+                </div>
+                <a href="booking.html?barberId=3" class="profile-card__contact" aria-label="Book with Dev Patel">
+                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span>Contact</span>
+                </a>
+              </div>
+
+              <span class="profile-card__glare"></span>
+              <span class="profile-card__shade"></span>
+              <span class="profile-card__rim"></span>
+            </div>
+          </div>
+
+          <!-- Barber 4: Vikram Singh -->
+          <div class="profile-card" data-barber-id="4">
+            <div class="profile-card__body">
+              <div class="profile-card__tile">
+                <img class="profile-card__photo" src="assets/images/barber-vikram-profile.jpg" alt="Vikram Singh" loading="lazy">
+                <span class="profile-card__sheen"></span>
+                <span class="profile-card__holo">
+                  <span class="profile-card__holo-glow"></span>
+                  <span class="profile-card__holo-shift"></span>
+                </span>
+                <span class="profile-card__scrim"></span>
+                <div class="profile-card__info">
+                  <h3 class="profile-card__name">Vikram Singh</h3>
+                  <p class="profile-card__title">Classic Groomer • 10 Years Exp</p>
+                </div>
+                <span class="profile-card__tile-rim"></span>
+              </div>
+
+              <div class="profile-card__footer">
+                <div class="profile-card__meta">
+                  <span class="profile-card__handle">@vikram_blade</span>
+                  <span class="profile-card__status">Online</span>
+                </div>
+                <a href="booking.html?barberId=4" class="profile-card__contact" aria-label="Book with Vikram Singh">
+                  <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span>Contact</span>
+                </a>
+              </div>
+
+              <span class="profile-card__glare"></span>
+              <span class="profile-card__shade"></span>
+              <span class="profile-card__rim"></span>
+            </div>
           </div>
         </div>
       </div>

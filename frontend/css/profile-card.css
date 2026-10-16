@@ -12,20 +12,20 @@
 }
 
 .profile-card {
-  --pc-radius: 18px;
-  --pc-frame: rgba(26, 24, 34, 0.88);
-  --pc-frame-edge: rgba(255, 255, 255, 0.10);
+  --pc-radius: 20px;
+  --pc-frame: linear-gradient(180deg, #181622 0%, #121019 100%);
+  --pc-frame-edge: rgba(255, 255, 255, 0.08);
   --pc-frame-highlight: rgba(255, 255, 255, 0.12);
-  --pc-frame-shadow: 0 26px 54px -18px rgba(0, 0, 0, 0.9), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
-  --pc-tile: linear-gradient(180deg, #2b2836 0%, #17151e 100%);
-  --pc-backdrop: linear-gradient(180deg, #22202a 0%, #121117 100%);
+  --pc-frame-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.85), 0 10px 24px -8px rgba(0, 0, 0, 0.5);
+  --pc-tile: #1a1824;
+  --pc-backdrop: #1c1a27;
   --pc-tile-edge: rgba(255, 255, 255, 0.08);
-  --pc-tile-highlight: rgba(255, 255, 255, 0.15);
+  --pc-tile-highlight: rgba(255, 255, 255, 0.14);
   --pc-tile-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.7);
-  --pc-ink: #F4F4F5;
-  --pc-muted: rgba(244, 244, 245, 0.65);
-  --pc-hover: brightness(1.15);
-  --pc-press: brightness(0.85);
+  --pc-ink: #FFFFFF;
+  --pc-muted: #9493A0;
+  --pc-hover: brightness(1.12);
+  --pc-press: brightness(0.88);
   --pc-shade: rgba(0, 0, 0, 0.45);
   --pc-blend: color-dodge;
   --pc-holo-filter: hue-rotate(0deg);
@@ -36,8 +36,8 @@
   --pc-glare: 0.55;
   --pc-parallax: 8px;
   --pc-status: #22c55e;
-  --pc-pattern: url("../assets/icons/barber-monogram-tile.svg");
-  --pc-pattern-size: 80px 80px;
+  --pc-pattern: url("../assets/icons/profile-card-pattern.svg");
+  --pc-pattern-size: 110px 110px;
 
   /* Dynamic variables driven by JS physics engine */
   --pc-light-x: 50%;
@@ -117,7 +117,7 @@
     transparent 55%
   );
   opacity: calc(var(--pc-holo) * var(--pc-active));
-  z-index: 1;
+  z-index: 3;
 }
 
 /* Holographic Foil Layer with Spectrum Gradients */
@@ -169,7 +169,7 @@
   mask-size: var(--pc-pattern-size);
   mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
   mask-repeat: repeat;
-  z-index: 1;
+  z-index: 2;
 }
 
 /* Secondary Holographic Glow & Iridescent Shift */
@@ -231,7 +231,7 @@
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
-  z-index: 2;
+  z-index: 1;
   transition: filter 0.25s ease;
 }
 
@@ -246,7 +246,7 @@
     rgba(10, 9, 14, 0.08) 52%,
     transparent 68%
   );
-  z-index: 3;
+  z-index: 4;
 }
 
 /* Barber Name & Subtitle Overlay on Portrait */
@@ -256,7 +256,7 @@
   right: 20px;
   bottom: 18px;
   color: #FFFFFF;
-  z-index: 4;
+  z-index: 5;
 }
 
 .profile-card__name {
@@ -281,7 +281,7 @@
   box-shadow:
     inset 0 0 0 1px var(--pc-tile-edge),
     inset 0 1px 0 var(--pc-tile-highlight);
-  z-index: 4;
+  z-index: 6;
 }
 
 /* Footer Section: Handle, Online Status & Contact Button */
@@ -337,20 +337,20 @@
 .profile-card__contact {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   flex: none;
   height: 38px;
-  padding: 0 16px;
+  padding: 0 18px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  background: linear-gradient(180deg, #322e3d 0%, #201e28 100%);
+  border-radius: 12px;
+  background: #252330;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 4px 12px -4px rgba(0, 0, 0, 0.65);
-  color: #F4F4F5;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px -4px rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -366,12 +366,12 @@
 }
 
 .profile-card__contact:hover {
-  background: linear-gradient(180deg, #3d394a 0%, #292634 100%);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: #312e3e;
+  border-color: rgba(255, 255, 255, 0.26);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 6px 18px -4px rgba(0, 0, 0, 0.85);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 18px -4px rgba(0, 0, 0, 0.75);
   transform: translateY(-1.5px);
   color: #FFFFFF;
 }

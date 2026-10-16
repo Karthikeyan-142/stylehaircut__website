@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <!-- Stylized Pixelated Interlocking Glyph Pattern (Matches React Bits Profile Card) -->
+  <g fill="#FFFFFF">
+    <!-- Top-Right Stepped Pixel Glyph -->
+    <rect x="70" y="10" width="10" height="10" rx="1.5"/>
+    <rect x="80" y="10" width="10" height="10" rx="1.5"/>
+    <rect x="80" y="20" width="10" height="10" rx="1.5"/>
+    <rect x="90" y="20" width="10" height="10" rx="1.5"/>
+    <rect x="90" y="30" width="10" height="10" rx="1.5"/>
+    <rect x="90" y="40" width="10" height="10" rx="1.5"/>
+    <rect x="80" y="40" width="10" height="10" rx="1.5"/>
+    <rect x="80" y="50" width="10" height="10" rx="1.5"/>
+    <rect x="70" y="50" width="10" height="10" rx="1.5"/>
+    <rect x="70" y="60" width="10" height="10" rx="1.5"/>
+
+    <!-- Bottom-Left Inverse Stepped Glyph -->
+    <rect x="10" y="60" width="10" height="10" rx="1.5"/>
+    <rect x="20" y="60" width="10" height="10" rx="1.5"/>
+    <rect x="20" y="70" width="10" height="10" rx="1.5"/>
+    <rect x="30" y="70" width="10" height="10" rx="1.5"/>
+    <rect x="30" y="80" width="10" height="10" rx="1.5"/>
+    <rect x="30" y="90" width="10" height="10" rx="1.5"/>
+    <rect x="20" y="90" width="10" height="10" rx="1.5"/>
+    <rect x="20" y="100" width="10" height="10" rx="1.5"/>
+    <rect x="10" y="100" width="10" height="10" rx="1.5"/>
+    <rect x="10" y="110" width="10" height="10" rx="1.5"/>
+
+    <!-- Corner Ambient Pixel Accents -->
+    <rect x="15" y="15" width="8" height="8" rx="1" opacity="0.6"/>
+    <rect x="25" y="25" width="8" height="8" rx="1" opacity="0.8"/>
+    <rect x="95" y="95" width="8" height="8" rx="1" opacity="0.6"/>
+    <rect x="85" y="85" width="8" height="8" rx="1" opacity="0.8"/>
+  </g>
+</svg>

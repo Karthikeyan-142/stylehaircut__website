@@ -176,8 +176,20 @@
   }
 
   // Auto-initialize all profile cards
-  document.addEventListener('DOMContentLoaded', () => {
+  window.ProfileCardInstance = ProfileCardInstance;
+  window.initProfileCards = function () {
     const cards = document.querySelectorAll('.profile-card');
-    window.profileCardInstances = Array.from(cards).map(card => new ProfileCardInstance(card));
+    if (!window.profileCardInstances) window.profileCardInstances = [];
+    cards.forEach(card => {
+      let existing = window.profileCardInstances.find(inst => inst.root === card);
+      if (!existing) {
+        window.profileCardInstances.push(new ProfileCardInstance(card));
+      }
+    });
+    return window.profileCardInstances;
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    window.initProfileCards();
   });
 })();
