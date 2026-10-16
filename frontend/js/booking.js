@@ -118,10 +118,10 @@ function renderServicesSelection(services) {
     <div class="select-item ${bookingState.service && bookingState.service.id === s.id ? 'selected' : ''}" onclick="selectService(${s.id}, '${escapeHtml(s.name)}', ${s.price}, ${s.durationMinutes})">
       <div>
         <h4>${escapeHtml(s.name)}</h4>
-        <p style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:8px;">${s.durationMinutes} mins</p>
-        <p style="font-size:0.85rem; color:var(--color-text-secondary); margin-bottom:12px;">${escapeHtml(s.description || '')}</p>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.65); margin-bottom:8px;">${s.durationMinutes} mins</p>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.8); margin-bottom:12px;">${escapeHtml(s.description || '')}</p>
       </div>
-      <div style="font-weight:900; font-size:1.25rem;">₹${s.price}</div>
+      <div style="font-weight:900; font-size:1.25rem; color:#FFFFFF;">₹${s.price}</div>
     </div>
   `).join('');
 }
@@ -149,11 +149,11 @@ function renderBarbersSelection(barbers) {
   if (!container) return;
   container.innerHTML = barbers.map(b => `
     <div class="select-item ${bookingState.barber && bookingState.barber.id === b.id ? 'selected' : ''}" onclick="selectBarber(${b.id}, '${escapeHtml(b.name)}')">
-      <div style="width:60px; height:60px; margin:0 auto 10px; border-radius:50%; overflow:hidden; border:1px solid var(--color-border); background:#F5F5F5;">
+      <div style="width:60px; height:60px; margin:0 auto 10px; border-radius:50%; overflow:hidden; border:1.5px solid rgba(255,255,255,0.4); background:#000000;">
         <img src="${b.imageUrl || 'assets/images/barber-arjun.svg'}" alt="${escapeHtml(b.name)}" style="width:100%; height:100%; object-fit:cover; filter:grayscale(100%);">
       </div>
       <h4>${escapeHtml(b.name)}</h4>
-      <p style="font-size:0.8rem; color:var(--color-text-muted);">${escapeHtml(b.specialties || '')}</p>
+      <p style="font-size:0.8rem; color:rgba(255,255,255,0.75);">${escapeHtml(b.specialties || '')}</p>
     </div>
   `).join('');
 }
