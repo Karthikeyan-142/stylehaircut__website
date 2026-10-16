@@ -1,93 +1,31 @@
 /* ==========================================================================
    REACT BITS STEPPER COMPONENT
    https://reactbits.dev/components/stepper
-   Appointment Booking Page Theme: Black Page, White Border Box, White Font Inside
+   Multi-step Appointment Flow with Gliding Step Indicator & Spring Transitions
+   Monochrome Black & White Theme for StyleCut Haircut Website
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Whole Page Dark Theme
-   -------------------------------------------------------------------------- */
-body.page-booking,
-body.page-dark {
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
-  min-height: 100vh;
-}
-
-body.page-booking .header {
-  background-color: #000000 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-}
-
-body.page-booking .brand-name {
-  color: #FFFFFF !important;
-}
-
-body.page-booking .brand-sub {
-  color: #A1A1AA !important;
-}
-
-body.page-booking .nav-link {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
-body.page-booking .nav-link:hover,
-body.page-booking .nav-link.active {
-  color: #FFFFFF !important;
-}
-
-body.page-booking .section {
-  background-color: #000000 !important;
-}
-
-body.page-booking .section-tagline {
-  color: #A1A1AA !important;
-  border-left: 3px solid #FFFFFF !important;
-}
-
-body.page-booking .section-title {
-  color: #FFFFFF !important;
-}
-
-body.page-booking .section-subtitle {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
-body.page-booking .footer {
-  background-color: #000000 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
-body.page-booking .footer-legal-links a {
-  color: rgba(255, 255, 255, 0.7) !important;
-}
-
-body.page-booking .footer-legal-links a:hover {
-  color: #FFFFFF !important;
-}
-
-/* --------------------------------------------------------------------------
-   The Stepper Box: Framed White Border Box with Inside Font White
-   -------------------------------------------------------------------------- */
 :root {
   --stepper-radius: 24px;
   --stepper-width: 980px;
   --stepper-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --stepper-frame: #000000;
-  --stepper-frame-edge: #FFFFFF;
-  --stepper-well: #141418;
+  --stepper-frame: #FFFFFF;
+  --stepper-frame-edge: #E4E4E7;
+  --stepper-frame-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --stepper-well: #F4F4F5;
   --stepper-well-radius: 16px;
-  --stepper-tile: #24242A;
+  --stepper-tile: #FFFFFF;
   --stepper-tile-radius: 12px;
-  --stepper-tile-edge: rgba(255, 255, 255, 0.3);
-  --stepper-ink: #FFFFFF;
-  --stepper-muted: rgba(255, 255, 255, 0.65);
-  --stepper-faint: rgba(255, 255, 255, 0.25);
-  --stepper-solid: #FFFFFF;
-  --stepper-solid-ink: #000000;
+  --stepper-tile-edge: #E4E4E7;
+  --stepper-tile-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --stepper-ink: #18181B;
+  --stepper-muted: #71717A;
+  --stepper-faint: #D4D4D8;
+  --stepper-solid: #18181B;
+  --stepper-solid-ink: #FFFFFF;
 }
 
+/* Framed Stepper Container */
 .stepper {
   position: relative;
   display: flex;
@@ -98,17 +36,15 @@ body.page-booking .footer-legal-links a:hover {
   margin: 0 auto;
   box-sizing: border-box;
   border-radius: var(--stepper-radius);
-  color: #FFFFFF !important;
+  color: var(--stepper-ink);
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Framed White Box */
 .stepper--framed {
-  padding: 28px;
-  background: #000000 !important;
-  border: 2px solid #FFFFFF !important;
-  border-radius: var(--stepper-radius) !important;
-  box-shadow: 0 0 35px rgba(255, 255, 255, 0.08), 0 24px 48px -18px rgba(0, 0, 0, 0.95) !important;
+  padding: 24px;
+  background: var(--stepper-frame);
+  border: 1.5px solid var(--stepper-frame-edge);
+  box-shadow: var(--stepper-frame-shadow);
 }
 
 .stepper__rim {
@@ -116,13 +52,11 @@ body.page-booking .footer-legal-links a:hover {
   inset: 0;
   z-index: 2;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   pointer-events: none;
 }
 
-/* --------------------------------------------------------------------------
-   Stepper Header & Gliding Track
-   -------------------------------------------------------------------------- */
+/* Stepper Header & Gliding Track */
 .stepper__header {
   position: relative;
   width: 100%;
@@ -136,8 +70,7 @@ body.page-booking .footer-legal-links a:hover {
   gap: 4px;
   padding: 4px;
   border-radius: var(--stepper-well-radius);
-  background: #141418 !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: var(--stepper-well);
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -153,8 +86,10 @@ body.page-booking .footer-legal-links a:hover {
   top: 4px;
   left: 0;
   border-radius: var(--stepper-tile-radius);
-  background: #24242A !important;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
+  background: var(--stepper-tile);
+  box-shadow:
+    inset 0 0 0 1px var(--stepper-tile-edge),
+    var(--stepper-tile-shadow);
   opacity: 0;
   pointer-events: none;
   z-index: 1;
@@ -181,7 +116,7 @@ body.page-booking .footer-legal-links a:hover {
   border: none;
   border-radius: var(--stepper-tile-radius);
   background: none;
-  color: rgba(255, 255, 255, 0.6) !important;
+  color: var(--stepper-muted);
   font-family: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -190,17 +125,13 @@ body.page-booking .footer-legal-links a:hover {
   user-select: none;
 }
 
-.stepper__segment:hover {
-  color: #FFFFFF !important;
-}
-
 .stepper__segment:disabled {
   cursor: not-allowed;
-  opacity: 0.4;
+  opacity: 0.6;
 }
 
 .stepper__segment:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--stepper-ink);
   outline-offset: -2px;
 }
 
@@ -212,8 +143,8 @@ body.page-booking .footer-legal-links a:hover {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow: inset 0 0 0 1px var(--stepper-faint);
+  color: var(--stepper-muted);
   font-size: 11.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -222,20 +153,14 @@ body.page-booking .footer-legal-links a:hover {
 }
 
 .stepper__segment[data-status='active'] .stepper__badge {
-  box-shadow: inset 0 0 0 2px #FFFFFF !important;
-  color: #FFFFFF !important;
-  background: transparent !important;
-  font-weight: 700 !important;
+  box-shadow: inset 0 0 0 1.5px var(--stepper-ink);
+  color: var(--stepper-ink);
 }
 
 .stepper__segment[data-status='complete'] .stepper__badge {
-  background: #FFFFFF !important;
-  box-shadow: none !important;
-  color: #000000 !important;
-}
-
-.stepper__segment[data-status='complete'] .stepper__badge svg {
-  stroke: #000000 !important;
+  background: var(--stepper-solid);
+  box-shadow: none;
+  color: var(--stepper-solid-ink);
 }
 
 /* Badge Checkmark Icon */
@@ -263,7 +188,7 @@ body.page-booking .footer-legal-links a:hover {
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: var(--stepper-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
   transition: color 0.2s ease;
@@ -271,26 +196,21 @@ body.page-booking .footer-legal-links a:hover {
 
 .stepper__segment[data-status='active'] .stepper__title,
 .stepper__segment[data-status='complete'] .stepper__title {
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
+  color: var(--stepper-ink);
+  font-weight: 700;
 }
 
 .stepper__description {
   overflow: hidden;
   font-size: 10.5px;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.5) !important;
+  color: var(--stepper-muted);
   text-overflow: ellipsis;
   white-space: nowrap;
+  opacity: 0.85;
 }
 
-.stepper__segment[data-status='active'] .stepper__description {
-  color: rgba(255, 255, 255, 0.75) !important;
-}
-
-/* --------------------------------------------------------------------------
-   Stepper Body & Viewport with Spring Transitions
-   -------------------------------------------------------------------------- */
+/* Stepper Body & Viewport with Spring Transitions */
 .stepper__body {
   position: relative;
   display: flex;
@@ -349,213 +269,7 @@ body.page-booking .footer-legal-links a:hover {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Inside Panes - All Font White & Box White Styles
-   -------------------------------------------------------------------------- */
-.stepper__pane h3,
-.wizard-panel h3 {
-  color: #FFFFFF !important;
-  font-weight: 700 !important;
-}
-
-.stepper__pane p,
-.wizard-panel p {
-  color: rgba(255, 255, 255, 0.75) !important;
-}
-
-.stepper__pane label,
-.wizard-panel label,
-.form-label {
-  color: #FFFFFF !important;
-  font-weight: 600 !important;
-}
-
-/* Form Inputs & Selects - Box with White Border, Font White */
-.stepper .form-control,
-.wizard-panel .form-control {
-  background-color: #000000 !important;
-  border: 1.5px solid #FFFFFF !important;
-  color: #FFFFFF !important;
-  color-scheme: dark !important;
-  border-radius: 12px !important;
-}
-
-.stepper .form-control:focus,
-.wizard-panel .form-control:focus {
-  outline: none !important;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3) !important;
-  border-color: #FFFFFF !important;
-}
-
-.stepper select option,
-.wizard-panel select option {
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
-}
-
-.stepper input::placeholder,
-.wizard-panel input::placeholder {
-  color: rgba(255, 255, 255, 0.4) !important;
-}
-
-/* Selection Cards (Services, Barbers, Payment Options) */
-.stepper .select-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 14px;
-  margin-top: 16px;
-}
-
-.stepper .select-item,
-.wizard-panel .select-item {
-  position: relative;
-  background-color: #000000 !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
-  padding: 16px;
-  border-radius: 14px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.22s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #FFFFFF !important;
-}
-
-.stepper .select-item:hover,
-.wizard-panel .select-item:hover {
-  border-color: #FFFFFF !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.12) !important;
-}
-
-.stepper .select-item.selected,
-.wizard-panel .select-item.selected {
-  background-color: #141418 !important;
-  border: 2px solid #FFFFFF !important;
-  box-shadow: 0 0 0 1px #FFFFFF, 0 8px 24px rgba(255, 255, 255, 0.18) !important;
-  color: #FFFFFF !important;
-}
-
-.stepper .select-item h4,
-.wizard-panel .select-item h4 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-  color: #FFFFFF !important;
-}
-
-.stepper .select-item p,
-.wizard-panel .select-item p {
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.75) !important;
-  margin: 0;
-}
-
-.stepper .select-item strong,
-.stepper .select-item span,
-.wizard-panel .select-item strong,
-.wizard-panel .select-item span {
-  color: #FFFFFF !important;
-}
-
-/* Time Slot Pills */
-.stepper .slot-grid,
-.wizard-panel .slot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.stepper .slot-pill,
-.wizard-panel .slot-pill,
-.slot-btn {
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  transition: all 0.2s ease;
-}
-
-.stepper .slot-pill:hover:not(.disabled),
-.wizard-panel .slot-pill:hover:not(.disabled),
-.slot-btn:hover:not(.disabled) {
-  border-color: #FFFFFF !important;
-  transform: translateY(-1px);
-}
-
-.stepper .slot-pill.selected,
-.wizard-panel .slot-pill.selected,
-.slot-btn.selected {
-  background-color: #FFFFFF !important;
-  border-color: #FFFFFF !important;
-  color: #000000 !important;
-  font-weight: 700 !important;
-  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.3) !important;
-}
-
-.stepper .slot-pill.disabled,
-.wizard-panel .slot-pill.disabled,
-.slot-btn.disabled {
-  background-color: #121215 !important;
-  color: rgba(255, 255, 255, 0.25) !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
-  cursor: not-allowed !important;
-  text-decoration: line-through;
-}
-
-/* Modern Appointment Summary Card */
-.stepper .summary-card,
-.wizard-panel .summary-card {
-  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
-  border-radius: 16px;
-  padding: 20px;
-  background: #0E0E12 !important;
-  margin-bottom: 20px;
-  color: #FFFFFF !important;
-}
-
-.stepper .summary-row,
-.wizard-panel .summary-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.8) !important;
-}
-
-.stepper .summary-row strong,
-.wizard-panel .summary-row strong {
-  color: #FFFFFF !important;
-}
-
-.stepper .summary-row.total,
-.wizard-panel .summary-row.total {
-  border-bottom: none;
-  border-top: 2px solid #FFFFFF !important;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #FFFFFF !important;
-  padding-top: 14px;
-  margin-top: 6px;
-}
-
-.stepper .summary-row.total span,
-.wizard-panel .summary-row.total span {
-  color: #FFFFFF !important;
-}
-
-/* --------------------------------------------------------------------------
-   Stepper Footer Controls
-   -------------------------------------------------------------------------- */
+/* Stepper Footer Controls */
 .stepper__footer-wrap {
   display: grid;
   grid-template-rows: 1fr;
@@ -575,7 +289,7 @@ body.page-booking .footer-legal-links a:hover {
   justify-content: space-between;
   gap: 12px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid #F4F4F5;
   overflow: hidden;
 }
 
@@ -598,19 +312,18 @@ body.page-booking .footer-legal-links a:hover {
 }
 
 .stepper__button:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--stepper-ink);
   outline-offset: 2px;
 }
 
 .stepper__button--back {
-  background: transparent !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
-  color: #FFFFFF !important;
+  background: var(--stepper-well);
+  border: 1px solid var(--stepper-tile-edge);
+  color: var(--stepper-ink);
 }
 
 .stepper__button--back:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1) !important;
-  border-color: #FFFFFF !important;
+  background: #E4E4E7;
 }
 
 .stepper__button--back[data-hidden='true'] {
@@ -621,16 +334,15 @@ body.page-booking .footer-legal-links a:hover {
 
 .stepper__button--next {
   margin-left: auto;
-  background: #FFFFFF !important;
-  color: #000000 !important;
-  font-weight: 700 !important;
-  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.25) !important;
+  background: var(--stepper-solid);
+  color: var(--stepper-solid-ink);
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.35);
 }
 
 .stepper__button--next:hover:not(:disabled) {
-  background: #F4F4F5 !important;
-  box-shadow: 0 6px 24px rgba(255, 255, 255, 0.4) !important;
   transform: translateY(-1px);
+  box-shadow: 0 6px 18px -3px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.15);
 }
 
 .stepper__button--next:active:not(:disabled) {
@@ -638,60 +350,134 @@ body.page-booking .footer-legal-links a:hover {
 }
 
 .stepper__button:disabled {
-  opacity: 0.4;
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none !important;
 }
 
-/* Panel Buttons */
-body.page-booking .btn-outline {
-  border: 1.5px solid #FFFFFF !important;
-  color: #FFFFFF !important;
-  background: transparent !important;
+/* Modern Card & Selection Grids inside Stepper */
+.stepper .select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
 }
 
-body.page-booking .btn-outline:hover {
-  background: #FFFFFF !important;
-  color: #000000 !important;
+.stepper .select-item {
+  position: relative;
+  border: 1.5px solid #E4E4E7;
+  padding: 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s ease;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-/* Confirmation Box on Dark Theme */
-body.page-booking #confirmationBox > div {
-  background: #000000 !important;
-  border: 2px solid #FFFFFF !important;
-  color: #FFFFFF !important;
+.stepper .select-item:hover {
+  border-color: #A1A1AA;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+}
+
+.stepper .select-item.selected {
+  border-color: #000000;
+  background-color: #FAFAFA;
+  box-shadow: 0 0 0 1px #000000, 0 8px 24px -8px rgba(0, 0, 0, 0.12);
+}
+
+.stepper .select-item h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #18181B;
+}
+
+.stepper .select-item p {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #71717A;
+  margin: 0;
+}
+
+/* Time Slot Pills */
+.stepper .slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stepper .slot-pill {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #E4E4E7;
+  background: #FFFFFF;
+  color: #18181B;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.stepper .slot-pill:hover:not(.disabled) {
+  border-color: #18181B;
+}
+
+.stepper .slot-pill.selected {
+  background: #000000;
+  border-color: #000000;
+  color: #FFFFFF;
+}
+
+.stepper .slot-pill.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  background: #F4F4F5;
+}
+
+/* Modern Appointment Summary Card */
+.stepper .summary-card {
+  border: 1.5px solid #E4E4E7;
   border-radius: 16px;
+  padding: 20px;
+  background: #FAFAFA;
+  margin-bottom: 20px;
 }
 
-body.page-booking #confirmationBox h2,
-body.page-booking #confirmationBox p,
-body.page-booking #confirmationBox strong,
-body.page-booking #confirmationBox span {
-  color: #FFFFFF !important;
+.stepper .summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #E4E4E7;
+  font-size: 0.9rem;
+  color: #52525B;
 }
 
-body.page-booking #confirmationBox [style*="border-radius: 50%"] {
-  background: #FFFFFF !important;
-  color: #000000 !important;
+.stepper .summary-row strong {
+  color: #18181B;
 }
 
-body.page-booking #confirmationBox [style*="background: #F5F5F5"] {
-  background: #141418 !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  color: #FFFFFF !important;
-  border-radius: 12px;
-}
-
-body.page-booking #confirmationBox [style*="background: #F5F5F5"] h4,
-body.page-booking #confirmationBox [style*="background: #F5F5F5"] p {
-  color: #FFFFFF !important;
+.stepper .summary-row.total {
+  border-bottom: none;
+  border-top: 2px solid #18181B;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181B;
+  padding-top: 14px;
+  margin-top: 6px;
 }
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .stepper--framed {
     padding: 16px;
-    border-radius: 18px !important;
+    border-radius: 18px;
   }
   .stepper__segment {
     padding: 0 8px;

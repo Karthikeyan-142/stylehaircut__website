@@ -13,7 +13,7 @@
   <!-- Official Razorpay Checkout Script -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
-<body class="page-booking page-dark">
+<body>
 
   <!-- Header -->
   <header class="header">
@@ -81,11 +81,11 @@
             <!-- Step 1: Select Hairstyle -->
             <div class="stepper__pane wizard-panel active" id="panelStep1" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 1: Select Your Preferred Hairstyle</h3>
-              <p style="margin-bottom:20px; font-size:0.95rem;">Choose from our signature catalog or consult with your master barber upon arrival.</p>
+              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Choose from our signature catalog or consult with your master barber upon arrival.</p>
               
               <div class="form-group" style="max-width:440px;">
                 <label class="form-label" for="hairstyleSelect" style="font-weight:600; margin-bottom:8px; display:block;">Signature Hairstyle</label>
-                <select id="hairstyleSelect" class="form-control" style="height:44px; border-radius:12px; font-size:0.92rem; padding:0 14px;">
+                <select id="hairstyleSelect" class="form-control" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.92rem; padding:0 14px;">
                   <option value="0">Standard Barber Consultation (Decide at Salon)</option>
                   <option value="1">Low Fade</option>
                   <option value="2">Mid Fade</option>
@@ -113,7 +113,7 @@
             <!-- Step 2: Select Salon Service -->
             <div class="stepper__pane wizard-panel" id="panelStep2" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 2: Select a Salon Service</h3>
-              <p style="margin-bottom:16px; font-size:0.95rem;">Prices and durations are verified from our salon backend database.</p>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Prices and durations are verified from our salon backend database.</p>
               <div id="servicesSelectGrid" class="select-grid">
                 <!-- Injected dynamically by booking.js -->
               </div>
@@ -122,7 +122,7 @@
             <!-- Step 3: Select Barber -->
             <div class="stepper__pane wizard-panel" id="panelStep3" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 3: Select Your Barber</h3>
-              <p style="margin-bottom:16px; font-size:0.95rem;">Select a dedicated master stylist or choose "Any Available Barber" for maximum flexibility.</p>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Select a dedicated master stylist or choose "Any Available Barber" for maximum flexibility.</p>
               <div id="barbersSelectGrid" class="select-grid">
                 <!-- Injected dynamically by booking.js -->
               </div>
@@ -131,18 +131,18 @@
             <!-- Step 4: Select Date -->
             <div class="stepper__pane wizard-panel" id="panelStep4" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 4: Select Appointment Date</h3>
-              <p style="margin-bottom:16px; font-size:0.95rem;">Select an upcoming date (within the next 30 days). Past dates and unavailable salon holidays are disabled.</p>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Select an upcoming date (within the next 30 days). Past dates and unavailable salon holidays are disabled.</p>
               
               <div class="form-group" style="max-width:340px; margin: 24px 0;">
                 <label class="form-label" for="bookingDate" style="font-weight:600; margin-bottom:8px; display:block;">Appointment Date</label>
-                <input type="date" id="bookingDate" class="form-control" style="height:44px; border-radius:12px; font-size:0.95rem; padding:0 14px;" required>
+                <input type="date" id="bookingDate" class="form-control" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
               </div>
             </div>
 
             <!-- Step 5: Select Time Slot -->
             <div class="stepper__pane wizard-panel" id="panelStep5" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 5: Select Available Time Slot</h3>
-              <p style="margin-bottom:16px; font-size:0.95rem;">Time slots are queried dynamically from MySQL. Unavailable and conflicting slots are blocked to prevent double-booking.</p>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Time slots are queried dynamically from MySQL. Unavailable and conflicting slots are blocked to prevent double-booking.</p>
               
               <div id="slotsContainer">
                 <!-- Injected dynamically by booking.js -->
@@ -152,23 +152,23 @@
             <!-- Step 6: Customer Details -->
             <div class="stepper__pane wizard-panel" id="panelStep6" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 6: Customer Information</h3>
-              <p style="margin-bottom:20px; font-size:0.95rem;">Your details are used for booking verification, SMS, and WhatsApp appointment confirmations.</p>
+              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Your details are used for booking verification, SMS, and WhatsApp appointment confirmations.</p>
 
               <div style="max-width:480px;">
                 <div class="form-group" style="margin-bottom:16px;">
                   <label class="form-label" for="custName" style="font-weight:600; margin-bottom:6px; display:block;">Full Name</label>
-                  <input type="text" id="custName" class="form-control" placeholder="e.g. Rahul Sharma" style="height:44px; border-radius:12px; font-size:0.95rem; padding:0 14px;" required>
+                  <input type="text" id="custName" class="form-control" placeholder="e.g. Rahul Sharma" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
                 </div>
 
                 <div class="form-group" style="margin-bottom:16px;">
                   <label class="form-label" for="custPhone" style="font-weight:600; margin-bottom:6px; display:block;">Mobile Number (with Country Code)</label>
-                  <input type="tel" id="custPhone" class="form-control" placeholder="+91 9876543210" style="height:44px; border-radius:12px; font-size:0.95rem; padding:0 14px;" required>
-                  <small style="font-size:0.8rem; margin-top:4px; display:block; opacity:0.75;">Required for official WhatsApp confirmation message.</small>
+                  <input type="tel" id="custPhone" class="form-control" placeholder="+91 9876543210" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
+                  <small style="color:#71717A; font-size:0.8rem; margin-top:4px; display:block;">Required for official WhatsApp confirmation message.</small>
                 </div>
 
                 <div class="form-group" style="margin-bottom:16px;">
                   <label class="form-label" for="custEmail" style="font-weight:600; margin-bottom:6px; display:block;">Email Address</label>
-                  <input type="email" id="custEmail" class="form-control" placeholder="rahul@example.com" style="height:44px; border-radius:12px; font-size:0.95rem; padding:0 14px;" required>
+                  <input type="email" id="custEmail" class="form-control" placeholder="rahul@example.com" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
                 </div>
               </div>
             </div>
@@ -176,7 +176,7 @@
             <!-- Step 7: Summary Review -->
             <div class="stepper__pane wizard-panel" id="panelStep7" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 7: Review Appointment Summary</h3>
-              <p style="margin-bottom:16px; font-size:0.95rem;">Please review your appointment and pricing before proceeding to payment.</p>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Please review your appointment and pricing before proceeding to payment.</p>
 
               <div id="appointmentSummaryCard">
                 <!-- Injected dynamically by booking.js -->
@@ -186,23 +186,23 @@
             <!-- Step 8: Payment Options -->
             <div class="stepper__pane wizard-panel" id="panelStep8" role="tabpanel">
               <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 8: Choose Payment Method</h3>
-              <p style="margin-bottom:20px; font-size:0.95rem;">Secure server-side verified online payment via Razorpay or Pay at Salon.</p>
+              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Secure server-side verified online payment via Razorpay or Pay at Salon.</p>
 
               <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px;">
                 <div class="select-item payment-option-card selected" data-option="ONLINE_FULL" onclick="setPaymentOption('ONLINE_FULL')">
                   <h4>Razorpay Online Payment</h4>
-                  <p style="font-size:0.85rem; margin:8px 0; opacity:0.8;">
+                  <p style="color:#71717A; font-size:0.85rem; margin:8px 0;">
                     Pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or Net Banking.
                   </p>
-                  <div style="font-weight:700; font-size:0.9rem; color:#FFFFFF;">Instant Confirmation &amp; WhatsApp Receipt</div>
+                  <div style="font-weight:700; font-size:0.9rem; color:#18181B;">Instant Confirmation &amp; WhatsApp Receipt</div>
                 </div>
 
                 <div class="select-item payment-option-card" data-option="PAY_AT_SALON" onclick="setPaymentOption('PAY_AT_SALON')">
                   <h4>Pay at Salon</h4>
-                  <p style="font-size:0.85rem; margin:8px 0; opacity:0.8;">
+                  <p style="color:#71717A; font-size:0.85rem; margin:8px 0;">
                     Pay in cash or UPI at the front desk when you arrive for your haircut.
                   </p>
-                  <div style="font-weight:700; font-size:0.9rem; color:#FFFFFF;">Confirmed Booking</div>
+                  <div style="font-weight:700; font-size:0.9rem; color:#18181B;">Confirmed Booking</div>
                 </div>
               </div>
             </div>
