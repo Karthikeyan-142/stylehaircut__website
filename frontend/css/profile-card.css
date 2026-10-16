@@ -120,56 +120,9 @@
   z-index: 3;
 }
 
-/* Holographic Foil Layer with Spectrum Gradients */
+/* Holographic Foil Layer - Disabled to keep barber portraits pristine without squares over faces */
 .profile-card__holo {
-  --pc-spectrum: repeating-linear-gradient(
-    0deg,
-    hsl(2, 100%, 73%) 5%,
-    hsl(53, 100%, 69%) 10%,
-    hsl(93, 100%, 69%) 15%,
-    hsl(176, 100%, 76%) 20%,
-    hsl(228, 100%, 74%) 25%,
-    hsl(260, 100%, 76%) 30%,
-    hsl(2, 100%, 73%) 35%
-  );
-  --pc-bars: repeating-linear-gradient(
-    -45deg,
-    #0e152e 0%,
-    hsl(180, 10%, 60%) 3.8%,
-    hsl(180, 29%, 66%) 4.5%,
-    hsl(180, 10%, 60%) 5.2%,
-    #0e152e 10%,
-    #0e152e 12%
-  );
-  --pc-falloff: radial-gradient(
-    farthest-corner circle at var(--pc-pointer-x) var(--pc-pointer-y),
-    hsla(0, 0%, 0%, 0.1) 12%,
-    hsla(0, 0%, 0%, 0.15) 20%,
-    hsla(0, 0%, 0%, 0.25) 120%
-  );
-  background-image: var(--pc-spectrum), var(--pc-bars), var(--pc-falloff);
-  background-position:
-    0 var(--pc-band-y),
-    var(--pc-band-x) var(--pc-band-y),
-    center;
-  background-size:
-    500% 500%,
-    300% 300%,
-    200% 200%;
-  background-blend-mode: color, hard-light;
-  mix-blend-mode: var(--pc-blend);
-  filter: brightness(calc(0.66 + 0.19 * var(--pc-active))) contrast(calc(1.33 + 0.17 * var(--pc-active)))
-    saturate(calc(0.33 + 0.17 * var(--pc-active))) var(--pc-holo-filter);
-  opacity: calc(var(--pc-holo) * var(--pc-holo-gain) * (0.55 + 0.45 * var(--pc-active)));
-  -webkit-mask-image: var(--pc-pattern);
-  -webkit-mask-size: var(--pc-pattern-size);
-  -webkit-mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
-  -webkit-mask-repeat: repeat;
-  mask-image: var(--pc-pattern);
-  mask-size: var(--pc-pattern-size);
-  mask-position: calc(50% - var(--pc-shift-x) * 1.5) calc(65% - var(--pc-shift-y) * 1.5);
-  mask-repeat: repeat;
-  z-index: 2;
+  display: none !important;
 }
 
 /* Secondary Holographic Glow & Iridescent Shift */
