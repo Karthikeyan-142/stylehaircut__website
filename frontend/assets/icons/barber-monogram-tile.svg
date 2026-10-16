@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90" fill="none">
+  <!-- Stylized Geometric Scissors Monogram Tile -->
+  <g transform="translate(45, 45) scale(0.92) translate(-45, -45)">
+    <!-- Diagonal Precision Shears Left -->
+    <path d="M26 22 L64 68" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <!-- Diagonal Precision Shears Right -->
+    <path d="M64 22 L26 68" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Scissor Finger Loops -->
+    <circle cx="24" cy="70" r="8" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+    <circle cx="66" cy="70" r="8" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+    
+    <!-- Central Pivot Screw -->
+    <circle cx="45" cy="45" r="3.5" fill="#FFFFFF"/>
+    
+    <!-- Geometric Corner Accents (Monogram Stipple Effect) -->
+    <path d="M12 18 L18 12 M72 12 L78 18 M12 72 L18 78 M72 78 L78 72" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="45" cy="14" r="1.8" fill="#FFFFFF"/>
+    <circle cx="45" cy="76" r="1.8" fill="#FFFFFF"/>
+    <circle cx="14" cy="45" r="1.8" fill="#FFFFFF"/>
+    <circle cx="76" cy="45" r="1.8" fill="#FFFFFF"/>
+    
+    <!-- Sparkling Diamond Stipples -->
+    <path d="M20 32 L22 35 L20 38 L18 35 Z" fill="#FFFFFF"/>
+    <path d="M70 32 L72 35 L70 38 L68 35 Z" fill="#FFFFFF"/>
+    <path d="M45 28 L47 31 L45 34 L43 31 Z" fill="#FFFFFF"/>
+    <path d="M45 56 L47 59 L45 62 L43 59 Z" fill="#FFFFFF"/>
+  </g>
+</svg>
