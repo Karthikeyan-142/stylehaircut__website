@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/stepper.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
   <!-- Official Razorpay Checkout Script -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
@@ -17,7 +18,7 @@
   <!-- Header -->
   <header class="header">
     <div class="container header-container">
-      <a href="index.html" class="brand-logo">
+      <a href="index.html" class="brand-logo" aria-label="StyleCut Home">
         <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
         <div class="brand-text">
           <span class="brand-name">StyleCut</span>
@@ -25,7 +26,7 @@
         </div>
       </a>
 
-      <nav>
+      <nav aria-label="Main Navigation">
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">HOME</a></li>
           <li><a href="hairstyles.html" class="nav-link">HAIRSTYLES</a></li>
@@ -37,7 +38,7 @@
 
       <div class="nav-actions">
         <div class="nav-auth-state"></div>
-        <button class="hamburger">
+        <button class="hamburger" aria-label="Toggle Navigation Menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -45,6 +46,17 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="hairstyles.html" class="nav-link">Hairstyles</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="barbers.html" class="nav-link">Barbers</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
+  </div>
 
   <main class="section">
     <div class="container booking-wizard">
@@ -54,212 +66,172 @@
         <p class="section-subtitle">Real-time barber availability, transparent pricing, and instant WhatsApp booking confirmation.</p>
       </div>
 
-      <!-- Steps Progress Header -->
-      <div class="wizard-steps">
-        <div class="wizard-step active" onclick="goToStep(1)">
-          <span class="step-num">1</span>
-          <span>Style</span>
-        </div>
-        <div class="wizard-step" onclick="goToStep(2)">
-          <span class="step-num">2</span>
-          <span>Service</span>
-        </div>
-        <div class="wizard-step" onclick="goToStep(3)">
-          <span class="step-num">3</span>
-          <span>Barber</span>
-        </div>
-        <div class="wizard-step" onclick="goToStep(4)">
-          <span class="step-num">4</span>
-          <span>Date</span>
-        </div>
-        <div class="wizard-step" onclick="goToStep(5)">
-          <span class="step-num">5</span>
-          <span>Time</span>
-        </div>
-        <div class="wizard-step" onclick="goToStep(6)">
-          <span class="step-num">6</span>
-          <span>Details</span>
-        </div>
-        <div class="wizard-step" onclick="goToStep(7)">
-          <span class="step-num">7</span>
-          <span>Summary</span>
-        </div>
-        <div class="wizard-step" onclick="goToStep(8)">
-          <span class="step-num">8</span>
-          <span>Payment</span>
-        </div>
-      </div>
-
-      <!-- Step 1: Select Hairstyle -->
-      <div class="wizard-panel active" id="panelStep1">
-        <h3>Step 1: Select Your Preferred Hairstyle</h3>
-        <p style="margin-bottom:16px;">Choose from our signature catalog or consult with your barber upon arrival.</p>
-        
-        <div class="form-group" style="max-width:400px;">
-          <label class="form-label" for="hairstyleSelect">Hairstyle Catalog</label>
-          <select id="hairstyleSelect" class="form-control">
-            <option value="0">Standard Barber Consultation (Decide at Salon)</option>
-            <option value="1">Low Fade</option>
-            <option value="2">Mid Fade</option>
-            <option value="3">High Fade</option>
-            <option value="4">Skin Fade</option>
-            <option value="5">Textured Crop</option>
-            <option value="6">Crew Cut</option>
-            <option value="7">Undercut</option>
-            <option value="8">Modern Quiff</option>
-            <option value="9">Pompadour</option>
-            <option value="10">Buzz Cut</option>
-            <option value="11">Classic Side Part</option>
-            <option value="12">Slick Back</option>
-            <option value="13">Curly Top Fade</option>
-            <option value="14">Taper Fade</option>
-            <option value="15">French Crop</option>
-          </select>
-        </div>
-
-        <div class="wizard-nav">
-          <a href="hairstyles.html" class="btn btn-outline">Browse Visual Lookbook</a>
-          <button type="button" class="btn btn-primary" onclick="nextStep()">Continue to Services &rarr;</button>
-        </div>
-      </div>
-
-      <!-- Step 2: Select Salon Service -->
-      <div class="wizard-panel" id="panelStep2">
-        <h3>Step 2: Select a Salon Service</h3>
-        <p>Prices and durations are verified from our salon backend database.</p>
-        <div id="servicesSelectGrid" class="select-grid">
-          <!-- Injected dynamically -->
-        </div>
-
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline" onclick="prevStep()">&larr; Back</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep()">Continue to Barber &rarr;</button>
-        </div>
-      </div>
-
-      <!-- Step 3: Select Barber -->
-      <div class="wizard-panel" id="panelStep3">
-        <h3>Step 3: Select Your Barber</h3>
-        <p>Select a dedicated master stylist or choose "Any Available Barber" for maximum flexibility.</p>
-        <div id="barbersSelectGrid" class="select-grid">
-          <!-- Injected dynamically -->
-        </div>
-
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline" onclick="prevStep()">&larr; Back</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep()">Continue to Date &rarr;</button>
-        </div>
-      </div>
-
-      <!-- Step 4: Select Date -->
-      <div class="wizard-panel" id="panelStep4">
-        <h3>Step 4: Select Appointment Date</h3>
-        <p>Select an upcoming date (within the next 30 days). Past dates and unavailable salon holidays are disabled.</p>
-        
-        <div class="form-group" style="max-width:320px; margin: 24px 0;">
-          <label class="form-label" for="bookingDate">Appointment Date</label>
-          <input type="date" id="bookingDate" class="form-control" required>
-        </div>
-
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline" onclick="prevStep()">&larr; Back</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep()">Load Available Slots &rarr;</button>
-        </div>
-      </div>
-
-      <!-- Step 5: Select Time Slot -->
-      <div class="wizard-panel" id="panelStep5">
-        <h3>Step 5: Select Available Time Slot</h3>
-        <p>Time slots are queried dynamically from MySQL. Unavailable and conflicting slots are blocked to prevent double-booking.</p>
-        
-        <div id="slotsContainer">
-          <!-- Injected dynamically -->
-        </div>
-
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline" onclick="prevStep()">&larr; Back</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep()">Customer Details &rarr;</button>
-        </div>
-      </div>
-
-      <!-- Step 6: Customer Details -->
-      <div class="wizard-panel" id="panelStep6">
-        <h3>Step 6: Customer Information</h3>
-        <p>Your details are used for booking verification, SMS, and WhatsApp appointment confirmations.</p>
-
-        <div style="max-width:480px; margin-top:20px;">
-          <div class="form-group">
-            <label class="form-label" for="custName">Full Name</label>
-            <input type="text" id="custName" class="form-control" placeholder="e.g. Rahul Sharma" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="custPhone">Mobile Number (with Country Code)</label>
-            <input type="tel" id="custPhone" class="form-control" placeholder="+91 9876543210" required>
-            <small style="color:var(--color-text-muted);">Required for official WhatsApp confirmation message.</small>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="custEmail">Email Address</label>
-            <input type="email" id="custEmail" class="form-control" placeholder="rahul@example.com" required>
+      <!-- React Bits Stepper (Multi-Step Flow with Gliding Indicator & Spring Transitions) -->
+      <div class="stepper stepper--framed" id="bookingStepper">
+        <div class="stepper__header">
+          <div class="stepper__track" id="stepperTrack" role="tablist" aria-label="Appointment Booking Steps">
+            <span class="stepper__glider" id="stepperGlider" aria-hidden="true"></span>
+            <!-- Populated dynamically by stepper.js with step badges, titles and descriptions -->
           </div>
         </div>
 
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline" onclick="prevStep()">&larr; Back</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep()">Review Summary &rarr;</button>
-        </div>
-      </div>
+        <div class="stepper__body">
+          <div class="stepper__viewport" id="stepperViewport">
 
-      <!-- Step 7: Summary Review -->
-      <div class="wizard-panel" id="panelStep7">
-        <h3>Step 7: Review Appointment Summary</h3>
-        <p style="margin-bottom:16px;">Please review your appointment and pricing before proceeding to payment.</p>
+            <!-- Step 1: Select Hairstyle -->
+            <div class="stepper__pane wizard-panel active" id="panelStep1" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 1: Select Your Preferred Hairstyle</h3>
+              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Choose from our signature catalog or consult with your master barber upon arrival.</p>
+              
+              <div class="form-group" style="max-width:440px;">
+                <label class="form-label" for="hairstyleSelect" style="font-weight:600; margin-bottom:8px; display:block;">Signature Hairstyle</label>
+                <select id="hairstyleSelect" class="form-control" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.92rem; padding:0 14px;">
+                  <option value="0">Standard Barber Consultation (Decide at Salon)</option>
+                  <option value="1">Low Fade</option>
+                  <option value="2">Mid Fade</option>
+                  <option value="3">High Fade</option>
+                  <option value="4">Skin Fade</option>
+                  <option value="5">Textured Crop</option>
+                  <option value="6">Crew Cut</option>
+                  <option value="7">Undercut</option>
+                  <option value="8">Modern Quiff</option>
+                  <option value="9">Pompadour</option>
+                  <option value="10">Buzz Cut</option>
+                  <option value="11">Classic Side Part</option>
+                  <option value="12">Slick Back</option>
+                  <option value="13">Curly Top Fade</option>
+                  <option value="14">Taper Fade</option>
+                  <option value="15">French Crop</option>
+                </select>
+              </div>
 
-        <div id="appointmentSummaryCard">
-          <!-- Injected dynamically -->
-        </div>
+              <div style="margin-top:18px;">
+                <a href="hairstyles.html" class="btn btn-outline" style="border-radius:10px; font-size:0.85rem; padding:8px 16px;">Browse Visual Lookbook →</a>
+              </div>
+            </div>
 
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline" onclick="prevStep()">&larr; Back</button>
-          <button type="button" class="btn btn-primary" onclick="nextStep()">Payment Options &rarr;</button>
-        </div>
-      </div>
+            <!-- Step 2: Select Salon Service -->
+            <div class="stepper__pane wizard-panel" id="panelStep2" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 2: Select a Salon Service</h3>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Prices and durations are verified from our salon backend database.</p>
+              <div id="servicesSelectGrid" class="select-grid">
+                <!-- Injected dynamically by booking.js -->
+              </div>
+            </div>
 
-      <!-- Step 8: Payment Options -->
-      <div class="wizard-panel" id="panelStep8">
-        <h3>Step 8 &amp; 9: Choose Payment Method</h3>
-        <p style="margin-bottom:20px;">Secure server-side verified online payment via Razorpay or Pay at Salon.</p>
+            <!-- Step 3: Select Barber -->
+            <div class="stepper__pane wizard-panel" id="panelStep3" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 3: Select Your Barber</h3>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Select a dedicated master stylist or choose "Any Available Barber" for maximum flexibility.</p>
+              <div id="barbersSelectGrid" class="select-grid">
+                <!-- Injected dynamically by booking.js -->
+              </div>
+            </div>
 
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px;">
-          <div class="select-item payment-option-card selected" data-option="ONLINE_FULL" onclick="setPaymentOption('ONLINE_FULL')">
-            <h4>Razorpay Online Payment</h4>
-            <p style="color:var(--color-text-muted); font-size:0.85rem; margin:8px 0;">
-              Pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or Net Banking.
-            </p>
-            <div style="font-weight:700; font-size:0.9rem;">Instant Confirmation &amp; WhatsApp Receipt</div>
+            <!-- Step 4: Select Date -->
+            <div class="stepper__pane wizard-panel" id="panelStep4" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 4: Select Appointment Date</h3>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Select an upcoming date (within the next 30 days). Past dates and unavailable salon holidays are disabled.</p>
+              
+              <div class="form-group" style="max-width:340px; margin: 24px 0;">
+                <label class="form-label" for="bookingDate" style="font-weight:600; margin-bottom:8px; display:block;">Appointment Date</label>
+                <input type="date" id="bookingDate" class="form-control" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
+              </div>
+            </div>
+
+            <!-- Step 5: Select Time Slot -->
+            <div class="stepper__pane wizard-panel" id="panelStep5" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 5: Select Available Time Slot</h3>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Time slots are queried dynamically from MySQL. Unavailable and conflicting slots are blocked to prevent double-booking.</p>
+              
+              <div id="slotsContainer">
+                <!-- Injected dynamically by booking.js -->
+              </div>
+            </div>
+
+            <!-- Step 6: Customer Details -->
+            <div class="stepper__pane wizard-panel" id="panelStep6" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 6: Customer Information</h3>
+              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Your details are used for booking verification, SMS, and WhatsApp appointment confirmations.</p>
+
+              <div style="max-width:480px;">
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label class="form-label" for="custName" style="font-weight:600; margin-bottom:6px; display:block;">Full Name</label>
+                  <input type="text" id="custName" class="form-control" placeholder="e.g. Rahul Sharma" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label class="form-label" for="custPhone" style="font-weight:600; margin-bottom:6px; display:block;">Mobile Number (with Country Code)</label>
+                  <input type="tel" id="custPhone" class="form-control" placeholder="+91 9876543210" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
+                  <small style="color:#71717A; font-size:0.8rem; margin-top:4px; display:block;">Required for official WhatsApp confirmation message.</small>
+                </div>
+
+                <div class="form-group" style="margin-bottom:16px;">
+                  <label class="form-label" for="custEmail" style="font-weight:600; margin-bottom:6px; display:block;">Email Address</label>
+                  <input type="email" id="custEmail" class="form-control" placeholder="rahul@example.com" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 7: Summary Review -->
+            <div class="stepper__pane wizard-panel" id="panelStep7" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 7: Review Appointment Summary</h3>
+              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Please review your appointment and pricing before proceeding to payment.</p>
+
+              <div id="appointmentSummaryCard">
+                <!-- Injected dynamically by booking.js -->
+              </div>
+            </div>
+
+            <!-- Step 8: Payment Options -->
+            <div class="stepper__pane wizard-panel" id="panelStep8" role="tabpanel">
+              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 8: Choose Payment Method</h3>
+              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Secure server-side verified online payment via Razorpay or Pay at Salon.</p>
+
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px;">
+                <div class="select-item payment-option-card selected" data-option="ONLINE_FULL" onclick="setPaymentOption('ONLINE_FULL')">
+                  <h4>Razorpay Online Payment</h4>
+                  <p style="color:#71717A; font-size:0.85rem; margin:8px 0;">
+                    Pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or Net Banking.
+                  </p>
+                  <div style="font-weight:700; font-size:0.9rem; color:#18181B;">Instant Confirmation &amp; WhatsApp Receipt</div>
+                </div>
+
+                <div class="select-item payment-option-card" data-option="PAY_AT_SALON" onclick="setPaymentOption('PAY_AT_SALON')">
+                  <h4>Pay at Salon</h4>
+                  <p style="color:#71717A; font-size:0.85rem; margin:8px 0;">
+                    Pay in cash or UPI at the front desk when you arrive for your haircut.
+                  </p>
+                  <div style="font-weight:700; font-size:0.9rem; color:#18181B;">Confirmed Booking</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 10: Confirmation Panel -->
+            <div class="stepper__pane wizard-panel" id="panelStep10" role="tabpanel">
+              <div id="confirmationBox">
+                <!-- Injected dynamically with booking reference & WhatsApp fallback -->
+              </div>
+            </div>
+
           </div>
 
-          <div class="select-item payment-option-card" data-option="PAY_AT_SALON" onclick="setPaymentOption('PAY_AT_SALON')">
-            <h4>Pay at Salon</h4>
-            <p style="color:var(--color-text-muted); font-size:0.85rem; margin:8px 0;">
-              Pay in cash or UPI at the front desk when you arrive for your haircut.
-            </p>
-            <div style="font-weight:700; font-size:0.9rem;">Confirmed Booking</div>
+          <!-- Stepper Unified Spring Controls Footer -->
+          <div class="stepper__footer-wrap" id="stepperFooterWrap">
+            <div class="stepper__footer">
+              <button type="button" class="stepper__button stepper__button--back" id="stepperBackBtn" onclick="prevStep()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Back</span>
+              </button>
+              <button type="button" class="stepper__button stepper__button--next" id="stepperNextBtn" onclick="handleStepperNext()">
+                <span id="stepperNextBtnLabel">Continue to Services →</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="wizard-nav">
-          <button type="button" class="btn btn-outline" onclick="prevStep()">&larr; Back</button>
-          <button type="button" id="confirmBookingBtn" class="btn btn-primary btn-lg" onclick="initiatePaymentAndBooking()">Confirm &amp; Proceed &rarr;</button>
-        </div>
-      </div>
-
-      <!-- Step 10: Confirmation Panel -->
-      <div class="wizard-panel" id="panelStep10">
-        <div id="confirmationBox">
-          <!-- Injected dynamically with booking reference & WhatsApp fallback -->
-        </div>
+        <span class="stepper__rim" aria-hidden="true"></span>
       </div>
 
     </div>
@@ -275,6 +247,8 @@
           <span>•</span>
           <a href="services.html">Services</a>
           <span>•</span>
+          <a href="barbers.html">Barbers</a>
+          <span>•</span>
           <a href="my-bookings.html">My Bookings</a>
         </div>
       </div>
@@ -284,6 +258,7 @@
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
+  <script src="js/stepper.js"></script>
   <script src="js/booking.js"></script>
 </body>
 </html>

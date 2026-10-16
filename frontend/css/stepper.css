@@ -1,0 +1,500 @@
+/* ==========================================================================
+   REACT BITS STEPPER COMPONENT
+   https://reactbits.dev/components/stepper
+   Multi-step Appointment Flow with Gliding Step Indicator & Spring Transitions
+   Monochrome Black & White Theme for StyleCut Haircut Website
+   ========================================================================== */
+
+:root {
+  --stepper-radius: 24px;
+  --stepper-width: 980px;
+  --stepper-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --stepper-frame: #FFFFFF;
+  --stepper-frame-edge: #E4E4E7;
+  --stepper-frame-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+  --stepper-well: #F4F4F5;
+  --stepper-well-radius: 16px;
+  --stepper-tile: #FFFFFF;
+  --stepper-tile-radius: 12px;
+  --stepper-tile-edge: #E4E4E7;
+  --stepper-tile-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --stepper-ink: #18181B;
+  --stepper-muted: #71717A;
+  --stepper-faint: #D4D4D8;
+  --stepper-solid: #18181B;
+  --stepper-solid-ink: #FFFFFF;
+}
+
+/* Framed Stepper Container */
+.stepper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--stepper-width));
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-radius: var(--stepper-radius);
+  color: var(--stepper-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stepper--framed {
+  padding: 24px;
+  background: var(--stepper-frame);
+  border: 1.5px solid var(--stepper-frame-edge);
+  box-shadow: var(--stepper-frame-shadow);
+}
+
+.stepper__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+/* Stepper Header & Gliding Track */
+.stepper__header {
+  position: relative;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.stepper__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--stepper-well-radius);
+  background: var(--stepper-well);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stepper__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gliding Active Indicator Pill */
+.stepper__glider {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  border-radius: var(--stepper-tile-radius);
+  background: var(--stepper-tile);
+  box-shadow:
+    inset 0 0 0 1px var(--stepper-tile-edge),
+    var(--stepper-tile-shadow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition:
+    transform 480ms var(--stepper-spring),
+    width 480ms var(--stepper-spring),
+    height 480ms var(--stepper-spring),
+    opacity 220ms ease;
+  will-change: transform, width, opacity;
+}
+
+/* Step Segments */
+.stepper__segment {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--stepper-tile-radius);
+  background: none;
+  color: var(--stepper-muted);
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 2;
+  transition: color 0.2s ease, opacity 0.2s ease;
+  user-select: none;
+}
+
+.stepper__segment:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.stepper__segment:focus-visible {
+  outline: 2px solid var(--stepper-ink);
+  outline-offset: -2px;
+}
+
+/* Segment Badges */
+.stepper__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--stepper-faint);
+  color: var(--stepper-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.stepper__segment[data-status='active'] .stepper__badge {
+  box-shadow: inset 0 0 0 1.5px var(--stepper-ink);
+  color: var(--stepper-ink);
+}
+
+.stepper__segment[data-status='complete'] .stepper__badge {
+  background: var(--stepper-solid);
+  box-shadow: none;
+  color: var(--stepper-solid-ink);
+}
+
+/* Badge Checkmark Icon */
+.stepper__check-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Step Label & Subtitle */
+.stepper__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  text-align: left;
+}
+
+.stepper__title {
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--stepper-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.stepper__segment[data-status='active'] .stepper__title,
+.stepper__segment[data-status='complete'] .stepper__title {
+  color: var(--stepper-ink);
+  font-weight: 700;
+}
+
+.stepper__description {
+  overflow: hidden;
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--stepper-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+/* Stepper Body & Viewport with Spring Transitions */
+.stepper__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stepper__viewport {
+  position: relative;
+  overflow: hidden;
+  transition: height 380ms var(--stepper-spring);
+  will-change: height;
+  min-height: 280px;
+}
+
+.stepper__pane {
+  box-sizing: border-box;
+  outline: none;
+  width: 100%;
+  display: none;
+}
+
+.stepper__pane.active {
+  display: block;
+}
+
+.stepper__pane--slide-in-right {
+  display: block;
+  animation: stepperSlideInRight 380ms var(--stepper-spring) forwards;
+}
+
+.stepper__pane--slide-in-left {
+  display: block;
+  animation: stepperSlideInLeft 380ms var(--stepper-spring) forwards;
+}
+
+@keyframes stepperSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stepperSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Stepper Footer Controls */
+.stepper__footer-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 380ms var(--stepper-spring), opacity 0.2s ease;
+  margin-top: 24px;
+}
+
+.stepper__footer-wrap[data-hidden='true'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stepper__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #F4F4F5;
+  overflow: hidden;
+}
+
+.stepper__button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.stepper__button:focus-visible {
+  outline: 2px solid var(--stepper-ink);
+  outline-offset: 2px;
+}
+
+.stepper__button--back {
+  background: var(--stepper-well);
+  border: 1px solid var(--stepper-tile-edge);
+  color: var(--stepper-ink);
+}
+
+.stepper__button--back:hover:not(:disabled) {
+  background: #E4E4E7;
+}
+
+.stepper__button--back[data-hidden='true'] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stepper__button--next {
+  margin-left: auto;
+  background: var(--stepper-solid);
+  color: var(--stepper-solid-ink);
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.35);
+}
+
+.stepper__button--next:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -3px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.15);
+}
+
+.stepper__button--next:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.stepper__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Modern Card & Selection Grids inside Stepper */
+.stepper .select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.stepper .select-item {
+  position: relative;
+  border: 1.5px solid #E4E4E7;
+  padding: 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s ease;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stepper .select-item:hover {
+  border-color: #A1A1AA;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+}
+
+.stepper .select-item.selected {
+  border-color: #000000;
+  background-color: #FAFAFA;
+  box-shadow: 0 0 0 1px #000000, 0 8px 24px -8px rgba(0, 0, 0, 0.12);
+}
+
+.stepper .select-item h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #18181B;
+}
+
+.stepper .select-item p {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #71717A;
+  margin: 0;
+}
+
+/* Time Slot Pills */
+.stepper .slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.stepper .slot-pill {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #E4E4E7;
+  background: #FFFFFF;
+  color: #18181B;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.stepper .slot-pill:hover:not(.disabled) {
+  border-color: #18181B;
+}
+
+.stepper .slot-pill.selected {
+  background: #000000;
+  border-color: #000000;
+  color: #FFFFFF;
+}
+
+.stepper .slot-pill.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  background: #F4F4F5;
+}
+
+/* Modern Appointment Summary Card */
+.stepper .summary-card {
+  border: 1.5px solid #E4E4E7;
+  border-radius: 16px;
+  padding: 20px;
+  background: #FAFAFA;
+  margin-bottom: 20px;
+}
+
+.stepper .summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #E4E4E7;
+  font-size: 0.9rem;
+  color: #52525B;
+}
+
+.stepper .summary-row strong {
+  color: #18181B;
+}
+
+.stepper .summary-row.total {
+  border-bottom: none;
+  border-top: 2px solid #18181B;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181B;
+  padding-top: 14px;
+  margin-top: 6px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .stepper--framed {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .stepper__segment {
+    padding: 0 8px;
+    height: 38px;
+  }
+  .stepper__description {
+    display: none;
+  }
+  .stepper__title {
+    font-size: 11.5px;
+  }
+  .stepper__badge {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  .stepper .select-grid {
+    grid-template-columns: 1fr;
+  }
+}

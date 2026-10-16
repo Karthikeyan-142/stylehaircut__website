@@ -36,6 +36,7 @@ const FALLBACK_BARBERS = [
 ];
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initStepper();
   initDatePicker();
   prefillCustomerInfo();
   await loadServices();
@@ -43,6 +44,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   checkUrlParams();
   renderStep();
 });
+
+function initStepper() {
+  const stepperEl = document.getElementById('bookingStepper');
+  if (stepperEl && window.StepperInstance) {
+    window.bookingStepper = new StepperInstance(stepperEl, {
+      totalSteps: 8,
+      initialStep: bookingState.currentStep || 1,
+      onStepChange: (step) => {
+        bookingState.currentStep = step;
+        if (step === 5) loadAvailableSlots();
+        if (step === 7) updateSummaryView();
+      }
+    });
+  }
+}
 
 function prefillCustomerInfo() {
   const user = API.getCurrentUser();
@@ -239,9 +255,21 @@ function prevStep() {
   }
 }
 
+function handleStepperNext() {
+  if (bookingState.currentStep === 8) {
+    initiatePaymentAndBooking();
+  } else {
+    nextStep();
+  }
+}
+
 function goToStep(step) {
-  if (step < bookingState.currentStep) {
+  const maxReached = window.bookingStepper ? window.bookingStepper.maxReachedStep : bookingState.currentStep;
+  if (step <= maxReached) {
+    if (step > bookingState.currentStep && !validateCurrentStep()) return;
     bookingState.currentStep = step;
+    if (bookingState.currentStep === 5) loadAvailableSlots();
+    if (bookingState.currentStep === 7) updateSummaryView();
     renderStep();
   }
 }
@@ -316,18 +344,29 @@ function validateCurrentStep() {
 }
 
 function renderStep() {
-  const panels = document.querySelectorAll('.wizard-panel');
-  panels.forEach((p, idx) => {
-    p.classList.toggle('active', (idx + 1) === bookingState.currentStep);
-  });
+  if (window.bookingStepper) {
+    window.bookingStepper.goTo(bookingState.currentStep);
+  } else {
+    const panels = document.querySelectorAll('.wizard-panel');
+    panels.forEach((p, idx) => {
+      p.classList.toggle('active', (idx + 1) === bookingState.currentStep);
+    });
 
-  const stepIndicators = document.querySelectorAll('.wizard-step');
-  stepIndicators.forEach((s, idx) => {
-    s.classList.toggle('active', (idx + 1) === bookingState.currentStep);
-    s.classList.toggle('completed', (idx + 1) < bookingState.currentStep);
-  });
+    const stepIndicators = document.querySelectorAll('.wizard-step');
+    stepIndicators.forEach((s, idx) => {
+      s.classList.toggle('active', (idx + 1) === bookingState.currentStep);
+      s.classList.toggle('completed', (idx + 1) < bookingState.currentStep);
+    });
+  }
 
-  window.scrollTo({ top: 120, behavior: 'smooth' });
+  // Smooth scroll up if stepper top is scrolled out of viewport
+  const wizardEl = document.getElementById('bookingStepper') || document.querySelector('.booking-wizard');
+  if (wizardEl) {
+    const rect = wizardEl.getBoundingClientRect();
+    if (rect.top < 0) {
+      window.scrollTo({ top: wizardEl.offsetTop - 70, behavior: 'smooth' });
+    }
+  }
 }
 
 function updateSummaryView() {
