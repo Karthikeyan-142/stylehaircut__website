@@ -1,6 +1,8 @@
 /**
  * PillNav Engine - React Bits Pill Navigation Component
+ * https://reactbits.dev/components/pill-nav
  * Smooth rising fill animation on hover, rolling text labels, and sliding active dot
+ * Clean Monochrome Black & White Theme (Zero Grey Background)
  */
 (function () {
   'use strict';
@@ -31,8 +33,15 @@
       // Initial placement with slight delay for font loading / layout computation
       requestAnimationFrame(() => {
         this.updateActiveDot();
-        setTimeout(() => this.updateActiveDot(), 80);
+        setTimeout(() => this.updateActiveDot(), 50);
+        setTimeout(() => this.updateActiveDot(), 200);
       });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          this.updateActiveDot();
+        }).catch(() => {});
+      }
     }
 
     updateItems() {
@@ -44,7 +53,10 @@
       if (!target || !this.dot) return;
       const targetRect = target.getBoundingClientRect();
       const containerRect = this.container.getBoundingClientRect();
-      const x = (targetRect.left - containerRect.left) + (targetRect.width / 2) - (this.dot.offsetWidth / 2);
+      if (targetRect.width === 0) return;
+
+      const dotWidth = this.dot.offsetWidth || 4;
+      const x = (targetRect.left - containerRect.left) + (targetRect.width / 2) - (dotWidth / 2);
       this.dot.style.transform = `translateX(${x.toFixed(1)}px)`;
       this.dot.classList.add('visible');
     }
@@ -58,12 +70,12 @@
 
     bindEvents() {
       this.items.forEach(item => {
-        // Slide dot on hover
+        // Slide dot to hovered item
         item.addEventListener('mouseenter', () => {
           this.positionDot(item);
         });
 
-        // Click selection (for filter buttons or in-page navigation)
+        // Click selection
         item.addEventListener('click', () => {
           this.items.forEach(i => i.classList.remove('active'));
           item.classList.add('active');

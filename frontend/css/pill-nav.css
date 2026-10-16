@@ -1,7 +1,7 @@
 /* ==========================================================================
    PILL NAV - REACT BITS PILL NAVIGATION COMPONENT
-   Smooth rising fill animation on hover, rolling text labels & sliding active dot
-   Black & White Theme for StyleCut Haircut Website
+   https://reactbits.dev/components/pill-nav
+   Pure Monochrome Black & White Theme (Grey Background Removed)
    ========================================================================== */
 
 /* Outer Pill Capsule Track */
@@ -16,18 +16,19 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  background: rgba(18, 17, 26, 0.95);
-  border: 1.5px solid #27272A;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 9999px;
-  padding: 5px;
-  gap: 6px;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  padding: 4px;
+  gap: 2px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   list-style: none;
   margin: 0;
+  box-sizing: border-box;
 }
 
 .pill-nav-container li {
@@ -38,62 +39,81 @@
   padding: 0;
 }
 
-/* Individual Pill Button / Link */
-.pill-nav-item {
+/* Individual Pill Button / Link - Transparent with Zero Grey Background */
+.pill-nav-item,
+.filter-pill-nav .filter-btn,
+.pill-nav-container .pill-nav-item {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
-  padding: 0 22px;
+  height: 38px;
+  line-height: 38px;
+  padding: 0 18px;
   border-radius: 9999px;
-  background: rgba(38, 35, 48, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   text-decoration: none;
-  color: #A1A1AA;
+  color: rgba(255, 255, 255, 0.65) !important;
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  isolation: isolate;
   white-space: nowrap;
   font-family: var(--font-family-sans, -apple-system, BlinkMacSystemFont, sans-serif);
   outline: none;
+  transition: color 0.25s ease;
+  margin: 0;
 }
 
-.pill-nav-item:focus-visible {
+.pill-nav-item:focus-visible,
+.filter-pill-nav .filter-btn:focus-visible {
   outline: 2px solid #FFFFFF;
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
-.pill-nav-item:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
+.pill-nav-item:hover,
+.filter-pill-nav .filter-btn:hover {
+  color: #FFFFFF !important;
 }
 
-.pill-nav-item.active {
-  background: rgba(45, 42, 56, 0.9);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #FFFFFF;
+/* Active Pill State - Pure Transparent without Grey Box, Pure White Text */
+.pill-nav-item.active,
+.filter-pill-nav .filter-btn.active,
+.pill-nav-container .pill-nav-item.active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
 }
 
-/* Smooth Rising Fill Animation from Bottom */
+/* Smooth Rising Fill Animation from Bottom on Hover */
 .pill-nav-fill {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, #373347 0%, #252230 100%);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
   transform: translateY(102%);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
   pointer-events: none;
 }
 
-.pill-nav-item:hover .pill-nav-fill {
+.pill-nav-item:hover .pill-nav-fill,
+.filter-pill-nav .filter-btn:hover .pill-nav-fill {
   transform: translateY(0%);
 }
 
-.pill-nav-item.active .pill-nav-fill {
+.pill-nav-item.active .pill-nav-fill,
+.filter-pill-nav .filter-btn.active .pill-nav-fill {
+  transform: translateY(102%);
+}
+
+.pill-nav-item.active:hover .pill-nav-fill,
+.filter-pill-nav .filter-btn.active:hover .pill-nav-fill {
   transform: translateY(0%);
-  background: linear-gradient(180deg, #3A354B 0%, #272433 100%);
 }
 
 /* Rolling Text Labels (Vertical Flip on Hover) */
@@ -101,65 +121,72 @@
   position: relative;
   display: inline-flex;
   flex-direction: column;
-  height: 20px;
-  line-height: 20px;
+  height: 18px;
+  line-height: 18px;
   overflow: hidden;
   z-index: 2;
   pointer-events: none;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .pill-nav-text-main,
 .pill-nav-text-hover {
   display: block;
-  height: 20px;
-  line-height: 20px;
+  height: 18px;
+  line-height: 18px;
   white-space: nowrap;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
 }
 
 .pill-nav-text-main {
-  color: #A1A1AA;
+  color: rgba(255, 255, 255, 0.65);
   transform: translateY(0%);
 }
 
 .pill-nav-text-hover {
   color: #FFFFFF;
+  transform: translateY(100%);
+}
+
+.pill-nav-item:hover .pill-nav-text-main,
+.filter-pill-nav .filter-btn:hover .pill-nav-text-main {
+  transform: translateY(-100%);
+}
+
+.pill-nav-item:hover .pill-nav-text-hover,
+.filter-pill-nav .filter-btn:hover .pill-nav-text-hover {
   transform: translateY(0%);
-}
-
-.pill-nav-item:hover .pill-nav-text-main {
-  transform: translateY(-100%);
-}
-
-.pill-nav-item:hover .pill-nav-text-hover {
-  transform: translateY(-100%);
   color: #FFFFFF;
 }
 
-.pill-nav-item.active .pill-nav-text-main {
+.pill-nav-item.active .pill-nav-text-main,
+.filter-pill-nav .filter-btn.active .pill-nav-text-main {
   color: #FFFFFF;
+  font-weight: 700;
 }
 
-.pill-nav-item.active .pill-nav-text-hover {
+.pill-nav-item.active .pill-nav-text-hover,
+.filter-pill-nav .filter-btn.active .pill-nav-text-hover {
   color: #FFFFFF;
+  font-weight: 700;
 }
 
 /* Sliding Active Dot (Indicator below Active Pill) */
 .pill-nav-dot {
   position: absolute;
-  bottom: 5px;
+  bottom: 4px;
   left: 0;
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   background-color: #FFFFFF;
   box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.95);
   pointer-events: none;
   z-index: 3;
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
   will-change: transform;
   opacity: 0;
 }
@@ -175,19 +202,43 @@
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    padding: 4px;
-    gap: 4px;
+    padding: 3px;
+    gap: 2px;
   }
   .pill-nav-container::-webkit-scrollbar {
     display: none;
   }
-  .pill-nav-item {
-    height: 38px;
-    padding: 0 16px;
-    font-size: 0.82rem;
+  .pill-nav-item,
+  .filter-pill-nav .filter-btn {
+    height: 36px !important;
+    line-height: 36px !important;
+    padding: 0 14px !important;
+    font-size: 0.78rem;
     flex: none;
   }
-  .pill-nav-roll {
-    font-size: 0.82rem;
+  .pill-nav-text-main,
+  .pill-nav-text-hover {
+    height: 16px;
+    line-height: 16px;
   }
+}
+
+/* Filter Bar Search Input Pill Styling */
+.filter-bar .search-box {
+  position: relative;
+}
+
+.filter-bar .search-box .search-input {
+  border-radius: 9999px;
+  padding: 10px 18px 10px 38px;
+  border: 1px solid #E4E4E7;
+  background-color: #FFFFFF;
+  color: #000000;
+  font-size: 0.85rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-bar .search-box .search-input:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
 }
