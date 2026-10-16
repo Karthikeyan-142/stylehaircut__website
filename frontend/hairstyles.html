@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/pill-nav.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
   <link rel="stylesheet" href="css/chroma-grid.css">
 </head>
@@ -25,12 +26,53 @@
       </a>
 
       <nav aria-label="Main Navigation">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">HOME</a></li>
-          <li><a href="hairstyles.html" class="nav-link active">HAIRSTYLES</a></li>
-          <li><a href="services.html" class="nav-link">SERVICES</a></li>
-          <li><a href="barbers.html" class="nav-link">BARBERS</a></li>
-          <li><a href="contact.html" class="nav-link">ABOUT &amp; CONTACT</a></li>
+        <ul class="pill-nav-container">
+          <li>
+            <a href="index.html" class="pill-nav-item">
+              <span class="pill-nav-fill" aria-hidden="true"></span>
+              <span class="pill-nav-roll">
+                <span class="pill-nav-text-main">Home</span>
+                <span class="pill-nav-text-hover">Home</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="hairstyles.html" class="pill-nav-item active">
+              <span class="pill-nav-fill" aria-hidden="true"></span>
+              <span class="pill-nav-roll">
+                <span class="pill-nav-text-main">Hairstyles</span>
+                <span class="pill-nav-text-hover">Hairstyles</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="services.html" class="pill-nav-item">
+              <span class="pill-nav-fill" aria-hidden="true"></span>
+              <span class="pill-nav-roll">
+                <span class="pill-nav-text-main">Services</span>
+                <span class="pill-nav-text-hover">Services</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="barbers.html" class="pill-nav-item">
+              <span class="pill-nav-fill" aria-hidden="true"></span>
+              <span class="pill-nav-roll">
+                <span class="pill-nav-text-main">Barbers</span>
+                <span class="pill-nav-text-hover">Barbers</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="contact.html" class="pill-nav-item">
+              <span class="pill-nav-fill" aria-hidden="true"></span>
+              <span class="pill-nav-roll">
+                <span class="pill-nav-text-main">About &amp; Contact</span>
+                <span class="pill-nav-text-hover">About &amp; Contact</span>
+              </span>
+            </a>
+          </li>
+          <span class="pill-nav-dot" aria-hidden="true"></span>
         </ul>
       </nav>
 
@@ -66,14 +108,45 @@
         </p>
       </div>
 
-      <!-- Search & Category Filters -->
-      <div class="filter-bar">
-        <div class="filter-pills">
-          <button class="filter-btn active" data-category="ALL">All Hairstyles</button>
-          <button class="filter-btn" data-category="Fade Styles">Fade Styles</button>
-          <button class="filter-btn" data-category="Short Hair">Short Hair</button>
-          <button class="filter-btn" data-category="Medium Hair">Medium Hair</button>
-          <button class="filter-btn" data-category="Classic Styles">Classic Styles</button>
+      <!-- Search & Category Filters (Interactive Pill Nav) -->
+      <div class="filter-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div class="pill-nav-container filter-pill-nav" id="categoryPillNav" role="tablist" aria-label="Hairstyle Category Navigation">
+          <button type="button" class="pill-nav-item filter-btn active" data-category="ALL" role="tab" aria-selected="true">
+            <span class="pill-nav-fill" aria-hidden="true"></span>
+            <span class="pill-nav-roll">
+              <span class="pill-nav-text-main">All Hairstyles</span>
+              <span class="pill-nav-text-hover">All Hairstyles</span>
+            </span>
+          </button>
+          <button type="button" class="pill-nav-item filter-btn" data-category="Fade Styles" role="tab" aria-selected="false">
+            <span class="pill-nav-fill" aria-hidden="true"></span>
+            <span class="pill-nav-roll">
+              <span class="pill-nav-text-main">Fade Styles</span>
+              <span class="pill-nav-text-hover">Fade Styles</span>
+            </span>
+          </button>
+          <button type="button" class="pill-nav-item filter-btn" data-category="Short Hair" role="tab" aria-selected="false">
+            <span class="pill-nav-fill" aria-hidden="true"></span>
+            <span class="pill-nav-roll">
+              <span class="pill-nav-text-main">Short Hair</span>
+              <span class="pill-nav-text-hover">Short Hair</span>
+            </span>
+          </button>
+          <button type="button" class="pill-nav-item filter-btn" data-category="Medium Hair" role="tab" aria-selected="false">
+            <span class="pill-nav-fill" aria-hidden="true"></span>
+            <span class="pill-nav-roll">
+              <span class="pill-nav-text-main">Medium Hair</span>
+              <span class="pill-nav-text-hover">Medium Hair</span>
+            </span>
+          </button>
+          <button type="button" class="pill-nav-item filter-btn" data-category="Classic Styles" role="tab" aria-selected="false">
+            <span class="pill-nav-fill" aria-hidden="true"></span>
+            <span class="pill-nav-roll">
+              <span class="pill-nav-text-main">Classic Styles</span>
+              <span class="pill-nav-text-hover">Classic Styles</span>
+            </span>
+          </button>
+          <span class="pill-nav-dot" aria-hidden="true"></span>
         </div>
 
         <div class="search-box">
@@ -118,6 +191,7 @@
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
+  <script src="js/pill-nav.js"></script>
   <script src="js/chroma-grid.js"></script>
   <script src="js/hairstyles.js"></script>
 </body>
