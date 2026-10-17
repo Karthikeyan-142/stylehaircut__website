@@ -1,6 +1,39 @@
 /**
- * StyleCut by Scissors - Step-by-Step Dark Box Booking Logic with Review & Payment Success
+ * StyleCut by Scissors - Step-by-Step Dark Box Booking Logic
+ * High-contrast black box (#000000) with white font (#FFFFFF)
+ * Prominently mentions barber stylists (Arjun, Marcus, Dev, Vikram, Any Available)
  */
+
+// Safe HTML Escaping Utility
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// Fallback-Safe Toast Utility
+function showToast(message) {
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `
+    <span>${escapeHtml(message)}</span>
+    <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+  `;
+  container.appendChild(toast);
+  setTimeout(() => {
+    if (toast.parentElement) toast.remove();
+  }, 4000);
+}
 
 let bookingState = {
   currentStep: 1,
@@ -22,26 +55,30 @@ let bookingState = {
 };
 
 const FALLBACK_SERVICES = [
-  { id: 1, name: "Regular Haircut", price: 150, durationMinutes: 30, category: "Haircut", description: "Classic scissor cut, clipper styling, neckline shave, and styling product finish." },
-  { id: 2, name: "Premium Haircut", price: 250, durationMinutes: 45, category: "Haircut", description: "Detailed consultation, precision skin fade, wash, scalp massage, and hot towel finish." },
-  { id: 3, name: "Haircut & Beard Combo", price: 350, durationMinutes: 60, category: "Combo", description: "Full custom haircut plus precision beard sculpt, trim, hot lather edge, and conditioning." },
+  { id: 1, name: "Regular Haircut", price: 150, durationMinutes: 30, category: "Haircut", description: "Classic scissor cut, clipper styling, clean neckline shave, and styling product finish." },
+  { id: 2, name: "Premium Haircut", price: 250, durationMinutes: 45, category: "Haircut", description: "Detailed consultation, precision skin fade, wash, invigorating scalp massage, and hot towel finish." },
+  { id: 3, name: "Haircut & Beard Combo", price: 350, durationMinutes: 60, category: "Combo", description: "Full custom haircut plus precision beard sculpt, trim, hot lather edge, and beard oil nourishment." },
   { id: 4, name: "Beard Trim & Edge", price: 100, durationMinutes: 20, category: "Beard", description: "Beard shaping, clipper outline, cheekbone cleanup, and beard butter treatment." },
-  { id: 5, name: "Hair Wash & Styling", price: 150, durationMinutes: 30, category: "Styling", description: "Deep cleansing scalp shampoo, clarifying conditioner, blow-dry, and pomade styling." },
-  { id: 6, name: "Hair Monochrome Coloring", price: 500, durationMinutes: 60, category: "Styling", description: "Professional grey coverage, highlight accents, or full solid monochrome tone." }
+  { id: 5, name: "Hair Wash & Styling", price: 150, durationMinutes: 30, category: "Styling", description: "Deep cleansing scalp scrub shampoo, clarifying conditioner, blow-dry, and pomade finish." },
+  { id: 6, name: "Hair Monochrome Coloring", price: 500, durationMinutes: 60, category: "Styling", description: "Professional grey coverage, solid monochrome tone, or subtle custom highlights." }
 ];
 
 const FALLBACK_BARBERS = [
-  { id: 0, name: "Any Available Barber", experienceYears: 10, specialties: "Earliest available opening with certified team", imageUrl: "assets/images/scissors.svg" },
-  { id: 1, name: "Arjun Sharma", experienceYears: 12, rating: 4.9, specialties: "Master Barber • Precision Fades", imageUrl: "assets/images/barber-arjun-profile.jpg" },
-  { id: 2, name: "Marcus Ray", experienceYears: 8, rating: 4.8, specialties: "Senior Stylist • Modern Quiffs", imageUrl: "assets/images/barber-marcus-profile.jpg" },
-  { id: 3, name: "Dev Patel", experienceYears: 6, rating: 4.9, specialties: "Fade Specialist • Skin Fades", imageUrl: "assets/images/barber-dev-profile.jpg" },
-  { id: 4, name: "Vikram Singh", experienceYears: 10, rating: 4.9, specialties: "Classic Groomer • Scissor Cuts", imageUrl: "assets/images/barber-vikram-profile.jpg" }
+  { id: 0, name: "Any Available Barber", experienceYears: 10, rating: 5.0, specialties: "Earliest available opening with certified team", imageUrl: "assets/images/scissors.svg" },
+  { id: 1, name: "Arjun Sharma", experienceYears: 12, rating: 4.9, specialties: "Master Barber • Precision Fades & Beards", imageUrl: "assets/images/barber-arjun-profile.jpg" },
+  { id: 2, name: "Marcus Ray", experienceYears: 8, rating: 4.8, specialties: "Senior Stylist • Modern Quiffs & Volumetric Texture", imageUrl: "assets/images/barber-marcus-profile.jpg" },
+  { id: 3, name: "Dev Patel", experienceYears: 6, rating: 4.9, specialties: "Fade Specialist • Skin Fades & Sharp Line-ups", imageUrl: "assets/images/barber-dev-profile.jpg" },
+  { id: 4, name: "Vikram Singh", experienceYears: 10, rating: 4.9, specialties: "Classic Groomer • Traditional Scissor Cuts & Hot Towel", imageUrl: "assets/images/barber-vikram-profile.jpg" }
 ];
 
 document.addEventListener('DOMContentLoaded', async () => {
   initDateStrip();
   prefillCustomerInfo();
   checkUrlParams();
+  
+  // Render immediately with fallbacks so UI is never blank
+  renderBarbers(FALLBACK_BARBERS);
+  
   await loadServices();
   await loadBarbers();
   renderStepPanes();
@@ -53,20 +90,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 async function loadServices() {
   const container = document.getElementById('servicesGrid');
   if (!container) return;
-  try {
-    const data = await API.get('/services');
-    bookingState.allServices = (data && data.length > 0) ? data : FALLBACK_SERVICES;
-  } catch (err) {
-    bookingState.allServices = FALLBACK_SERVICES;
-  }
 
-  // Default select first service if none chosen
+  bookingState.allServices = FALLBACK_SERVICES;
   if (!bookingState.service && bookingState.allServices.length > 0) {
     const s = bookingState.allServices[0];
     bookingState.service = { id: s.id, name: s.name, price: s.price, durationMinutes: s.durationMinutes || 30 };
   }
-
   renderFilteredServices();
+
+  try {
+    const data = await API.get('/services');
+    if (data && data.length > 0) {
+      bookingState.allServices = data;
+      renderFilteredServices();
+    }
+  } catch (err) {
+    console.log('Using fallback salon services:', err.message);
+  }
 }
 
 function filterServices(category) {
@@ -135,22 +175,32 @@ function checkUrlParams() {
 }
 
 /* ==========================================================================
-   Step 2: Master Stylist Selection
+   Step 2: Master Stylist Selection (Prominent Barber Names & Profiles)
    ========================================================================== */
 async function loadBarbers() {
   const container = document.getElementById('barbersGrid');
   if (!container) return;
+
+  // Render initial fallback immediately
+  renderBarbers(FALLBACK_BARBERS);
+
   try {
     const data = await API.get('/barbers');
-    renderBarbers((data && data.length > 0) ? [{ id: 0, name: "Any Available Barber", experienceYears: 10, specialties: "Earliest available opening with certified team", imageUrl: "assets/images/scissors.svg" }, ...data] : FALLBACK_BARBERS);
+    if (data && data.length > 0) {
+      const merged = [
+        { id: 0, name: "Any Available Barber", experienceYears: 10, rating: 5.0, specialties: "Earliest available opening with certified team", imageUrl: "assets/images/scissors.svg" },
+        ...data
+      ];
+      renderBarbers(merged);
+    }
   } catch (err) {
-    renderBarbers(FALLBACK_BARBERS);
+    console.log('Using default barber stylist team:', err.message);
   }
 }
 
 function renderBarbers(barbers) {
   const container = document.getElementById('barbersGrid');
-  if (!container) return;
+  if (!container || !Array.isArray(barbers)) return;
 
   const getProfileImage = (b) => {
     if (b.id === 0) return 'assets/images/scissors.svg';
@@ -171,7 +221,7 @@ function renderBarbers(barbers) {
         </div>
         <h3 class="step-barber-name">${escapeHtml(b.name)}</h3>
         <div class="step-barber-rating">★ ${b.rating || '4.9'} &bull; ${b.experienceYears || '8'} yrs exp</div>
-        <p class="step-barber-specialty">${escapeHtml(b.specialties || 'Certified stylist')}</p>
+        <p class="step-barber-specialty">${escapeHtml(b.specialties || 'Certified Master Stylist')}</p>
         <span class="step-barber-tag">${isSelected ? '✓ Selected' : 'Choose Stylist'}</span>
       </div>
     `;
@@ -327,7 +377,7 @@ function renderSlotsGrouped(slots) {
   `;
 
   container.innerHTML = `
-    ${renderGroup('Morning (09:00 - 12:00)', '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>', morning)}
+    ${renderGroup('Morning (09:00 - 12:00)', '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>', morning)}
     ${renderGroup('Afternoon (12:00 - 17:00)', '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>', afternoon)}
     ${renderGroup('Evening (17:00 - 20:00)', '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>', evening)}
   `;
@@ -503,7 +553,6 @@ function validateCurrentStep() {
 }
 
 function renderStepPanes() {
-  // Hide all step panes, show active one
   for (let i = 1; i <= 6; i++) {
     const pane = document.getElementById(`stepPane${i}`);
     if (pane) {
@@ -511,7 +560,6 @@ function renderStepPanes() {
     }
   }
 
-  // Update step indicators 1 to 5
   for (let i = 1; i <= 5; i++) {
     const ind = document.getElementById(`stepInd${i}`);
     const badge = document.getElementById(`stepBadge${i}`);
@@ -522,18 +570,15 @@ function renderStepPanes() {
     }
   }
 
-  // If entering review step 5, populate all details!
   if (bookingState.currentStep === 5) {
     renderReviewDetails();
   }
 
-  // If on confirmation step 6, hide progress bar
   if (bookingState.currentStep === 6) {
     const nav = document.getElementById('stepboxNav');
     if (nav) nav.style.display = 'none';
   }
 
-  // Scroll to top of box
   const box = document.getElementById('bookingBox');
   if (box) {
     const rect = box.getBoundingClientRect();
@@ -654,7 +699,7 @@ async function verifyPaymentAndFinalize(paymentVerificationData) {
 }
 
 /* ==========================================================================
-   Step 6: Payment Successful Celebration Screen ("then show payment successful")
+   Step 6: Payment Successful Screen
    ========================================================================== */
 function showConfirmationScreen(booking, payment) {
   bookingState.currentStep = 6;
@@ -674,7 +719,7 @@ Booking Ref: #${ref}
 Customer: ${bookingState.customer.fullName}
 Service: ${bookingState.service ? bookingState.service.name : 'Regular Haircut'}
 Hairstyle: ${bookingState.hairstyle ? bookingState.hairstyle.name : 'Standard'}
-Barber: ${bookingState.barber ? bookingState.barber.name : 'Any Available'}
+Barber Stylist: ${bookingState.barber ? bookingState.barber.name : 'Any Available'}
 Date: ${bookingState.date}
 Time: ${bookingState.timeSlot}
 Total: ₹${amount}
@@ -702,7 +747,7 @@ Payment Status: ${isPaid ? 'PAID ONLINE (Razorpay)' : 'PAY AT SALON'}`
       </div>
       <div class="success-summary-row">
         <span>Master Stylist</span>
-        <strong>${escapeHtml(bookingState.barber ? bookingState.barber.name : 'Any Available')}</strong>
+        <strong>${escapeHtml(bookingState.barber ? bookingState.barber.name : 'Any Available Barber')}</strong>
       </div>
       <div class="success-summary-row">
         <span>Appointment Time</span>

@@ -12,69 +12,69 @@
   <!-- Official Razorpay Checkout Script -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
-<body style="background-color:#0A0A0C;">
+<body>
 
-  <!-- Header -->
-  <header class="header" style="background:#000000; border-bottom:1px solid #1F1F23;">
+  <!-- Clean Header (Normal site theme, not forced black) -->
+  <header class="header">
     <div class="container header-container">
       <a href="index.html" class="brand-logo" aria-label="StyleCut Home">
-        <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon" style="filter:invert(100%);">
+        <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
         <div class="brand-text">
-          <span class="brand-name" style="color:#FFFFFF;">StyleCut</span>
-          <span class="brand-sub" style="color:#A1A1AA;">By Scissors</span>
+          <span class="brand-name">StyleCut</span>
+          <span class="brand-sub">By Scissors</span>
         </div>
       </a>
 
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link" style="color:#E4E4E7;">HOME</a></li>
-          <li><a href="hairstyles.html" class="nav-link" style="color:#E4E4E7;">HAIRSTYLES</a></li>
-          <li><a href="services.html" class="nav-link" style="color:#E4E4E7;">SERVICES</a></li>
-          <li><a href="barbers.html" class="nav-link" style="color:#E4E4E7;">BARBERS</a></li>
-          <li><a href="contact.html" class="nav-link" style="color:#E4E4E7;">ABOUT &amp; CONTACT</a></li>
+          <li><a href="index.html" class="nav-link">HOME</a></li>
+          <li><a href="hairstyles.html" class="nav-link">HAIRSTYLES</a></li>
+          <li><a href="services.html" class="nav-link">SERVICES</a></li>
+          <li><a href="barbers.html" class="nav-link">BARBERS</a></li>
+          <li><a href="contact.html" class="nav-link">ABOUT &amp; CONTACT</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
         <div class="nav-auth-state"></div>
         <button class="hamburger" aria-label="Toggle Navigation Menu">
-          <span class="hamburger-line" style="background:#FFFFFF;"></span>
-          <span class="hamburger-line" style="background:#FFFFFF;"></span>
-          <span class="hamburger-line" style="background:#FFFFFF;"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Mobile Drawer -->
-  <div class="mobile-menu" style="background:#09090B;">
-    <a href="index.html" class="nav-link" style="color:#FFFFFF;">Home</a>
-    <a href="hairstyles.html" class="nav-link" style="color:#FFFFFF;">Hairstyles</a>
-    <a href="services.html" class="nav-link" style="color:#FFFFFF;">Services</a>
-    <a href="barbers.html" class="nav-link" style="color:#FFFFFF;">Barbers</a>
-    <a href="contact.html" class="nav-link" style="color:#FFFFFF;">Contact</a>
-    <a href="my-bookings.html" class="nav-link" style="color:#FFFFFF;">My Bookings</a>
-    <a href="booking.html" class="btn btn-primary" style="margin-top:10px; background:#FFFFFF; color:#000000;">Book Appointment</a>
+  <div class="mobile-menu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="hairstyles.html" class="nav-link">Hairstyles</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="barbers.html" class="nav-link">Barbers</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
   </div>
 
-  <!-- Main Booking Area -->
+  <!-- Main Booking Area (Clean Page Background) -->
   <main class="stepbox-page-wrap">
     <div class="container">
 
-      <!-- Hero Header -->
+      <!-- Hero Header Outside the Box -->
       <div class="stepbox-hero">
         <div class="stepbox-tagline">
           <span class="dot"></span>
           <span>Online Reservation &bull; Instant Confirmation</span>
         </div>
         <h1 class="stepbox-title">Book Your Appointment</h1>
-        <p class="stepbox-desc">Complete your reservation step-by-step with real-time barber schedule and instant confirmation.</p>
+        <p class="stepbox-desc">Complete your reservation step-by-step with real-time barber availability and transparent pricing.</p>
       </div>
 
-      <!-- Central Black Booking Box with White Fonts -->
+      <!-- ONLY THIS CENTRAL BOX IS BG BLACK WITH FONT WHITE -->
       <div class="stepbox-card" id="bookingBox">
 
-        <!-- Step Progress Navigation Bar -->
+        <!-- Step Progress Navigation Bar inside Black Box -->
         <nav class="stepbox-nav" id="stepboxNav" aria-label="Booking Steps">
           <button type="button" class="step-indicator active" id="stepInd1" onclick="goToStep(1)">
             <span class="step-badge" id="stepBadge1">1</span>
@@ -102,7 +102,7 @@
         <section class="step-pane" id="stepPane1">
           <div class="step-pane-header">
             <h2>Step 1: Choose Service &amp; Hairstyle</h2>
-            <p>Select your haircut service and preferred look from our signature catalog.</p>
+            <p>Select your haircut service and preferred look from our signature lookbook.</p>
           </div>
 
           <!-- Hairstyle Bar -->
@@ -158,16 +158,16 @@
           </div>
         </section>
 
-        <!-- STEP 2: Choose Stylist -->
+        <!-- STEP 2: Choose Stylist (Barber Stylist Names prominently mentioned) -->
         <section class="step-pane" id="stepPane2" style="display:none;">
           <div class="step-pane-header">
             <h2>Step 2: Select Your Master Stylist</h2>
-            <p>Pick a specific barber or choose Any Available Barber for the earliest opening.</p>
+            <p>Choose an artist or select Any Available Barber for the earliest opening.</p>
           </div>
 
           <!-- Barbers Grid -->
           <div class="step-barbers-grid" id="barbersGrid">
-            <!-- Dynamically injected by booking.js -->
+            <!-- Dynamically injected by booking.js with photos, names, ratings & tags -->
           </div>
 
           <!-- Step 2 Footer -->
@@ -268,7 +268,7 @@
           </div>
         </section>
 
-        <!-- STEP 5: Review All Details & Choose Payment ("finally show all detail to pay") -->
+        <!-- STEP 5: Review All Details to Pay ("finally show all detail to pay") -->
         <section class="step-pane" id="stepPane5" style="display:none;">
           <div class="step-pane-header">
             <h2>Step 5: Review All Details &amp; Complete Payment</h2>
@@ -352,21 +352,21 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer" style="background:#000000; border-top:1px solid #1F1F23;">
+  <!-- Clean Footer (Normal site theme) -->
+  <footer class="footer">
     <div class="container">
       <div class="footer-bottom">
-        <div style="color:#A1A1AA;">&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
+        <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
         <div class="footer-legal-links">
-          <a href="hairstyles.html" style="color:#E4E4E7;">Hairstyles</a>
-          <span style="color:#71717A;">&bull;</span>
-          <a href="services.html" style="color:#E4E4E7;">Services</a>
-          <span style="color:#71717A;">&bull;</span>
-          <a href="barbers.html" style="color:#E4E4E7;">Barbers</a>
-          <span style="color:#71717A;">&bull;</span>
-          <a href="my-bookings.html" style="color:#E4E4E7;">My Bookings</a>
-          <span style="color:#71717A;">&bull;</span>
-          <a href="contact.html" style="color:#E4E4E7;">Privacy &amp; Terms</a>
+          <a href="hairstyles.html">Hairstyles</a>
+          <span>&bull;</span>
+          <a href="services.html">Services</a>
+          <span>&bull;</span>
+          <a href="barbers.html">Barbers</a>
+          <span>&bull;</span>
+          <a href="my-bookings.html">My Bookings</a>
+          <span>&bull;</span>
+          <a href="contact.html">Privacy &amp; Terms</a>
         </div>
       </div>
     </div>
@@ -375,8 +375,9 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- Scripts -->
+  <!-- Scripts: app.js loaded first for shared utilities like escapeHtml & showToast -->
   <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/booking.js"></script>
 </body>
