@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Appointment | StyleCut by Scissors</title>
+  <title>Reserve Your Chair | StyleCut by Scissors</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/stepper.css">
-  <link rel="stylesheet" href="css/gooey-nav.css">
+  <link rel="stylesheet" href="css/booking-template.css">
   <!-- Official Razorpay Checkout Script -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -58,34 +57,61 @@
     <a href="booking.html" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
   </div>
 
-  <main class="section">
-    <div class="container booking-wizard">
-      <div class="section-header">
-        <span class="section-tagline">Online Reservation</span>
-        <h1 class="section-title">Book Your Appointment</h1>
-        <p class="section-subtitle">Real-time barber availability, transparent pricing, and instant WhatsApp booking confirmation.</p>
+  <!-- Main Booking Page Wrapper -->
+  <main class="booking-page-wrap">
+    <div class="container">
+
+      <!-- Header Hero -->
+      <div class="booking-header-hero">
+        <div class="booking-tagline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Online Reservation &bull; Instant Confirmation</span>
+        </div>
+        <h1 class="booking-hero-title">Reserve Your Chair</h1>
+        <p class="booking-hero-desc">Select your service, choose your master stylist, and schedule your appointment in real-time.</p>
       </div>
 
-      <!-- React Bits Stepper (Multi-Step Flow with Gliding Indicator & Spring Transitions) -->
-      <div class="stepper stepper--framed" id="bookingStepper">
-        <div class="stepper__header">
-          <div class="stepper__track" id="stepperTrack" role="tablist" aria-label="Appointment Booking Steps">
-            <span class="stepper__glider" id="stepperGlider" aria-hidden="true"></span>
-            <!-- Populated dynamically by stepper.js with step badges, titles and descriptions -->
-          </div>
-        </div>
+      <!-- 4-Step Pill Step Navigation -->
+      <nav class="booking-steps-nav" id="bookingStepsNav" aria-label="Booking steps">
+        <button type="button" class="step-pill active" id="stepPill1" onclick="goToStep(1)">
+          <span class="step-circle" id="stepCircle1">1</span>
+          <span>Service &amp; Style</span>
+        </button>
+        <button type="button" class="step-pill" id="stepPill2" onclick="goToStep(2)">
+          <span class="step-circle" id="stepCircle2">2</span>
+          <span>Master Stylist</span>
+        </button>
+        <button type="button" class="step-pill" id="stepPill3" onclick="goToStep(3)">
+          <span class="step-circle" id="stepCircle3">3</span>
+          <span>Date &amp; Time</span>
+        </button>
+        <button type="button" class="step-pill" id="stepPill4" onclick="goToStep(4)">
+          <span class="step-circle" id="stepCircle4">4</span>
+          <span>Details &amp; Pay</span>
+        </button>
+      </nav>
 
-        <div class="stepper__body">
-          <div class="stepper__viewport" id="stepperViewport">
+      <!-- 2-Column Split Layout -->
+      <div class="booking-split-layout">
+        
+        <!-- Left Interactive Flow Panel -->
+        <div class="workflow-panel" id="workflowPanel">
+          
+          <!-- STEP 1: Service & Hairstyle Preference -->
+          <section class="step-content" id="stepPanel1">
+            <div class="step-section-header">
+              <h2>1. Choose Service &amp; Hairstyle</h2>
+              <p>Pick your signature look and select a precision salon service.</p>
+            </div>
 
-            <!-- Step 1: Select Hairstyle -->
-            <div class="stepper__pane wizard-panel active" id="panelStep1" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 1: Select Your Preferred Hairstyle</h3>
-              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Choose from our signature catalog or consult with your master barber upon arrival.</p>
-              
-              <div class="form-group" style="max-width:440px;">
-                <label class="form-label" for="hairstyleSelect" style="font-weight:600; margin-bottom:8px; display:block;">Signature Hairstyle</label>
-                <select id="hairstyleSelect" class="form-control" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.92rem; padding:0 14px;">
+            <!-- Signature Hairstyle Preference Bar -->
+            <div class="hairstyle-picker-card">
+              <div class="hairstyle-picker-info">
+                <h4>Signature Hairstyle Preference</h4>
+                <p>Pick a style from our lookbook or consult with your barber upon arrival.</p>
+              </div>
+              <div class="hairstyle-select-wrap">
+                <select id="hairstyleSelect" class="hairstyle-select" onchange="onHairstyleChanged()">
                   <option value="0">Standard Barber Consultation (Decide at Salon)</option>
                   <option value="1">Low Fade</option>
                   <option value="2">Mid Fade</option>
@@ -103,135 +129,269 @@
                   <option value="14">Taper Fade</option>
                   <option value="15">French Crop</option>
                 </select>
-              </div>
-
-              <div style="margin-top:18px;">
-                <a href="hairstyles.html" class="btn btn-outline" style="border-radius:10px; font-size:0.85rem; padding:8px 16px;">Browse Visual Lookbook →</a>
+                <a href="hairstyles.html" class="btn btn-outline" style="border-radius:10px; font-size:0.82rem; padding:8px 14px;">Browse Visual Gallery →</a>
               </div>
             </div>
 
-            <!-- Step 2: Select Salon Service -->
-            <div class="stepper__pane wizard-panel" id="panelStep2" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 2: Select a Salon Service</h3>
-              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Prices and durations are verified from our salon backend database.</p>
-              <div id="servicesSelectGrid" class="select-grid">
-                <!-- Injected dynamically by booking.js -->
-              </div>
+            <!-- Service Category Filter Chips -->
+            <div class="category-filter-bar" id="categoryFilterBar">
+              <button type="button" class="category-chip active" onclick="filterServices('all')">All Services</button>
+              <button type="button" class="category-chip" onclick="filterServices('Haircut')">Haircuts</button>
+              <button type="button" class="category-chip" onclick="filterServices('Beard')">Beard &amp; Shave</button>
+              <button type="button" class="category-chip" onclick="filterServices('Combo')">Combos</button>
+              <button type="button" class="category-chip" onclick="filterServices('Styling')">Styling &amp; Color</button>
             </div>
 
-            <!-- Step 3: Select Barber -->
-            <div class="stepper__pane wizard-panel" id="panelStep3" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 3: Select Your Barber</h3>
-              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Select a dedicated master stylist or choose "Any Available Barber" for maximum flexibility.</p>
-              <div id="barbersSelectGrid" class="select-grid">
-                <!-- Injected dynamically by booking.js -->
-              </div>
+            <!-- Services Grid -->
+            <div class="modern-services-grid" id="modernServicesGrid">
+              <!-- Dynamically rendered by booking.js -->
             </div>
 
-            <!-- Step 4: Select Date -->
-            <div class="stepper__pane wizard-panel" id="panelStep4" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 4: Select Appointment Date</h3>
-              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Select an upcoming date (within the next 30 days). Past dates and unavailable salon holidays are disabled.</p>
-              
-              <div class="form-group" style="max-width:340px; margin: 24px 0;">
-                <label class="form-label" for="bookingDate" style="font-weight:600; margin-bottom:8px; display:block;">Appointment Date</label>
-                <input type="date" id="bookingDate" class="form-control" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
-              </div>
+            <!-- Step 1 Footer Actions -->
+            <div class="workflow-actions-bar">
+              <div></div>
+              <button type="button" class="btn-nav-next" onclick="nextStep()">
+                <span>Select Stylist</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- STEP 2: Master Stylist Selection -->
+          <section class="step-content" id="stepPanel2" style="display:none;">
+            <div class="step-section-header">
+              <h2>2. Select Your Master Stylist</h2>
+              <p>Choose an artist or select Any Available Barber for the earliest opening.</p>
             </div>
 
-            <!-- Step 5: Select Time Slot -->
-            <div class="stepper__pane wizard-panel" id="panelStep5" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 5: Select Available Time Slot</h3>
-              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Time slots are queried dynamically from MySQL. Unavailable and conflicting slots are blocked to prevent double-booking.</p>
-              
-              <div id="slotsContainer">
-                <!-- Injected dynamically by booking.js -->
-              </div>
+            <!-- Barbers Grid -->
+            <div class="modern-barbers-grid" id="modernBarbersGrid">
+              <!-- Dynamically rendered by booking.js -->
             </div>
 
-            <!-- Step 6: Customer Details -->
-            <div class="stepper__pane wizard-panel" id="panelStep6" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 6: Customer Information</h3>
-              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Your details are used for booking verification, SMS, and WhatsApp appointment confirmations.</p>
-
-              <div style="max-width:480px;">
-                <div class="form-group" style="margin-bottom:16px;">
-                  <label class="form-label" for="custName" style="font-weight:600; margin-bottom:6px; display:block;">Full Name</label>
-                  <input type="text" id="custName" class="form-control" placeholder="e.g. Rahul Sharma" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
-                </div>
-
-                <div class="form-group" style="margin-bottom:16px;">
-                  <label class="form-label" for="custPhone" style="font-weight:600; margin-bottom:6px; display:block;">Mobile Number (with Country Code)</label>
-                  <input type="tel" id="custPhone" class="form-control" placeholder="+91 9876543210" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
-                  <small style="color:#71717A; font-size:0.8rem; margin-top:4px; display:block;">Required for official WhatsApp confirmation message.</small>
-                </div>
-
-                <div class="form-group" style="margin-bottom:16px;">
-                  <label class="form-label" for="custEmail" style="font-weight:600; margin-bottom:6px; display:block;">Email Address</label>
-                  <input type="email" id="custEmail" class="form-control" placeholder="rahul@example.com" style="height:44px; border-radius:12px; border:1.5px solid #E4E4E7; font-size:0.95rem; padding:0 14px;" required>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 7: Summary Review -->
-            <div class="stepper__pane wizard-panel" id="panelStep7" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 7: Review Appointment Summary</h3>
-              <p style="color:#71717A; margin-bottom:16px; font-size:0.95rem;">Please review your appointment and pricing before proceeding to payment.</p>
-
-              <div id="appointmentSummaryCard">
-                <!-- Injected dynamically by booking.js -->
-              </div>
-            </div>
-
-            <!-- Step 8: Payment Options -->
-            <div class="stepper__pane wizard-panel" id="panelStep8" role="tabpanel">
-              <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:6px;">Step 8: Choose Payment Method</h3>
-              <p style="color:#71717A; margin-bottom:20px; font-size:0.95rem;">Secure server-side verified online payment via Razorpay or Pay at Salon.</p>
-
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px;">
-                <div class="select-item payment-option-card selected" data-option="ONLINE_FULL" onclick="setPaymentOption('ONLINE_FULL')">
-                  <h4>Razorpay Online Payment</h4>
-                  <p style="color:#71717A; font-size:0.85rem; margin:8px 0;">
-                    Pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or Net Banking.
-                  </p>
-                  <div style="font-weight:700; font-size:0.9rem; color:#18181B;">Instant Confirmation &amp; WhatsApp Receipt</div>
-                </div>
-
-                <div class="select-item payment-option-card" data-option="PAY_AT_SALON" onclick="setPaymentOption('PAY_AT_SALON')">
-                  <h4>Pay at Salon</h4>
-                  <p style="color:#71717A; font-size:0.85rem; margin:8px 0;">
-                    Pay in cash or UPI at the front desk when you arrive for your haircut.
-                  </p>
-                  <div style="font-weight:700; font-size:0.9rem; color:#18181B;">Confirmed Booking</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 10: Confirmation Panel -->
-            <div class="stepper__pane wizard-panel" id="panelStep10" role="tabpanel">
-              <div id="confirmationBox">
-                <!-- Injected dynamically with booking reference & WhatsApp fallback -->
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Stepper Unified Spring Controls Footer -->
-          <div class="stepper__footer-wrap" id="stepperFooterWrap">
-            <div class="stepper__footer">
-              <button type="button" class="stepper__button stepper__button--back" id="stepperBackBtn" onclick="prevStep()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <!-- Step 2 Footer Actions -->
+            <div class="workflow-actions-bar">
+              <button type="button" class="btn-nav-back" onclick="prevStep()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 <span>Back</span>
               </button>
-              <button type="button" class="stepper__button stepper__button--next" id="stepperNextBtn" onclick="handleStepperNext()">
-                <span id="stepperNextBtnLabel">Continue to Services →</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              <button type="button" class="btn-nav-next" onclick="nextStep()">
+                <span>Choose Date &amp; Time</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- STEP 3: Date & Time Slot Selection -->
+          <section class="step-content" id="stepPanel3" style="display:none;">
+            <div class="step-section-header">
+              <h2>3. Choose Date &amp; Available Slot</h2>
+              <p>Real-time slot availability fetched directly from our master salon calendar.</p>
+            </div>
+
+            <!-- Date Selection Header & Custom Date Picker -->
+            <div class="date-selector-header">
+              <h4>Select Appointment Date</h4>
+              <div class="date-custom-input-wrap">
+                <label for="customDatePicker" style="font-size:0.82rem; font-weight:700; color:#71717A;">Custom Date:</label>
+                <input type="date" id="customDatePicker" class="date-custom-input" onchange="onCustomDateSelected(this.value)">
+              </div>
+            </div>
+
+            <!-- 7-10 Days Interactive Date Carousel -->
+            <div class="date-carousel-strip" id="dateCarouselStrip">
+              <!-- Injected dynamically by booking.js -->
+            </div>
+
+            <!-- Slot Sections -->
+            <div id="slotsContainer">
+              <!-- Injected dynamically by booking.js -->
+            </div>
+
+            <!-- Step 3 Footer Actions -->
+            <div class="workflow-actions-bar">
+              <button type="button" class="btn-nav-back" onclick="prevStep()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Back</span>
+              </button>
+              <button type="button" class="btn-nav-next" onclick="nextStep()">
+                <span>Guest Details &amp; Pay</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- STEP 4: Details & Payment -->
+          <section class="step-content" id="stepPanel4" style="display:none;">
+            <div class="step-section-header">
+              <h2>4. Contact Info &amp; Payment</h2>
+              <p>Verify your details for instant WhatsApp receipt and automated SMS updates.</p>
+            </div>
+
+            <!-- Contact Information Form -->
+            <div class="details-form-wrap">
+              <div class="form-field-group">
+                <label class="form-field-label" for="custName">
+                  <span>Full Name</span>
+                  <small>Required</small>
+                </label>
+                <input type="text" id="custName" class="form-field-input" placeholder="e.g. Rahul Sharma" required>
+              </div>
+
+              <div class="form-field-group">
+                <label class="form-field-label" for="custPhone">
+                  <span>Mobile Number (WhatsApp)</span>
+                  <small>+91 Preferred</small>
+                </label>
+                <input type="tel" id="custPhone" class="form-field-input" placeholder="+91 98765 43210" required>
+              </div>
+
+              <div class="form-field-group full-width">
+                <label class="form-field-label" for="custEmail">
+                  <span>Email Address</span>
+                  <small>For Booking Invoice</small>
+                </label>
+                <input type="email" id="custEmail" class="form-field-input" placeholder="rahul@example.com" required>
+              </div>
+            </div>
+
+            <!-- Payment Method Selection -->
+            <div style="margin-bottom: 12px;">
+              <h4 style="font-size:0.95rem; font-weight:800; color:#09090B; margin-bottom:12px;">Payment Method</h4>
+              <div class="payment-methods-grid">
+                <div class="payment-method-card selected" id="payMethodOnline" onclick="setPaymentOption('ONLINE_FULL')">
+                  <div class="payment-method-top">
+                    <h4>Razorpay Online Payment</h4>
+                    <span class="payment-badge-tag">Instant Confirm</span>
+                  </div>
+                  <p class="payment-method-desc">Pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or Net Banking.</p>
+                </div>
+
+                <div class="payment-method-card" id="payMethodSalon" onclick="setPaymentOption('PAY_AT_SALON')">
+                  <div class="payment-method-top">
+                    <h4>Pay at Salon</h4>
+                    <span class="payment-badge-tag" style="background:#52525B;">Front Desk</span>
+                  </div>
+                  <p class="payment-method-desc">Pay conveniently in cash or UPI when you arrive at Scissors Barbershop.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 Footer Actions -->
+            <div class="workflow-actions-bar">
+              <button type="button" class="btn-nav-back" onclick="prevStep()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Back</span>
+              </button>
+              <button type="button" class="btn-nav-next" id="confirmBookingBtn" onclick="initiatePaymentAndBooking()">
+                <span>Confirm &amp; Book Appointment</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- STEP 5: Booking Confirmation Celebration Screen -->
+          <section class="step-content" id="stepPanel5" style="display:none;">
+            <div class="confirmation-container" id="confirmationBox">
+              <!-- Dynamically populated by booking.js on success -->
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Sticky Live Appointment Ticket -->
+        <aside class="sticky-ticket-container" id="stickyTicketSidebar">
+          <div class="live-ticket-card">
+            <div class="ticket-header">
+              <div class="ticket-brand">
+                <img src="assets/icons/scissors.svg" alt="Scissors">
+                <div class="ticket-brand-text">
+                  <h3>StyleCut by Scissors</h3>
+                  <span>Appointment Ticket</span>
+                </div>
+              </div>
+              <span class="ticket-status-pill" id="ticketStepBadge">Step 1 of 4</span>
+            </div>
+
+            <div class="ticket-body">
+              <!-- Service Item -->
+              <div class="ticket-item-row">
+                <div>
+                  <div class="ticket-item-label">Selected Service</div>
+                  <div class="ticket-item-value" id="ticketServiceName">Regular Haircut</div>
+                  <small id="ticketServiceDuration" style="font-size:0.78rem; color:#71717A; font-weight:600;">30 minutes</small>
+                </div>
+                <div class="ticket-item-value" id="ticketServicePrice">₹150</div>
+              </div>
+
+              <!-- Hairstyle Preference -->
+              <div class="ticket-item-row">
+                <div>
+                  <div class="ticket-item-label">Hairstyle Preference</div>
+                  <div class="ticket-item-value" id="ticketHairstyleName" style="font-size:0.9rem;">Standard Consultation</div>
+                </div>
+              </div>
+
+              <!-- Barber Item -->
+              <div class="ticket-item-row">
+                <div>
+                  <div class="ticket-item-label">Assigned Stylist</div>
+                  <div class="ticket-barber-preview">
+                    <img src="assets/images/scissors.svg" id="ticketBarberAvatar" alt="Stylist" class="ticket-barber-thumb">
+                    <span class="ticket-item-value" id="ticketBarberName">Any Available Barber</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Schedule Date & Time -->
+              <div class="ticket-item-row">
+                <div>
+                  <div class="ticket-item-label">Schedule Date &amp; Time</div>
+                  <div class="ticket-item-value" id="ticketDateTime">Please select slot</div>
+                </div>
+              </div>
+
+              <div class="ticket-divider"></div>
+
+              <!-- Pricing Breakdown -->
+              <div class="ticket-price-row">
+                <span>Service Fee</span>
+                <span id="ticketSubtotal">₹150</span>
+              </div>
+              <div class="ticket-price-row">
+                <span>Salon Amenities &amp; Taxes</span>
+                <span style="color:#16A34A; font-weight:700;">Included (₹0)</span>
+              </div>
+              <div class="ticket-price-row total-row">
+                <span>Total Amount</span>
+                <span id="ticketTotalAmount">₹150</span>
+              </div>
+
+              <!-- Trust Features List -->
+              <ul class="ticket-features-list">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Instant official WhatsApp notification</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Free rescheduling up to 2 hours prior</span>
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Hot towel consultation &amp; sanitized chair</span>
+                </li>
+              </ul>
+
+              <!-- Quick Sidebar Action Button -->
+              <button type="button" class="ticket-sidebar-cta" id="sidebarActionBtn" onclick="handleSidebarAction()">
+                <span id="sidebarActionText">Continue to Stylist</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </button>
             </div>
           </div>
-        </div>
+        </aside>
 
-        <span class="stepper__rim" aria-hidden="true"></span>
       </div>
 
     </div>
@@ -244,21 +404,25 @@
         <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
         <div class="footer-legal-links">
           <a href="hairstyles.html">Hairstyles</a>
-          <span>•</span>
+          <span>&bull;</span>
           <a href="services.html">Services</a>
-          <span>•</span>
+          <span>&bull;</span>
           <a href="barbers.html">Barbers</a>
-          <span>•</span>
+          <span>&bull;</span>
           <a href="my-bookings.html">My Bookings</a>
+          <span>&bull;</span>
+          <a href="contact.html">Privacy &amp; Terms</a>
         </div>
       </div>
     </div>
   </footer>
 
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Application Logic Scripts -->
   <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/gooey-nav.js"></script>
-  <script src="js/stepper.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/booking.js"></script>
 </body>
 </html>
