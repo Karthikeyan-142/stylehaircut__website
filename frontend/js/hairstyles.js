@@ -196,59 +196,76 @@ function renderHairstyles() {
   const grid = document.getElementById('hairstylesGrid');
   if (!grid) return;
 
-  const filtered = allHairstyles.filter(item => {
-    const matchesCat = currentCategory === 'ALL' || item.category === currentCategory;
-    const matchesSearch = !searchQuery || 
-      item.name.toLowerCase().includes(searchQuery) || 
-      (item.description && item.description.toLowerCase().includes(searchQuery));
-    return matchesCat && matchesSearch;
+  // Build DOM once on initial load (Zero reconstruction overhead on filters)
+  if (!grid.dataset.rendered || grid.querySelectorAll('.chroma-card').length === 0) {
+    grid.innerHTML = allHairstyles.map(item => {
+      const meta = getHairstyleMeta(item);
+      const searchData = (item.name + ' ' + (item.description || '')).toLowerCase();
+      return `
+        <div class="chroma-card" data-chroma-area="" data-category="${escapeHtml(item.category)}" data-search="${escapeHtml(searchData)}" style="--chroma-accent: ${meta.accent};" onclick="selectStyle(${item.id}, '${escapeHtml(meta.displayName)}')">
+          <span class="chroma-wash" aria-hidden="true"></span>
+          <div class="chroma-media" data-chroma-area="">
+            <img class="chroma-mono" src="${meta.image}" alt="${escapeHtml(meta.displayName)}" loading="lazy" decoding="async">
+            <img class="chroma-color" src="${meta.image}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <span class="chroma-media-rim" aria-hidden="true"></span>
+          </div>
+          <div class="chroma-info">
+            <div class="chroma-header-row">
+              <span class="chroma-title">${escapeHtml(meta.displayName)}</span>
+              <span class="chroma-pill-tag">${escapeHtml(item.category)}</span>
+            </div>
+            <span class="chroma-subtitle">${escapeHtml(meta.subtitle)}</span>
+          </div>
+          <div class="chroma-actions-row">
+            <button type="button" class="chroma-action-btn chroma-btn-secondary" onclick="event.stopPropagation(); openDetailsModal(${item.id})">Details</button>
+            <button type="button" class="chroma-action-btn chroma-btn-primary" onclick="event.stopPropagation(); selectStyle(${item.id}, '${escapeHtml(meta.displayName)}')">Book Style →</button>
+          </div>
+          <span class="chroma-card-rim" aria-hidden="true"></span>
+          <span class="chroma-card-glow" aria-hidden="true"></span>
+        </div>
+      `;
+    }).join('');
+    grid.dataset.rendered = "true";
+
+    if (window.initChromaGrids) {
+      window.initChromaGrids();
+    }
+  }
+
+  // Fast Zero-Lag Filter Toggle: only toggles display, 0 DOM writes, 0 image re-decoding
+  const cards = grid.querySelectorAll('.chroma-card');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const cardCat = card.getAttribute('data-category');
+    const cardSearch = card.getAttribute('data-search') || '';
+
+    const matchesCat = currentCategory === 'ALL' || cardCat === currentCategory;
+    const matchesSearch = !searchQuery || cardSearch.includes(searchQuery);
+
+    if (matchesCat && matchesSearch) {
+      card.style.display = '';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
   });
 
-  if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="chroma-empty-state">
+  let emptyMsg = document.getElementById('chromaEmptyMsg');
+  if (visibleCount === 0) {
+    if (!emptyMsg) {
+      emptyMsg = document.createElement('div');
+      emptyMsg.id = 'chromaEmptyMsg';
+      emptyMsg.className = 'chroma-empty-state';
+      emptyMsg.innerHTML = `
         <h3>No hairstyles match your search</h3>
         <p>Try clearing your search query or selecting a different category filter.</p>
-      </div>
-    `;
-    return;
-  }
-
-  grid.innerHTML = filtered.map(item => {
-    const meta = getHairstyleMeta(item);
-    return `
-      <div class="chroma-card" data-chroma-area="" style="--chroma-accent: ${meta.accent};" onclick="selectStyle(${item.id}, '${escapeHtml(meta.displayName)}')">
-        <span class="chroma-wash" aria-hidden="true"></span>
-        <div class="chroma-media" data-chroma-area="">
-          <img class="chroma-mono" src="${meta.image}" alt="${escapeHtml(meta.displayName)}" loading="lazy">
-          <img class="chroma-color" src="${meta.image}" alt="" aria-hidden="true" loading="lazy">
-          <span class="chroma-media-rim" aria-hidden="true"></span>
-        </div>
-        <div class="chroma-info">
-          <div class="chroma-header-row">
-            <span class="chroma-title">${escapeHtml(meta.displayName)}</span>
-            <span class="chroma-pill-tag">${escapeHtml(item.category)}</span>
-          </div>
-          <span class="chroma-subtitle">${escapeHtml(meta.subtitle)}</span>
-        </div>
-        <div class="chroma-actions-row">
-          <button type="button" class="chroma-action-btn chroma-btn-secondary" onclick="event.stopPropagation(); openDetailsModal(${item.id})">Details</button>
-          <button type="button" class="chroma-action-btn chroma-btn-primary" onclick="event.stopPropagation(); selectStyle(${item.id}, '${escapeHtml(meta.displayName)}')">Book Style →</button>
-        </div>
-        <span class="chroma-card-rim" aria-hidden="true"></span>
-        <span class="chroma-card-glow" aria-hidden="true"></span>
-      </div>
-    `;
-  }).join('');
-
-  // Re-synchronize spotlight coordinates after DOM injection
-  if (window.initChromaGrids) {
-    window.initChromaGrids();
-  }
-  if (window.chromaGrids && Array.isArray(window.chromaGrids)) {
-    window.chromaGrids.forEach(g => {
-      if (typeof g.place === 'function') g.place();
-    });
+      `;
+      grid.appendChild(emptyMsg);
+    }
+    emptyMsg.style.display = '';
+  } else if (emptyMsg) {
+    emptyMsg.style.display = 'none';
   }
 }
 
