@@ -1,9 +1,7 @@
 /* ==========================================================================
-   JELLY RADIO - REACT BITS MICRO INTERACTION (GPU OPTIMIZED)
+   JELLY RADIO - TEXT-ONLY HIGHLIGHT (ZERO HOVER/ACTIVE BOX)
    https://reactbits.dev/micro/jelly-radio
-   Radio group of chips where the chosen one swells and barges its neighbours outward.
-   Light Theme styling matching user reference image:
-   White track container, Dark Grey idle text, Black active swell chip with White font
+   Only highlights the font (bold high-contrast black + swell) with NO background box.
    ========================================================================== */
 
 .jelly-radio-container {
@@ -13,7 +11,7 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 10px 4px;
+  padding: 8px 4px;
 }
 
 .jelly-radio-container::-webkit-scrollbar {
@@ -22,22 +20,13 @@
   height: 0;
 }
 
+/* Outer Capsule Pill Track */
 .jelly-radio {
-  --jr-chip: transparent;
-  --jr-active: #000000;
-  --jr-text: #1E293B;
-  --jr-active-text: #FFFFFF;
-  --jr-gap: 8px;
-  --jr-radius: 9999px;
-  --jr-h: 38px;
-  --jr-font: 12.5px;
-  --jr-px: 18px;
-
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--jr-gap);
-  padding: 6px 16px;
+  gap: 12px;
+  padding: 8px 22px;
   background: #FFFFFF;
   border: 1.5px solid #E2E8F0;
   border-radius: 9999px;
@@ -53,14 +42,29 @@
   pointer-events: none;
 }
 
+/* Reset any inherited .filter-btn box/border styles inside .jelly-radio */
+.jelly-radio .jelly-radio__chip,
+.jelly-radio .filter-btn,
+.jelly-radio .filter-btn.active,
+.jelly-radio .filter-btn:hover,
+.jelly-radio .filter-btn:focus,
+.jelly-radio .jelly-radio__skin,
+.jelly-radio .jelly-radio__chip[data-on='true'] .jelly-radio__skin,
+.jelly-radio .jelly-radio__chip.active .jelly-radio__skin {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Individual Chip Element */
 .jelly-radio__chip {
   position: relative;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
   cursor: pointer;
   outline: none;
   transform-origin: 50% 50%;
@@ -77,61 +81,51 @@
   z-index: 2;
 }
 
-.jelly-radio:not([data-disabled]) .jelly-radio__chip:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
-
+/* Chip Text Skin */
 .jelly-radio__skin {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4em;
-  height: var(--jr-h);
-  padding: 0 var(--jr-px);
-  border-radius: var(--jr-radius);
-  overflow: hidden;
-  background: var(--jr-chip);
-  color: var(--jr-text);
-  font-size: var(--jr-font);
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: transparent !important;
+  color: #64748B !important;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    box-shadow 200ms ease;
+  transition: color 180ms ease;
 }
 
-.jelly-radio__skin::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #000000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease;
-  border-radius: inherit;
+/* Remove any hover overlay box */
+.jelly-radio__skin::before,
+.jelly-radio__skin::after {
+  display: none !important;
+  content: none !important;
 }
 
+/* Hover State: ONLY highlight font color (NO box) */
 @media (hover: hover) and (pointer: fine) {
-  .jelly-radio__chip[data-on='false']:not(:disabled):hover .jelly-radio__skin::before {
-    opacity: 0.06;
+  .jelly-radio__chip:not(:disabled):hover .jelly-radio__skin {
+    color: #0F172A !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 }
 
-.jelly-radio__chip:active .jelly-radio__skin {
-  transform: scale(0.97);
-}
-
+/* Active State: ONLY highlight font (Bold Pure Black + Swell, NO box) */
 .jelly-radio__chip[data-on='true'] .jelly-radio__skin,
 .jelly-radio__chip.active .jelly-radio__skin {
-  background: var(--jr-active) !important;
-  color: var(--jr-active-text) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  color: #000000 !important;
+  font-weight: 900 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
 }
 
 .jelly-radio__label {
@@ -141,10 +135,12 @@
 
 @media (max-width: 640px) {
   .jelly-radio {
-    --jr-h: 34px;
-    --jr-font: 11.5px;
-    --jr-px: 14px;
-    --jr-gap: 6px;
-    padding: 5px 12px;
+    gap: 8px;
+    padding: 6px 14px;
+  }
+  .jelly-radio__skin {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 11.5px;
   }
 }
