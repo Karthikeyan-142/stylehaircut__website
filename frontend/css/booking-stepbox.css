@@ -1,9 +1,9 @@
 /* ==========================================================================
    StyleCut by Scissors - Compact Step-by-Step Dark Box Booking Experience
-   - Decreased box size & compact proportional elements
+   - Buttons: Stadium Pill Shape with Soft Ambient White Glow & Right Chevron (matching user image)
    - Outer page: Clean Light Theme Background
    - Booking Box: Pure Black (#000000) with High-Contrast Pure White Font (#FFFFFF)
-   - Payment Successful: Animated drawing SVG checkmark + confetti celebration effect
+   - Payment Successful: Animated drawing checkmark + shockwave rings + confetti burst + verified stamp
    ========================================================================== */
 
 .stepbox-page-wrap {
@@ -60,7 +60,7 @@
 }
 
 /* ==========================================================================
-   DECREASED SIZE: Sleek, Compact Black Booking Box
+   CENTRAL BLACK BOOKING BOX
    ========================================================================== */
 .stepbox-card {
   max-width: 680px;
@@ -96,7 +96,7 @@
   color: #FFFFFF;
 }
 
-/* Step Progress Navigation Bar - Compact */
+/* Step Progress Navigation Bar */
 .stepbox-nav {
   display: flex;
   align-items: center;
@@ -162,7 +162,7 @@
   border-color: #71717A;
 }
 
-/* Step Header - Compact */
+/* Step Header */
 .step-pane-header {
   margin-bottom: 18px;
 }
@@ -181,7 +181,7 @@
   margin: 0;
 }
 
-/* STEP 1: Services & Style Elements - Compact */
+/* STEP 1: Services & Style Elements */
 .step-style-bar {
   background: #111114;
   border: 1px solid #27272A;
@@ -344,7 +344,7 @@
 }
 
 /* ==========================================================================
-   STEP 2: BARBER STYLISTS CARDS - COMPACT SIZE, PROMINENT NAMES
+   STEP 2: BARBER STYLISTS CARDS
    ========================================================================== */
 .step-barbers-grid {
   display: grid;
@@ -449,7 +449,7 @@
   color: #000000 !important;
 }
 
-/* STEP 3: Date & Time - Compact */
+/* STEP 3: Date & Time */
 .step-date-strip {
   display: flex;
   gap: 8px;
@@ -558,7 +558,7 @@
   color: #71717A !important;
 }
 
-/* STEP 4: Details Form - Compact */
+/* STEP 4: Details Form */
 .step-form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -613,7 +613,7 @@
   border-color: #FFFFFF;
 }
 
-/* STEP 5: Review All Details to Pay - Compact */
+/* STEP 5: Review All Details to Pay */
 .review-details-card {
   background: #111114;
   border: 1.5px solid #27272A;
@@ -705,25 +705,156 @@
 }
 
 /* ==========================================================================
-   STEP 6: PAYMENT SUCCESSFUL CELEBRATION EFFECT
+   BUTTONS: EXACTLY LIKE USER IMAGE (STADIUM PILL + WHITE GLOW + CHEVRON ARROW >)
+   ========================================================================== */
+.step-actions-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 22px;
+  margin-top: 22px;
+  border-top: 1px solid #1F1F24;
+}
+
+.btn-step-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 14px 26px;
+  border-radius: 9999px !important;
+  border: 1.5px solid #3F3F46;
+  background: #111114;
+  color: #FFFFFF !important;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-step-back:hover {
+  border-color: #FFFFFF;
+  background: #1F1F24;
+  transform: translateY(-1px);
+}
+
+/* PRIMARY ACTION BUTTON: STADIUM PILL WITH WHITE GLOW AND ARROW > (MATCHING IMAGE) */
+.btn-step-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 54px;
+  padding: 15px 56px 15px 30px;
+  border-radius: 9999px !important;
+  border: none;
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.45), 0 0 55px rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+  letter-spacing: -0.01em;
+  flex: 1;
+  text-decoration: none;
+}
+
+.btn-step-next span {
+  color: #000000 !important;
+  font-weight: 800;
+  text-align: center;
+}
+
+.btn-step-next svg {
+  position: absolute;
+  right: 24px;
+  stroke: #000000 !important;
+  stroke-width: 3.2;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-step-next:hover:not(:disabled) {
+  background: #FFFFFF !important;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.75), 0 0 80px rgba(255, 255, 255, 0.35), 0 6px 22px rgba(0, 0, 0, 0.7) !important;
+}
+
+.btn-step-next:hover:not(:disabled) svg {
+  transform: translateX(4px);
+}
+
+.btn-step-next:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-step-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   STEP 6: PAYMENT SUCCESSFUL CELEBRATION EFFECTS
    ========================================================================== */
 .success-card-box {
   text-align: center;
-  padding: 14px 10px;
+  padding: 16px 10px;
   position: relative;
-  animation: successBoxPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: successBoxPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes successBoxPop {
-  0% { transform: scale(0.94); opacity: 0; }
+  0% { transform: scale(0.92); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* Celebration Drawing Animated Checkmark SVG */
+/* Celebration Confetti Canvas overlay */
+.confetti-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confettiFlutter 2.4s ease-out forwards;
+}
+
+@keyframes confettiFlutter {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(340px) rotate(720deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Animated Drawing Checkmark with Shockwave Rings */
 .success-checkmark-svg-wrap {
-  width: 74px;
-  height: 74px;
-  margin: 0 auto 16px;
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 18px;
   position: relative;
 }
 
@@ -734,7 +865,7 @@
   stroke-miterlimit: 10;
   stroke: #22C55E;
   fill: #FFFFFF;
-  animation: strokeCircle 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+  animation: strokeCircle 0.65s cubic-bezier(0.65, 0, 0.45, 1) forwards;
 }
 
 .success-svg-check {
@@ -743,7 +874,7 @@
   stroke-dashoffset: 48;
   stroke-width: 4;
   stroke: #000000;
-  animation: strokeCheck 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
+  animation: strokeCheck 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
 }
 
 @keyframes strokeCircle {
@@ -754,27 +885,56 @@
   100% { stroke-dashoffset: 0; }
 }
 
-/* Radiant Glow Behind Checkmark */
-.success-glow-aura {
+.success-shockwave {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 90px;
-  height: 90px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(34, 197, 94, 0.35) 0%, rgba(34, 197, 94, 0) 70%);
-  animation: glowPulse 2s infinite ease-in-out;
+  border: 2px solid rgba(34, 197, 94, 0.6);
   pointer-events: none;
+  animation: shockwaveExpand 1.6s infinite cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes glowPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.9; }
+.success-shockwave:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+@keyframes shockwaveExpand {
+  0% { width: 50px; height: 50px; opacity: 1; }
+  100% { width: 140px; height: 140px; opacity: 0; }
+}
+
+/* Floating Sparkle Stars around Checkmark */
+.sparkle {
+  position: absolute;
+  color: #FBBF24;
+  font-size: 1.15rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: sparkleTwinkle 1.8s infinite ease-in-out;
+  z-index: 4;
+}
+
+.sparkle-tl { top: -6px; left: 4px; animation-delay: 0.1s; }
+.sparkle-tr { top: -2px; right: 2px; animation-delay: 0.5s; font-size: 1.35rem; }
+.sparkle-bl { bottom: 2px; left: 4px; animation-delay: 0.9s; }
+.sparkle-br { bottom: -4px; right: 4px; animation-delay: 0.35s; font-size: 1.25rem; }
+
+@keyframes sparkleTwinkle {
+  0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.35; }
+  50% { transform: scale(1.3) rotate(25deg); opacity: 1; text-shadow: 0 0 12px rgba(251, 191, 36, 0.9); }
+}
+
+/* Central Black Box Confirmed Glow State */
+.stepbox-card.is-confirmed {
+  border-color: rgba(34, 197, 94, 0.5) !important;
+  box-shadow: 0 0 50px rgba(34, 197, 94, 0.28), 0 16px 45px rgba(0, 0, 0, 0.5) !important;
+  transition: all 0.5s ease;
 }
 
 .success-heading {
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   font-weight: 900;
   color: #FFFFFF !important;
   margin-bottom: 4px;
@@ -784,6 +944,27 @@
   font-size: 0.92rem;
   color: #A1A1AA !important;
   margin-bottom: 18px;
+}
+
+/* Verified Rubber Stamp Badge */
+.paid-stamp-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 2px solid #22C55E;
+  color: #22C55E !important;
+  font-weight: 900;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-radius: 6px;
+  transform: rotate(-3deg);
+  animation: stampSlam 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.55s forwards;
+  opacity: 0;
+}
+
+@keyframes stampSlam {
+  0% { transform: rotate(-15deg) scale(2); opacity: 0; }
+  100% { transform: rotate(-3deg) scale(1); opacity: 1; }
 }
 
 .success-ref-card {
@@ -835,81 +1016,24 @@
   color: #FFFFFF !important;
 }
 
-/* Actions Footer - Compact */
-.step-actions-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-top: 18px;
-  margin-top: 18px;
-  border-top: 1px solid #1F1F24;
-}
-
-.btn-step-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 18px;
-  border-radius: 10px;
-  border: 1.5px solid #3F3F46;
-  background: transparent;
-  color: #FFFFFF !important;
-  font-size: 0.86rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-step-back:hover {
-  border-color: #FFFFFF;
-  background: #18181B;
-}
-
-.btn-step-next {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 24px;
-  border-radius: 10px;
-  border: none;
-  background: #FFFFFF;
-  color: #000000 !important;
-  font-size: 0.9rem;
-  font-weight: 900;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.16);
-}
-
-.btn-step-next:hover:not(:disabled) {
-  background: #E4E4E7;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.25);
-}
-
-.btn-step-next:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .btn-whatsapp-success {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 18px;
-  border-radius: 10px;
+  padding: 14px 22px;
+  border-radius: 9999px;
   background: #22C55E;
   color: #FFFFFF !important;
   font-weight: 800;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-decoration: none;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
 }
 
 .btn-whatsapp-success:hover {
   background: #16A34A;
   transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
 }

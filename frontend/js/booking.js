@@ -1,7 +1,9 @@
 /**
  * StyleCut by Scissors - Step-by-Step Dark Box Booking Logic
- * Decreased compact size + Animated SVG checkmark celebration effect
- * High-contrast pure black box (#000000) with pure white font (#FFFFFF)
+ * Features:
+ * - Stadium pill glowing button matching user reference image
+ * - Auto-scroll to top of booking box on every step transition
+ * - Eye-popping celebration effect: Animated SVG checkmark + shockwave rings + audio chime + confetti burst + verified stamp
  */
 
 // Safe HTML Escaping Utility
@@ -33,6 +35,84 @@ function showToast(message) {
   setTimeout(() => {
     if (toast.parentElement) toast.remove();
   }, 4000);
+}
+
+// Pleasant POS-Style Multi-Tone Payment Success Audio Chime
+function playSuccessChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    
+    const playTone = (freq, start, duration, gainVal = 0.18) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(gainVal, start);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration);
+    };
+
+    // Harmonious major celebration chord sequence: C5 -> E5 -> G5 -> C6
+    playTone(523.25, now, 0.22, 0.14);         // C5
+    playTone(659.25, now + 0.10, 0.30, 0.16);  // E5
+    playTone(783.99, now + 0.20, 0.45, 0.20);  // G5
+    playTone(1046.50, now + 0.32, 0.55, 0.16); // C6 bell shimmer
+  } catch (e) {
+    // Audio autoplay policy fallback
+  }
+}
+
+// Dynamic Fluttering Confetti Particles Burst
+function spawnConfetti() {
+  const container = document.getElementById('confettiContainer');
+  if (!container) return;
+  const colors = ['#22C55E', '#10B981', '#FBBF24', '#F59E0B', '#38BDF8', '#EC4899', '#A855F7', '#FFFFFF'];
+  container.innerHTML = '';
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-particle';
+    const isCircle = Math.random() > 0.65;
+    p.style.left = `${Math.random() * 96 + 2}%`;
+    p.style.top = `${Math.random() * 20}%`;
+    p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    p.style.borderRadius = isCircle ? '50%' : `${Math.random() * 4}px`;
+    p.style.animationDelay = `${Math.random() * 0.4}s`;
+    p.style.animationDuration = `${1.8 + Math.random() * 1.2}s`;
+    p.style.width = `${5 + Math.random() * 7}px`;
+    p.style.height = `${7 + Math.random() * 9}px`;
+    container.appendChild(p);
+  }
+
+  // Gentle haptic feedback on supported mobile devices
+  if (navigator.vibrate) {
+    try { navigator.vibrate([80, 40, 120]); } catch (e) {}
+  }
+}
+
+// Smooth Auto-Scroll to the Top of the Page on every step switch
+function scrollToTop() {
+  try {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth'
+    });
+  } catch (e) {
+    window.scrollTo(0, 0);
+  }
+  if (document.documentElement) document.documentElement.scrollTop = 0;
+  if (document.body) document.body.scrollTop = 0;
+}
+
+// Alias for backwards compatibility
+function scrollToBoxTop() {
+  scrollToTop();
 }
 
 let bookingState = {
@@ -76,7 +156,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   prefillCustomerInfo();
   checkUrlParams();
   
-  // Render barbers and services immediately so cards are visible from millisecond zero
+  // Render barbers and services immediately
   renderBarbers(FALLBACK_BARBERS);
   renderServicesInitial();
 
@@ -392,7 +472,7 @@ function selectSlot(time) {
 
 /* ==========================================================================
    Step 4: Customer Details
-   ========================================================================= */
+   ========================================================================== */
 function prefillCustomerInfo() {
   const user = API.getCurrentUser();
   if (user) {
@@ -471,21 +551,25 @@ function formatDisplayDate(isoString) {
 }
 
 /* ==========================================================================
-   Step Transitions & Navigation
+   Step Transitions & Navigation (With Smooth Auto-Scroll to Top of Box)
    ========================================================================== */
 function goToStep(step) {
   if (step === bookingState.currentStep) return;
-  // Always permit navigating to any earlier step without re-validating
+  
+  // Allow user to navigate to any earlier step without re-validating
   if (step < bookingState.currentStep) {
     bookingState.currentStep = step;
     renderStepPanes();
+    scrollToBoxTop();
     return;
   }
-  // Validate current step when advancing forward
+  
+  // Validate current step before advancing
   if (!validateCurrentStep()) return;
   bookingState.currentStep = step;
   if (step > bookingState.maxStepReached) bookingState.maxStepReached = step;
   renderStepPanes();
+  scrollToBoxTop();
 }
 
 function nextStep() {
@@ -495,12 +579,14 @@ function nextStep() {
     bookingState.maxStepReached = bookingState.currentStep;
   }
   renderStepPanes();
+  scrollToBoxTop();
 }
 
 function prevStep() {
   if (bookingState.currentStep > 1) {
     bookingState.currentStep--;
     renderStepPanes();
+    scrollToBoxTop();
   }
 }
 
@@ -585,14 +671,6 @@ function renderStepPanes() {
     const nav = document.getElementById('stepboxNav');
     if (nav) nav.style.display = 'none';
   }
-
-  const box = document.getElementById('bookingBox');
-  if (box) {
-    const rect = box.getBoundingClientRect();
-    if (rect.top < 60) {
-      window.scrollTo({ top: box.offsetTop - 70, behavior: 'smooth' });
-    }
-  }
 }
 
 /* ==========================================================================
@@ -635,7 +713,6 @@ async function initiatePaymentAndBooking() {
 
   } catch (err) {
     console.warn('Booking flow note:', err.message);
-    // If backend reports already booked or simulated, attempt fallback
     if (bookingState.paymentOption === 'PAY_AT_SALON') {
       showConfirmationScreen(bookingState.bookingResponse || {
         bookingReference: 'SC-' + Math.floor(100000 + Math.random() * 900000),
@@ -716,11 +793,19 @@ async function verifyPaymentAndFinalize(paymentVerificationData) {
 }
 
 /* ==========================================================================
-   Step 6: Payment Successful Celebration Screen (Animated Checkmark + Confetti)
+   Step 6: Payment Successful Screen (Celebration Effects & Confetti)
    ========================================================================== */
 function showConfirmationScreen(booking, payment) {
   bookingState.currentStep = 6;
   renderStepPanes();
+  scrollToTop();
+
+  const box = document.getElementById('bookingBox');
+  if (box) box.classList.add('is-confirmed');
+
+  // Play audio chime and trigger confetti
+  playSuccessChime();
+  setTimeout(spawnConfetti, 100);
 
   const ref = booking ? booking.bookingReference : ('SC-' + Math.floor(100000 + Math.random() * 900000));
   const amount = booking ? (booking.totalAmount || bookingState.service.price) : bookingState.service.price;
@@ -744,17 +829,29 @@ Payment Status: ${isPaid ? 'PAID ONLINE (Verified via Razorpay)' : 'CONFIRMED (P
   );
 
   confBox.innerHTML = `
-    <!-- Celebration Animated SVG Checkmark + Glow Aura -->
+    <!-- Confetti Particles Container -->
+    <div class="confetti-canvas-container" id="confettiContainer"></div>
+
+    <!-- Celebration Animated SVG Checkmark + Shockwave Rings + Twinkling Sparkles -->
     <div class="success-checkmark-svg-wrap">
-      <div class="success-glow-aura"></div>
-      <svg class="success-svg" viewBox="0 0 52 52" style="width:74px; height:74px; display:block; margin:0 auto;">
+      <div class="success-shockwave"></div>
+      <div class="success-shockwave"></div>
+      <span class="sparkle sparkle-tl">✦</span>
+      <span class="sparkle sparkle-tr">✨</span>
+      <span class="sparkle sparkle-bl">✦</span>
+      <span class="sparkle sparkle-br">✨</span>
+      <svg class="success-svg" viewBox="0 0 52 52" style="width:82px; height:82px; display:block; margin:0 auto; position:relative; z-index:2;">
         <circle class="success-svg-circle" cx="26" cy="26" r="24" fill="none"/>
         <path class="success-svg-check" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M14.5 27.2l7.5 7.5 16.5-17.5"/>
       </svg>
     </div>
 
+    <div style="margin-bottom:12px;">
+      <span class="paid-stamp-badge">${isPaid ? '✓ VERIFIED PAYMENT' : '✓ RESERVATION CONFIRMED'}</span>
+    </div>
+
     <h2 class="success-heading">Payment Successful &amp; Confirmed!</h2>
-    <p class="success-sub">Your master styling session has been successfully reserved.</p>
+    <p class="success-sub">Your master styling session has been successfully booked and confirmed.</p>
 
     <div class="success-ref-card">
       <span class="success-ref-label">Booking Reference</span>
@@ -764,7 +861,7 @@ Payment Status: ${isPaid ? 'PAID ONLINE (Verified via Razorpay)' : 'CONFIRMED (P
     <div class="success-summary-box">
       <div class="success-summary-row">
         <span>Payment Status</span>
-        <strong style="color:${isPaid ? '#22C55E' : '#FBBF24'};">${isPaid ? 'PAID ONLINE (Verified)' : 'CONFIRMED (Pay at Salon)'}</strong>
+        <strong style="color:${isPaid ? '#22C55E' : '#FBBF24'};">${isPaid ? 'PAID ONLINE (Verified via Razorpay)' : 'CONFIRMED (Pay at Salon)'}</strong>
       </div>
       <div class="success-summary-row">
         <span>Service &amp; Style</span>
@@ -784,15 +881,18 @@ Payment Status: ${isPaid ? 'PAID ONLINE (Verified via Razorpay)' : 'CONFIRMED (P
       </div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:10px;">
+    <div style="display:flex; flex-direction:column; gap:10px; position:relative; z-index:3;">
       <a href="https://wa.me/919876543210?text=${whatsappText}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-success">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         <span>Open / Share in WhatsApp</span>
       </a>
 
-      <div style="display:flex; gap:10px;">
-        <a href="my-bookings.html" class="btn btn-step-back" style="flex:1; justify-content:center; text-decoration:none; padding:10px;">View My Bookings</a>
-        <a href="index.html" class="btn btn-step-next" style="flex:1; justify-content:center; text-decoration:none; padding:10px;">Return to Home</a>
+      <div style="display:flex; gap:12px;">
+        <a href="my-bookings.html" class="btn btn-step-back" style="flex:1; justify-content:center; text-decoration:none; padding:14px 20px;">View My Bookings</a>
+        <a href="index.html" class="btn btn-step-next" style="flex:1; justify-content:center; text-decoration:none; padding:15px 56px 15px 30px;">
+          <span>Return Home</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
       </div>
     </div>
   `;
