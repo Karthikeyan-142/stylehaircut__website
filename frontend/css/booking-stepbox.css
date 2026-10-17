@@ -1,0 +1,842 @@
+/* ==========================================================================
+   StyleCut by Scissors - Step-by-Step Dark Box Booking Experience
+   Container: Background Black (#000000) with High-Contrast White Font (#FFFFFF)
+   Flow: 1. Service -> 2. Stylist -> 3. Schedule -> 4. Details -> 5. Review & Pay -> 6. Payment Successful
+   ========================================================================== */
+
+.stepbox-page-wrap {
+  padding: 40px 0 90px;
+  background-color: #0A0A0C;
+  min-height: calc(100vh - 160px);
+}
+
+/* Page Header */
+.stepbox-hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.stepbox-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #18181B;
+  border: 1px solid #27272A;
+  color: #E4E4E7;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.stepbox-tagline span.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+.stepbox-title {
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.stepbox-desc {
+  font-size: 1rem;
+  color: #A1A1AA;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* Central Black Booking Box */
+.stepbox-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #27272A;
+  border-radius: 24px;
+  padding: 36px 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 255, 255, 0.03);
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .stepbox-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+}
+
+/* Step Progress Header Bar */
+.stepbox-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #1F1F23;
+  overflow-x: auto;
+  gap: 12px;
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #71717A;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.step-indicator .step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #3F3F46;
+  background: #09090B;
+  color: #A1A1AA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.step-indicator.active {
+  color: #FFFFFF;
+}
+
+.step-indicator.active .step-badge {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.4);
+}
+
+.step-indicator.completed {
+  color: #D4D4D8;
+}
+
+.step-indicator.completed .step-badge {
+  background: #27272A;
+  color: #FFFFFF;
+  border-color: #52525B;
+}
+
+.step-indicator.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Section Title inside Step */
+.step-pane-header {
+  margin-bottom: 24px;
+}
+
+.step-pane-header h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.step-pane-header p {
+  font-size: 0.92rem;
+  color: #A1A1AA;
+  margin: 0;
+}
+
+/* STEP 1: Services & Style Elements */
+.step-style-bar {
+  background: #0D0D11;
+  border: 1.5px solid #27272A;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.step-style-bar h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+
+.step-style-bar p {
+  font-size: 0.82rem;
+  color: #A1A1AA;
+  margin: 0;
+}
+
+.step-select-input {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid #3F3F46;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.step-select-input:focus {
+  border-color: #FFFFFF;
+}
+
+.step-category-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+}
+
+.step-category-chip {
+  padding: 7px 16px;
+  border-radius: 9999px;
+  border: 1.5px solid #27272A;
+  background: #0D0D11;
+  color: #A1A1AA;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.step-category-chip:hover {
+  border-color: #71717A;
+  color: #FFFFFF;
+}
+
+.step-category-chip.active {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+  font-weight: 800;
+}
+
+.step-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.step-service-card {
+  background: #0D0D11;
+  border: 1.5px solid #27272A;
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.step-service-card:hover {
+  border-color: #71717A;
+  transform: translateY(-2px);
+  background: #121217;
+}
+
+.step-service-card.selected {
+  border: 2px solid #FFFFFF;
+  background: #18181F;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+.step-service-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.step-service-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.step-service-price {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.step-service-duration {
+  font-size: 0.8rem;
+  color: #A1A1AA;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.step-service-desc {
+  font-size: 0.85rem;
+  color: #D4D4D8;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.step-service-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  align-self: flex-start;
+  background: #27272A;
+  color: #A1A1AA;
+}
+
+.step-service-card.selected .step-service-badge {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* STEP 2: Barbers Grid */
+.step-barbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.step-barber-card {
+  background: #0D0D11;
+  border: 1.5px solid #27272A;
+  border-radius: 16px;
+  padding: 22px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-barber-card:hover {
+  border-color: #71717A;
+  transform: translateY(-2px);
+  background: #121217;
+}
+
+.step-barber-card.selected {
+  border: 2px solid #FFFFFF;
+  background: #18181F;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+.step-barber-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #3F3F46;
+  margin-bottom: 12px;
+  background: #18181B;
+}
+
+.step-barber-card.selected .step-barber-avatar {
+  border-color: #FFFFFF;
+}
+
+.step-barber-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter 0.3s;
+}
+
+.step-barber-card:hover img,
+.step-barber-card.selected img {
+  filter: grayscale(0%);
+}
+
+.step-barber-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.step-barber-rating {
+  font-size: 0.8rem;
+  color: #FBBF24;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.step-barber-specialty {
+  font-size: 0.82rem;
+  color: #A1A1AA;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.step-barber-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid #3F3F46;
+  color: #A1A1AA;
+}
+
+.step-barber-card.selected .step-barber-tag {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #000000;
+}
+
+/* STEP 3: Date & Time */
+.step-date-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  margin-bottom: 24px;
+}
+
+.step-date-card {
+  min-width: 72px;
+  padding: 12px 6px;
+  border: 1.5px solid #27272A;
+  border-radius: 14px;
+  background: #0D0D11;
+  color: #FFFFFF;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.step-date-card:hover {
+  border-color: #71717A;
+  transform: translateY(-2px);
+}
+
+.step-date-card.selected {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+.step-date-day {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #71717A;
+  margin-bottom: 4px;
+}
+
+.step-date-card.selected .step-date-day {
+  color: #000000;
+}
+
+.step-date-num {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.step-slot-group {
+  margin-bottom: 20px;
+}
+
+.step-slot-group-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #A1A1AA;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+}
+
+.step-slot-btn {
+  padding: 10px 4px;
+  border-radius: 10px;
+  border: 1.5px solid #27272A;
+  background: #0D0D11;
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.step-slot-btn:hover:not(:disabled) {
+  border-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.step-slot-btn.selected {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.3);
+}
+
+.step-slot-btn:disabled {
+  opacity: 0.3;
+  background: #18181B;
+  border-color: #27272A;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  color: #71717A;
+}
+
+/* STEP 4: Details Form */
+.step-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 600px) {
+  .step-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-form-group.full {
+  grid-column: 1 / -1;
+}
+
+.step-form-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.step-form-label small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #A1A1AA;
+}
+
+.step-form-input {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1.5px solid #3F3F46;
+  background: #0D0D11;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  color-scheme: dark;
+}
+
+.step-form-input:focus {
+  border-color: #FFFFFF;
+}
+
+/* STEP 5: Review All Details to Pay */
+.review-details-card {
+  background: #0D0D11;
+  border: 1.5px solid #27272A;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.review-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #1F1F23;
+  font-size: 0.95rem;
+}
+
+.review-item-label {
+  color: #A1A1AA;
+  font-weight: 600;
+}
+
+.review-item-val {
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.review-item-row.total-row {
+  border-bottom: none;
+  border-top: 2px solid #3F3F46;
+  margin-top: 10px;
+  padding-top: 16px;
+  font-size: 1.35rem;
+}
+
+.review-item-row.total-row .review-item-label {
+  color: #FFFFFF;
+  font-weight: 900;
+}
+
+.review-item-row.total-row .review-item-val {
+  color: #FFFFFF;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.payment-toggle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 560px) {
+  .payment-toggle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.payment-card-box {
+  background: #0D0D11;
+  border: 1.5px solid #27272A;
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.payment-card-box:hover {
+  border-color: #71717A;
+}
+
+.payment-card-box.selected {
+  border: 2px solid #FFFFFF;
+  background: #18181F;
+}
+
+.payment-card-box h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.payment-card-box p {
+  font-size: 0.82rem;
+  color: #A1A1AA;
+  margin: 0;
+}
+
+/* STEP 6: Payment Successful Celebration Screen */
+.success-card-box {
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.success-badge-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 900;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.success-heading {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+.success-sub {
+  font-size: 1rem;
+  color: #A1A1AA;
+  margin-bottom: 24px;
+}
+
+.success-ref-card {
+  background: #0D0D11;
+  border: 1.5px solid #27272A;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.success-ref-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #A1A1AA;
+}
+
+.success-ref-code {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 0.05em;
+}
+
+.success-summary-box {
+  background: #0D0D11;
+  border: 1px solid #27272A;
+  border-radius: 16px;
+  padding: 20px 24px;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.success-summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+.success-summary-row span {
+  color: #A1A1AA;
+}
+
+.success-summary-row strong {
+  color: #FFFFFF;
+}
+
+/* Actions Footer (Back & Next Buttons) */
+.step-actions-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid #1F1F23;
+}
+
+.btn-step-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1.5px solid #3F3F46;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-step-back:hover {
+  border-color: #FFFFFF;
+  background: #18181B;
+}
+
+.btn-step-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 30px;
+  border-radius: 12px;
+  border: none;
+  background: #FFFFFF;
+  color: #000000;
+  font-size: 0.98rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn-step-next:hover:not(:disabled) {
+  background: #E4E4E7;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 26px rgba(255, 255, 255, 0.3);
+}
+
+.btn-step-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-whatsapp-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp-success:hover {
+  background: #20BA5A;
+  transform: translateY(-1px);
+}
