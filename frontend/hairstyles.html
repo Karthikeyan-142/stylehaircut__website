@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/pill-nav.css">
+  <link rel="stylesheet" href="css/jelly-radio.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
   <link rel="stylesheet" href="css/chroma-grid.css">
 </head>
@@ -67,45 +68,36 @@
         </p>
       </div>
 
-      <!-- Search & Category Filters (Interactive Pill Nav) -->
+      <!-- Search & Category Filters (Jelly Radio Micro-Interaction from reactbits.dev) -->
       <div class="filter-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-        <div class="pill-nav-container filter-pill-nav" id="categoryPillNav" role="tablist" aria-label="Hairstyle Category Navigation">
-          <button type="button" class="pill-nav-item filter-btn active" data-category="ALL" role="tab" aria-selected="true">
-            <span class="pill-nav-fill" aria-hidden="true"></span>
-            <span class="pill-nav-roll">
-              <span class="pill-nav-text-main">All Hairstyles</span>
-              <span class="pill-nav-text-hover">All Hairstyles</span>
-            </span>
-          </button>
-          <button type="button" class="pill-nav-item filter-btn" data-category="Fade Styles" role="tab" aria-selected="false">
-            <span class="pill-nav-fill" aria-hidden="true"></span>
-            <span class="pill-nav-roll">
-              <span class="pill-nav-text-main">Fade Styles</span>
-              <span class="pill-nav-text-hover">Fade Styles</span>
-            </span>
-          </button>
-          <button type="button" class="pill-nav-item filter-btn" data-category="Short Hair" role="tab" aria-selected="false">
-            <span class="pill-nav-fill" aria-hidden="true"></span>
-            <span class="pill-nav-roll">
-              <span class="pill-nav-text-main">Short Hair</span>
-              <span class="pill-nav-text-hover">Short Hair</span>
-            </span>
-          </button>
-          <button type="button" class="pill-nav-item filter-btn" data-category="Medium Hair" role="tab" aria-selected="false">
-            <span class="pill-nav-fill" aria-hidden="true"></span>
-            <span class="pill-nav-roll">
-              <span class="pill-nav-text-main">Medium Hair</span>
-              <span class="pill-nav-text-hover">Medium Hair</span>
-            </span>
-          </button>
-          <button type="button" class="pill-nav-item filter-btn" data-category="Classic Styles" role="tab" aria-selected="false">
-            <span class="pill-nav-fill" aria-hidden="true"></span>
-            <span class="pill-nav-roll">
-              <span class="pill-nav-text-main">Classic Styles</span>
-              <span class="pill-nav-text-hover">Classic Styles</span>
-            </span>
-          </button>
-          <span class="pill-nav-dot" aria-hidden="true"></span>
+        <div class="jelly-radio-container" id="categoryJellyRadioWrap">
+          <div class="jelly-radio" role="radiogroup" aria-label="Hairstyle Category Navigation" id="categoryJellyRadio">
+            <button type="button" class="jelly-radio__chip filter-btn active" data-category="ALL" role="radio" aria-checked="true" data-on="true">
+              <span class="jelly-radio__skin">
+                <span class="jelly-radio__label">All Hairstyles</span>
+              </span>
+            </button>
+            <button type="button" class="jelly-radio__chip filter-btn" data-category="Fade Styles" role="radio" aria-checked="false" data-on="false">
+              <span class="jelly-radio__skin">
+                <span class="jelly-radio__label">Fade Styles</span>
+              </span>
+            </button>
+            <button type="button" class="jelly-radio__chip filter-btn" data-category="Short Hair" role="radio" aria-checked="false" data-on="false">
+              <span class="jelly-radio__skin">
+                <span class="jelly-radio__label">Short Hair</span>
+              </span>
+            </button>
+            <button type="button" class="jelly-radio__chip filter-btn" data-category="Medium Hair" role="radio" aria-checked="false" data-on="false">
+              <span class="jelly-radio__skin">
+                <span class="jelly-radio__label">Medium Hair</span>
+              </span>
+            </button>
+            <button type="button" class="jelly-radio__chip filter-btn" data-category="Classic Styles" role="radio" aria-checked="false" data-on="false">
+              <span class="jelly-radio__skin">
+                <span class="jelly-radio__label">Classic Styles</span>
+              </span>
+            </button>
+          </div>
         </div>
 
         <div class="search-box">
@@ -151,6 +143,7 @@
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
   <script src="js/pill-nav.js"></script>
+  <script src="js/jelly-radio.js"></script>
   <script src="js/chroma-grid.js"></script>
   <script src="js/hairstyles.js"></script>
 </body>

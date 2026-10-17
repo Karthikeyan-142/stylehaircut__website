@@ -172,13 +172,16 @@ function initFilters() {
       btn.setAttribute('aria-selected', 'true');
       currentCategory = btn.getAttribute('data-category');
       renderHairstyles();
-
-      // Trigger Pill Nav sliding dot update
-      if (window.initPillNavs) {
-        window.initPillNavs();
-      }
     });
   });
+
+  const jellyRadio = document.getElementById('categoryJellyRadio');
+  if (jellyRadio) {
+    jellyRadio.addEventListener('jellychange', (e) => {
+      currentCategory = e.detail.value || 'ALL';
+      renderHairstyles();
+    });
+  }
 
   const searchInput = document.getElementById('searchHairstyle');
   if (searchInput) {
