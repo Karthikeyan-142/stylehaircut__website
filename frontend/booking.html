@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reserve Your Chair | StyleCut by Scissors</title>
+  <title>Appointment Studio | StyleCut by Scissors</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/booking-template.css">
+  <link rel="stylesheet" href="css/booking-bento.css">
   <!-- Official Razorpay Checkout Script -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -57,345 +57,199 @@
     <a href="booking.html" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
   </div>
 
-  <!-- Main Booking Page Wrapper -->
-  <main class="booking-page-wrap">
+  <!-- Main Bento Booking Studio -->
+  <main class="bento-page-wrap">
     <div class="container">
 
-      <!-- Header Hero -->
-      <div class="booking-header-hero">
-        <div class="booking-tagline">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <span>Online Reservation &bull; Instant Confirmation</span>
+      <!-- Studio Hero Header -->
+      <div class="bento-hero" id="bentoHero">
+        <div class="bento-hero-badge">
+          <span class="bento-live-pulse"></span>
+          <span>Live Salon Calendar Connected</span>
         </div>
-        <h1 class="booking-hero-title">Reserve Your Chair</h1>
-        <p class="booking-hero-desc">Select your service, choose your master stylist, and schedule your appointment in real-time.</p>
+        <h1 class="bento-hero-title">Appointment Studio</h1>
+        <p class="bento-hero-subtitle">Select your service, choose your master stylist, and reserve your chair in real-time.</p>
       </div>
 
-      <!-- 4-Step Pill Step Navigation -->
-      <nav class="booking-steps-nav" id="bookingStepsNav" aria-label="Booking steps">
-        <button type="button" class="step-pill active" id="stepPill1" onclick="goToStep(1)">
-          <span class="step-circle" id="stepCircle1">1</span>
-          <span>Service &amp; Style</span>
-        </button>
-        <button type="button" class="step-pill" id="stepPill2" onclick="goToStep(2)">
-          <span class="step-circle" id="stepCircle2">2</span>
-          <span>Master Stylist</span>
-        </button>
-        <button type="button" class="step-pill" id="stepPill3" onclick="goToStep(3)">
-          <span class="step-circle" id="stepCircle3">3</span>
-          <span>Date &amp; Time</span>
-        </button>
-        <button type="button" class="step-pill" id="stepPill4" onclick="goToStep(4)">
-          <span class="step-circle" id="stepCircle4">4</span>
-          <span>Details &amp; Pay</span>
-        </button>
-      </nav>
+      <!-- Bento All-in-One Grid -->
+      <div class="bento-grid" id="bentoGrid">
 
-      <!-- 2-Column Split Layout -->
-      <div class="booking-split-layout">
-        
-        <!-- Left Interactive Flow Panel -->
-        <div class="workflow-panel" id="workflowPanel">
-          
-          <!-- STEP 1: Service & Hairstyle Preference -->
-          <section class="step-content" id="stepPanel1">
-            <div class="step-section-header">
-              <h2>1. Choose Service &amp; Hairstyle</h2>
-              <p>Pick your signature look and select a precision salon service.</p>
+        <!-- CARD 1: Services & Style (Span 7) -->
+        <div class="bento-card bento-col-7" id="bentoCardServices">
+          <div class="bento-card-header">
+            <div class="bento-card-title-wrap">
+              <span class="bento-badge-num">01</span>
+              <h2 class="bento-card-title">Select Service &amp; Style</h2>
             </div>
+            <span class="bento-status-tag active" id="bentoServiceTag">Choose Below</span>
+          </div>
 
-            <!-- Signature Hairstyle Preference Bar -->
-            <div class="hairstyle-picker-card">
-              <div class="hairstyle-picker-info">
-                <h4>Signature Hairstyle Preference</h4>
-                <p>Pick a style from our lookbook or consult with your barber upon arrival.</p>
-              </div>
-              <div class="hairstyle-select-wrap">
-                <select id="hairstyleSelect" class="hairstyle-select" onchange="onHairstyleChanged()">
-                  <option value="0">Standard Barber Consultation (Decide at Salon)</option>
-                  <option value="1">Low Fade</option>
-                  <option value="2">Mid Fade</option>
-                  <option value="3">High Fade</option>
-                  <option value="4">Skin Fade</option>
-                  <option value="5">Textured Crop</option>
-                  <option value="6">Crew Cut</option>
-                  <option value="7">Undercut</option>
-                  <option value="8">Modern Quiff</option>
-                  <option value="9">Pompadour</option>
-                  <option value="10">Buzz Cut</option>
-                  <option value="11">Classic Side Part</option>
-                  <option value="12">Slick Back</option>
-                  <option value="13">Curly Top Fade</option>
-                  <option value="14">Taper Fade</option>
-                  <option value="15">French Crop</option>
-                </select>
-                <a href="hairstyles.html" class="btn btn-outline" style="border-radius:10px; font-size:0.82rem; padding:8px 14px;">Browse Visual Gallery →</a>
-              </div>
-            </div>
+          <!-- Hairstyle Lookbook Preference Bar -->
+          <div class="bento-style-bar">
+            <span class="bento-style-label">Hairstyle Lookbook:</span>
+            <select id="hairstyleSelect" class="bento-style-select" onchange="onHairstyleChanged()">
+              <option value="0">Standard Barber Consultation (Decide at Salon)</option>
+              <option value="1">Low Fade</option>
+              <option value="2">Mid Fade</option>
+              <option value="3">High Fade</option>
+              <option value="4">Skin Fade</option>
+              <option value="5">Textured Crop</option>
+              <option value="6">Crew Cut</option>
+              <option value="7">Undercut</option>
+              <option value="8">Modern Quiff</option>
+              <option value="9">Pompadour</option>
+              <option value="10">Buzz Cut</option>
+              <option value="11">Classic Side Part</option>
+              <option value="12">Slick Back</option>
+              <option value="13">Curly Top Fade</option>
+              <option value="14">Taper Fade</option>
+              <option value="15">French Crop</option>
+            </select>
+            <a href="hairstyles.html" style="font-size:0.8rem; font-weight:700; color:#09090B; text-decoration:underline;">Visual Gallery →</a>
+          </div>
 
-            <!-- Service Category Filter Chips -->
-            <div class="category-filter-bar" id="categoryFilterBar">
-              <button type="button" class="category-chip active" onclick="filterServices('all')">All Services</button>
-              <button type="button" class="category-chip" onclick="filterServices('Haircut')">Haircuts</button>
-              <button type="button" class="category-chip" onclick="filterServices('Beard')">Beard &amp; Shave</button>
-              <button type="button" class="category-chip" onclick="filterServices('Combo')">Combos</button>
-              <button type="button" class="category-chip" onclick="filterServices('Styling')">Styling &amp; Color</button>
-            </div>
+          <!-- Service Category Chips -->
+          <div class="bento-cat-chips" id="bentoCatChips">
+            <button type="button" class="bento-cat-chip active" onclick="filterServices('all')">All Services</button>
+            <button type="button" class="bento-cat-chip" onclick="filterServices('Haircut')">Haircuts</button>
+            <button type="button" class="bento-cat-chip" onclick="filterServices('Beard')">Beard &amp; Shave</button>
+            <button type="button" class="bento-cat-chip" onclick="filterServices('Combo')">Combos</button>
+            <button type="button" class="bento-cat-chip" onclick="filterServices('Styling')">Styling &amp; Color</button>
+          </div>
 
-            <!-- Services Grid -->
-            <div class="modern-services-grid" id="modernServicesGrid">
-              <!-- Dynamically rendered by booking.js -->
-            </div>
-
-            <!-- Step 1 Footer Actions -->
-            <div class="workflow-actions-bar">
-              <div></div>
-              <button type="button" class="btn-nav-next" onclick="nextStep()">
-                <span>Select Stylist</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
-            </div>
-          </section>
-
-          <!-- STEP 2: Master Stylist Selection -->
-          <section class="step-content" id="stepPanel2" style="display:none;">
-            <div class="step-section-header">
-              <h2>2. Select Your Master Stylist</h2>
-              <p>Choose an artist or select Any Available Barber for the earliest opening.</p>
-            </div>
-
-            <!-- Barbers Grid -->
-            <div class="modern-barbers-grid" id="modernBarbersGrid">
-              <!-- Dynamically rendered by booking.js -->
-            </div>
-
-            <!-- Step 2 Footer Actions -->
-            <div class="workflow-actions-bar">
-              <button type="button" class="btn-nav-back" onclick="prevStep()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Back</span>
-              </button>
-              <button type="button" class="btn-nav-next" onclick="nextStep()">
-                <span>Choose Date &amp; Time</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
-            </div>
-          </section>
-
-          <!-- STEP 3: Date & Time Slot Selection -->
-          <section class="step-content" id="stepPanel3" style="display:none;">
-            <div class="step-section-header">
-              <h2>3. Choose Date &amp; Available Slot</h2>
-              <p>Real-time slot availability fetched directly from our master salon calendar.</p>
-            </div>
-
-            <!-- Date Selection Header & Custom Date Picker -->
-            <div class="date-selector-header">
-              <h4>Select Appointment Date</h4>
-              <div class="date-custom-input-wrap">
-                <label for="customDatePicker" style="font-size:0.82rem; font-weight:700; color:#71717A;">Custom Date:</label>
-                <input type="date" id="customDatePicker" class="date-custom-input" onchange="onCustomDateSelected(this.value)">
-              </div>
-            </div>
-
-            <!-- 7-10 Days Interactive Date Carousel -->
-            <div class="date-carousel-strip" id="dateCarouselStrip">
-              <!-- Injected dynamically by booking.js -->
-            </div>
-
-            <!-- Slot Sections -->
-            <div id="slotsContainer">
-              <!-- Injected dynamically by booking.js -->
-            </div>
-
-            <!-- Step 3 Footer Actions -->
-            <div class="workflow-actions-bar">
-              <button type="button" class="btn-nav-back" onclick="prevStep()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Back</span>
-              </button>
-              <button type="button" class="btn-nav-next" onclick="nextStep()">
-                <span>Guest Details &amp; Pay</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
-            </div>
-          </section>
-
-          <!-- STEP 4: Details & Payment -->
-          <section class="step-content" id="stepPanel4" style="display:none;">
-            <div class="step-section-header">
-              <h2>4. Contact Info &amp; Payment</h2>
-              <p>Verify your details for instant WhatsApp receipt and automated SMS updates.</p>
-            </div>
-
-            <!-- Contact Information Form -->
-            <div class="details-form-wrap">
-              <div class="form-field-group">
-                <label class="form-field-label" for="custName">
-                  <span>Full Name</span>
-                  <small>Required</small>
-                </label>
-                <input type="text" id="custName" class="form-field-input" placeholder="e.g. Rahul Sharma" required>
-              </div>
-
-              <div class="form-field-group">
-                <label class="form-field-label" for="custPhone">
-                  <span>Mobile Number (WhatsApp)</span>
-                  <small>+91 Preferred</small>
-                </label>
-                <input type="tel" id="custPhone" class="form-field-input" placeholder="+91 98765 43210" required>
-              </div>
-
-              <div class="form-field-group full-width">
-                <label class="form-field-label" for="custEmail">
-                  <span>Email Address</span>
-                  <small>For Booking Invoice</small>
-                </label>
-                <input type="email" id="custEmail" class="form-field-input" placeholder="rahul@example.com" required>
-              </div>
-            </div>
-
-            <!-- Payment Method Selection -->
-            <div style="margin-bottom: 12px;">
-              <h4 style="font-size:0.95rem; font-weight:800; color:#09090B; margin-bottom:12px;">Payment Method</h4>
-              <div class="payment-methods-grid">
-                <div class="payment-method-card selected" id="payMethodOnline" onclick="setPaymentOption('ONLINE_FULL')">
-                  <div class="payment-method-top">
-                    <h4>Razorpay Online Payment</h4>
-                    <span class="payment-badge-tag">Instant Confirm</span>
-                  </div>
-                  <p class="payment-method-desc">Pay securely via UPI (Google Pay, PhonePe, Paytm), Debit/Credit Cards, or Net Banking.</p>
-                </div>
-
-                <div class="payment-method-card" id="payMethodSalon" onclick="setPaymentOption('PAY_AT_SALON')">
-                  <div class="payment-method-top">
-                    <h4>Pay at Salon</h4>
-                    <span class="payment-badge-tag" style="background:#52525B;">Front Desk</span>
-                  </div>
-                  <p class="payment-method-desc">Pay conveniently in cash or UPI when you arrive at Scissors Barbershop.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 4 Footer Actions -->
-            <div class="workflow-actions-bar">
-              <button type="button" class="btn-nav-back" onclick="prevStep()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                <span>Back</span>
-              </button>
-              <button type="button" class="btn-nav-next" id="confirmBookingBtn" onclick="initiatePaymentAndBooking()">
-                <span>Confirm &amp; Book Appointment</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
-            </div>
-          </section>
-
-          <!-- STEP 5: Booking Confirmation Celebration Screen -->
-          <section class="step-content" id="stepPanel5" style="display:none;">
-            <div class="confirmation-container" id="confirmationBox">
-              <!-- Dynamically populated by booking.js on success -->
-            </div>
-          </section>
-
+          <!-- Services List -->
+          <div class="bento-services-list" id="bentoServicesList">
+            <!-- Dynamically injected by booking.js -->
+          </div>
         </div>
 
-        <!-- Right Column: Sticky Live Appointment Ticket -->
-        <aside class="sticky-ticket-container" id="stickyTicketSidebar">
-          <div class="live-ticket-card">
-            <div class="ticket-header">
-              <div class="ticket-brand">
-                <img src="assets/icons/scissors.svg" alt="Scissors">
-                <div class="ticket-brand-text">
-                  <h3>StyleCut by Scissors</h3>
-                  <span>Appointment Ticket</span>
-                </div>
-              </div>
-              <span class="ticket-status-pill" id="ticketStepBadge">Step 1 of 4</span>
+        <!-- CARD 2: Master Stylist Lounge (Span 5) -->
+        <div class="bento-card bento-col-5" id="bentoCardBarbers">
+          <div class="bento-card-header">
+            <div class="bento-card-title-wrap">
+              <span class="bento-badge-num">02</span>
+              <h2 class="bento-card-title">Choose Stylist</h2>
             </div>
+            <span class="bento-status-tag" id="bentoBarberTag">Any Available</span>
+          </div>
 
-            <div class="ticket-body">
-              <!-- Service Item -->
-              <div class="ticket-item-row">
-                <div>
-                  <div class="ticket-item-label">Selected Service</div>
-                  <div class="ticket-item-value" id="ticketServiceName">Regular Haircut</div>
-                  <small id="ticketServiceDuration" style="font-size:0.78rem; color:#71717A; font-weight:600;">30 minutes</small>
-                </div>
-                <div class="ticket-item-value" id="ticketServicePrice">₹150</div>
-              </div>
+          <div class="bento-barbers-grid" id="bentoBarbersGrid">
+            <!-- Dynamically injected by booking.js -->
+          </div>
+        </div>
 
-              <!-- Hairstyle Preference -->
-              <div class="ticket-item-row">
-                <div>
-                  <div class="ticket-item-label">Hairstyle Preference</div>
-                  <div class="ticket-item-value" id="ticketHairstyleName" style="font-size:0.9rem;">Standard Consultation</div>
-                </div>
-              </div>
-
-              <!-- Barber Item -->
-              <div class="ticket-item-row">
-                <div>
-                  <div class="ticket-item-label">Assigned Stylist</div>
-                  <div class="ticket-barber-preview">
-                    <img src="assets/images/scissors.svg" id="ticketBarberAvatar" alt="Stylist" class="ticket-barber-thumb">
-                    <span class="ticket-item-value" id="ticketBarberName">Any Available Barber</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Schedule Date & Time -->
-              <div class="ticket-item-row">
-                <div>
-                  <div class="ticket-item-label">Schedule Date &amp; Time</div>
-                  <div class="ticket-item-value" id="ticketDateTime">Please select slot</div>
-                </div>
-              </div>
-
-              <div class="ticket-divider"></div>
-
-              <!-- Pricing Breakdown -->
-              <div class="ticket-price-row">
-                <span>Service Fee</span>
-                <span id="ticketSubtotal">₹150</span>
-              </div>
-              <div class="ticket-price-row">
-                <span>Salon Amenities &amp; Taxes</span>
-                <span style="color:#16A34A; font-weight:700;">Included (₹0)</span>
-              </div>
-              <div class="ticket-price-row total-row">
-                <span>Total Amount</span>
-                <span id="ticketTotalAmount">₹150</span>
-              </div>
-
-              <!-- Trust Features List -->
-              <ul class="ticket-features-list">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Instant official WhatsApp notification</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Free rescheduling up to 2 hours prior</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Hot towel consultation &amp; sanitized chair</span>
-                </li>
-              </ul>
-
-              <!-- Quick Sidebar Action Button -->
-              <button type="button" class="ticket-sidebar-cta" id="sidebarActionBtn" onclick="handleSidebarAction()">
-                <span id="sidebarActionText">Continue to Stylist</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-              </button>
+        <!-- CARD 3: Schedule & Slot Selector (Span 7) -->
+        <div class="bento-card bento-col-7" id="bentoCardSchedule">
+          <div class="bento-card-header">
+            <div class="bento-card-title-wrap">
+              <span class="bento-badge-num">03</span>
+              <h2 class="bento-card-title">Select Date &amp; Time Slot</h2>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="customDatePicker" style="font-size:0.75rem; font-weight:700; color:#71717A;">Custom:</label>
+              <input type="date" id="customDatePicker" style="height:32px; padding:0 8px; border-radius:8px; border:1px solid #E4E4E7; font-size:0.82rem;" onchange="onCustomDateSelected(this.value)">
             </div>
           </div>
-        </aside>
 
+          <!-- 10-Day Date Carousel Strip -->
+          <div class="bento-date-strip" id="bentoDateStrip">
+            <!-- Dynamically injected by booking.js -->
+          </div>
+
+          <!-- Time Slots Grid -->
+          <div id="slotsContainer">
+            <!-- Dynamically injected by booking.js -->
+          </div>
+        </div>
+
+        <!-- CARD 4: Guest Details & Instant Checkout (Span 5) -->
+        <div class="bento-card bento-col-5" id="bentoCardCheckout">
+          <div class="bento-card-header">
+            <div class="bento-card-title-wrap">
+              <span class="bento-badge-num">04</span>
+              <h2 class="bento-card-title">Details &amp; Confirm</h2>
+            </div>
+            <span class="bento-status-tag active">SSL 256-bit</span>
+          </div>
+
+          <!-- Contact Inputs -->
+          <div class="bento-form-inputs">
+            <div class="bento-input-group full">
+              <label class="bento-input-label" for="custName">Full Name *</label>
+              <input type="text" id="custName" class="bento-text-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+
+            <div class="bento-input-group full">
+              <label class="bento-input-label" for="custPhone">Mobile Number (WhatsApp) *</label>
+              <input type="tel" id="custPhone" class="bento-text-input" placeholder="+91 98765 43210" required>
+            </div>
+
+            <div class="bento-input-group full">
+              <label class="bento-input-label" for="custEmail">Email Address *</label>
+              <input type="email" id="custEmail" class="bento-text-input" placeholder="rahul@example.com" required>
+            </div>
+          </div>
+
+          <!-- Payment Options -->
+          <div class="bento-payment-toggle">
+            <div class="bento-pay-card selected" id="payMethodOnline" onclick="setPaymentOption('ONLINE_FULL')">
+              <h5>Online Payment</h5>
+              <span>UPI, Cards, NetBanking</span>
+            </div>
+            <div class="bento-pay-card" id="payMethodSalon" onclick="setPaymentOption('PAY_AT_SALON')">
+              <h5>Pay at Salon</h5>
+              <span>Cash or UPI on arrival</span>
+            </div>
+          </div>
+
+          <!-- Live Order Summary Receipt -->
+          <div class="bento-order-receipt">
+            <div class="bento-receipt-row">
+              <span id="receiptServiceLabel">Regular Haircut</span>
+              <strong id="receiptServicePrice">₹150</strong>
+            </div>
+            <div class="bento-receipt-row">
+              <span id="receiptBarberLabel">Stylist: Any Available</span>
+              <span id="receiptDuration">30 mins</span>
+            </div>
+            <div class="bento-receipt-row">
+              <span id="receiptScheduleLabel">Schedule: Pick date &amp; time</span>
+              <span style="color:#16A34A; font-weight:700;">No Fees</span>
+            </div>
+            <div class="bento-receipt-row total">
+              <span>Total Payable</span>
+              <span id="receiptTotalAmount">₹150</span>
+            </div>
+          </div>
+
+          <!-- Primary Book CTA Button -->
+          <button type="button" class="bento-book-cta" id="confirmBookingBtn" onclick="initiatePaymentAndBooking()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span id="bentoBtnText">Confirm &amp; Book Appointment</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Booking Confirmation Screen (Hidden until booking finalized) -->
+      <div id="confirmationBox" style="display:none; max-width:680px; margin:40px auto 0;">
+        <!-- Injected dynamically on success -->
       </div>
 
     </div>
   </main>
+
+  <!-- Sticky Floating Summary Ribbon -->
+  <div class="bento-floating-ribbon" id="floatingRibbon">
+    <div class="bento-ribbon-summary">
+      <span class="bento-ribbon-service" id="ribbonService">Regular Haircut (₹150)</span>
+      <span>&bull;</span>
+      <span class="bento-ribbon-stylist" id="ribbonStylist">Any Available Barber</span>
+      <span>&bull;</span>
+      <span class="bento-ribbon-time" id="ribbonTime">Select Slot</span>
+    </div>
+    <button type="button" class="bento-ribbon-btn" onclick="scrollToCheckout()">Complete Booking →</button>
+  </div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -417,10 +271,10 @@
     </div>
   </footer>
 
-  <!-- Toast Notification Container -->
+  <!-- Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- Application Logic Scripts -->
+  <!-- Scripts -->
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/booking.js"></script>
