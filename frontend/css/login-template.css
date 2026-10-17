@@ -1,0 +1,397 @@
+/* ==========================================================================
+   STYLECUT - LUXURY DARK CARD LOGIN TEMPLATE
+   - Central Black Box (#000000) with High-Contrast Pure White Font (#FFFFFF)
+   - Stadium Pill Glowing Action Button with Bold Right Arrow Chevron (matching image)
+   - 1-Click Demo Credentials Auto-Fill
+   - Password Visibility Toggle
+   - Client vs Admin Role Selector
+   ========================================================================== */
+
+.login-page-wrap {
+  min-height: calc(100vh - 160px);
+  background-color: #F8F9FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 16px 80px;
+}
+
+.login-card {
+  max-width: 480px;
+  width: 100%;
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #222226;
+  border-radius: 24px;
+  padding: 36px 36px 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (max-width: 520px) {
+  .login-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+}
+
+/* Ensure white text inside black card */
+.login-card,
+.login-card h1,
+.login-card h2,
+.login-card h3,
+.login-card p,
+.login-card span,
+.login-card label {
+  color: #FFFFFF;
+}
+
+/* Top Live Status Tag */
+.login-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #111114;
+  border: 1px solid #27272A;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #D4D4D8 !important;
+  margin-bottom: 20px;
+}
+
+.login-status-tag .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+/* Header */
+.login-header {
+  margin-bottom: 24px;
+}
+
+.login-title {
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: #FFFFFF !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.login-subtitle {
+  font-size: 0.92rem;
+  color: #A1A1AA !important;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Role Selector Tabs */
+.login-role-tabs {
+  display: flex;
+  background: #111114;
+  border: 1px solid #27272A;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.role-tab-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #A1A1AA !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.role-tab-btn:hover {
+  color: #FFFFFF !important;
+}
+
+.role-tab-btn.active {
+  background: #27272A;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Form Groups & Inputs */
+.login-form-group {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.login-form-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #E4E4E7 !important;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input-icon {
+  position: absolute;
+  left: 14px;
+  color: #71717A;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.login-input {
+  width: 100%;
+  height: 48px;
+  background: #111114 !important;
+  border: 1.5px solid #27272A !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 0 14px 0 44px;
+  transition: all 0.2s ease;
+  outline: none !important;
+  box-sizing: border-box;
+}
+
+.login-input::placeholder {
+  color: #52525B !important;
+}
+
+.login-input:focus {
+  border-color: #FFFFFF !important;
+  background: #16161A !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15) !important;
+}
+
+.login-input:focus + .login-input-icon,
+.login-input-wrap:focus-within .login-input-icon {
+  color: #FFFFFF;
+}
+
+/* Password Toggle Button */
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #71717A;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+  color: #FFFFFF;
+}
+
+/* Options Row: Remember Me & Forgot Password */
+.login-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0 20px;
+  font-size: 0.84rem;
+}
+
+.login-remember-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  color: #A1A1AA !important;
+}
+
+.login-remember-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #FFFFFF;
+  cursor: pointer;
+}
+
+.login-forgot-link {
+  color: #A1A1AA !important;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.login-forgot-link:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline;
+}
+
+/* SIGNATURE GLOWING STADIUM PILL ACTION BUTTON */
+.btn-login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 50px 14px 24px;
+  border-radius: 9999px !important;
+  border: none;
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.45), 0 0 50px rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+  letter-spacing: -0.01em;
+}
+
+.btn-login-submit span {
+  color: #000000 !important;
+  font-weight: 800;
+  text-align: center;
+}
+
+.btn-login-submit svg {
+  position: absolute;
+  right: 24px;
+  stroke: #000000 !important;
+  stroke-width: 3.2;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-login-submit:hover:not(:disabled) {
+  background: #FFFFFF !important;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 0 38px rgba(255, 255, 255, 0.75), 0 0 75px rgba(255, 255, 255, 0.35), 0 6px 22px rgba(0, 0, 0, 0.7) !important;
+}
+
+.btn-login-submit:hover:not(:disabled) svg {
+  transform: translateX(4px);
+}
+
+.btn-login-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-login-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+/* 1-Click Quick Demo Auto-Fill Card */
+.demo-creds-card {
+  margin-top: 24px;
+  background: #111114;
+  border: 1px solid #27272A;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+
+.demo-creds-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #A1A1AA !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.demo-creds-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.demo-pill-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #3F3F46;
+  background: #18181B;
+  color: #FFFFFF !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.demo-pill-btn:hover {
+  background: #27272A;
+  border-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Auth Card Footer */
+.login-card-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #A1A1AA !important;
+}
+
+.login-register-link {
+  color: #FFFFFF !important;
+  font-weight: 800;
+  text-decoration: underline;
+  transition: opacity 0.2s ease;
+}
+
+.login-register-link:hover {
+  opacity: 0.85;
+}
+
+.login-trust-badge {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #71717A !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
