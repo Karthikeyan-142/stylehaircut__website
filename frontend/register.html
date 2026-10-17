@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Registration | StyleCut by Scissors</title>
+  <title>Create Account | StyleCut Atelier</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
+  <link rel="stylesheet" href="css/login-template.css">
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Minimal Header -->
   <header class="header">
     <div class="container header-container">
-      <a href="index.html" class="brand-logo">
+      <a href="index.html" class="brand-logo" aria-label="StyleCut Home">
         <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
         <div class="brand-text">
           <span class="brand-name">StyleCut</span>
@@ -23,7 +24,7 @@
         </div>
       </a>
 
-      <nav>
+      <nav aria-label="Main Navigation">
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">HOME</a></li>
           <li><a href="hairstyles.html" class="nav-link">HAIRSTYLES</a></li>
@@ -35,7 +36,7 @@
 
       <div class="nav-actions">
         <div class="nav-auth-state"></div>
-        <button class="hamburger">
+        <button class="hamburger" aria-label="Toggle Navigation Menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -44,59 +45,133 @@
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <div class="auth-container">
-        <div class="auth-header">
-          <span class="section-tagline">New Account</span>
-          <h2>Register for StyleCut</h2>
-          <p style="margin-top:4px; font-size:0.9rem;">Create your profile for fast bookings, history tracking, and WhatsApp updates.</p>
+  <!-- Main Register Area -->
+  <main class="login-page-wrap">
+    
+    <!-- Unique Editorial Atelier Split Card -->
+    <div class="login-atelier-card" style="max-width: 860px;">
+
+      <!-- Left Panel: Atelier Brand Canvas -->
+      <div class="login-brand-panel">
+        <div class="brand-panel-content">
+          <div class="brand-emblem-badge">
+            <img src="assets/icons/scissors.svg" alt="StyleCut Emblem">
+          </div>
+          <span class="brand-panel-tag">VIP Membership</span>
+          <h2 class="brand-panel-quote">Join the Elite Grooming Circle.</h2>
+          <p class="brand-panel-desc">Unlock 1-click booking, instant WhatsApp confirmations, custom haircut galleries, and dedicated master barber appointments.</p>
         </div>
 
-        <form id="registerForm">
-          <div class="form-group">
-            <label class="form-label" for="regName">Full Name</label>
-            <input type="text" id="regName" class="form-control" placeholder="Rahul Sharma" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="regPhone">Mobile Number (with Country Code)</label>
-            <input type="tel" id="regPhone" class="form-control" placeholder="+91 9876543210" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="regEmail">Email Address</label>
-            <input type="email" id="regEmail" class="form-control" placeholder="rahul@example.com" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="regPassword">Password</label>
-            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" required>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="regConfirmPassword">Confirm Password</label>
-            <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-type password" required>
-          </div>
-
-          <button type="submit" id="registerSubmitBtn" class="btn btn-primary" style="width:100%; margin-top:12px;">Create Account</button>
-        </form>
-
-        <div class="auth-footer">
-          Already have an account? <a href="login.html" style="font-weight:700;">Log In Here</a>
+        <div class="brand-panel-footer">
+          <span class="brand-footer-rating">
+            <span class="star">★</span> Trusted by Over 2,500+ Discerning Clients
+          </span>
         </div>
       </div>
+
+      <!-- Right Panel: Ultra-Clean Minimal Registration Form -->
+      <div class="login-form-panel">
+        <div class="form-panel-header">
+          <h1 class="form-panel-title">Create Account</h1>
+          <p class="form-panel-subtitle">Quick &amp; seamless registration in seconds.</p>
+        </div>
+
+        <form id="registerForm" autocomplete="on">
+          
+          <!-- Full Name -->
+          <div class="input-field-group">
+            <label class="input-field-label" for="regName">Full Name</label>
+            <div class="input-field-wrapper">
+              <span class="input-field-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </span>
+              <input type="text" id="regName" class="input-field" placeholder="Rahul Sharma" required autocomplete="name">
+            </div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="input-field-group">
+            <label class="input-field-label" for="regPhone">Mobile Number (WhatsApp updates)</label>
+            <div class="input-field-wrapper">
+              <span class="input-field-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+              <input type="tel" id="regPhone" class="input-field" placeholder="+91 9876543210" required autocomplete="tel">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="input-field-group">
+            <label class="input-field-label" for="regEmail">Email Address</label>
+            <div class="input-field-wrapper">
+              <span class="input-field-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </span>
+              <input type="email" id="regEmail" class="input-field" placeholder="rahul@example.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <!-- Password & Confirm Password side by side -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="input-field-group">
+              <label class="input-field-label" for="regPassword">Password</label>
+              <div class="input-field-wrapper">
+                <span class="input-field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </span>
+                <input type="password" id="regPassword" class="input-field" placeholder="Min 6 chars" required autocomplete="new-password">
+              </div>
+            </div>
+
+            <div class="input-field-group">
+              <label class="input-field-label" for="regConfirmPassword">Confirm</label>
+              <div class="input-field-wrapper">
+                <span class="input-field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <input type="password" id="regConfirmPassword" class="input-field" placeholder="Re-enter" required autocomplete="new-password">
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature Glowing Stadium Action Button -->
+          <button type="submit" id="registerSubmitBtn" class="btn-atelier-submit" style="margin-top: 8px;">
+            <span>Create Account</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </form>
+
+        <!-- Bottom Link -->
+        <div class="form-panel-footer">
+          Already a member? <a href="login.html">Sign In Here &rarr;</a>
+        </div>
+      </div>
+
     </div>
   </main>
 
+  <!-- Clean Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-bottom">
         <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
+        <div class="footer-legal-links">
+          <a href="hairstyles.html">Hairstyles</a>
+          <span>&bull;</span>
+          <a href="services.html">Services</a>
+          <span>&bull;</span>
+          <a href="barbers.html">Barbers</a>
+          <span>&bull;</span>
+          <a href="booking.html">Book Appointment</a>
+        </div>
       </div>
     </div>
   </footer>
 
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>

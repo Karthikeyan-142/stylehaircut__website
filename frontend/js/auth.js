@@ -30,8 +30,13 @@ async function handleLogin(e) {
     return;
   }
 
+  const btnSpan = submitBtn.querySelector('span');
   submitBtn.disabled = true;
-  submitBtn.innerText = 'Authenticating...';
+  if (btnSpan) {
+    btnSpan.textContent = 'Authenticating...';
+  } else {
+    submitBtn.innerText = 'Authenticating...';
+  }
 
   try {
     const res = await API.post('/auth/login', { email, password });
@@ -60,7 +65,11 @@ async function handleLogin(e) {
   } catch (err) {
     showToast(err.message || 'Login failed. Please check your credentials.');
     submitBtn.disabled = false;
-    submitBtn.innerText = 'Log In';
+    if (btnSpan) {
+      btnSpan.textContent = 'Continue';
+    } else {
+      submitBtn.innerText = 'Log In';
+    }
   }
 }
 
@@ -88,8 +97,13 @@ async function handleRegister(e) {
     return;
   }
 
+  const regBtnSpan = submitBtn.querySelector('span');
   submitBtn.disabled = true;
-  submitBtn.innerText = 'Creating Account...';
+  if (regBtnSpan) {
+    regBtnSpan.textContent = 'Creating Account...';
+  } else {
+    submitBtn.innerText = 'Creating Account...';
+  }
 
   try {
     const res = await API.post('/auth/register', {
@@ -107,6 +121,10 @@ async function handleRegister(e) {
   } catch (err) {
     showToast(err.message || 'Registration failed. Email or phone may already exist.');
     submitBtn.disabled = false;
-    submitBtn.innerText = 'Create Account';
+    if (regBtnSpan) {
+      regBtnSpan.textContent = 'Create Account';
+    } else {
+      submitBtn.innerText = 'Create Account';
+    }
   }
 }
