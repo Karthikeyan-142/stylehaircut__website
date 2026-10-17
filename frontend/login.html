@@ -156,10 +156,44 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
+  <script src="js/three.min.js"></script>
+  <script src="js/spectral-drape.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
   <script src="js/auth.js"></script>
+
+  <!-- Spectral Drape Background Initialization -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const pageWrap = document.querySelector('.login-page-wrap');
+      if (pageWrap && typeof initSpectralDrape === 'function') {
+        initSpectralDrape(pageWrap, {
+          colors: ['#6A4BFF', '#E4DBFF'], // Official React Bits Pro Spectral Violet & Crest
+          backgroundColor: '#0a0a0a',
+          density: 1.15,
+          dotSize: 1.0,
+          strands: 8,
+          amplitude: 1.0,
+          frequency: 1.0,
+          thickness: 0.72,
+          depth: 1.2,
+          softness: 0.65,
+          intensity: 1.25,
+          colorShift: 0.35,
+          tilt: -38,
+          turn: -42,
+          roll: 110,
+          speed: 0.95,
+          flow: 1.05,
+          interactive: true,
+          brush: 1.0,
+          brushRadius: 0.22,
+          clickRipples: true
+        });
+      }
+    });
+  </script>
 
   <!-- Interactive Script -->
   <script>
