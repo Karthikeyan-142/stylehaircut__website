@@ -1,0 +1,967 @@
+/* ==========================================================================
+   STYLECUT BY SCISSORS - SALON ADMINISTRATION & PROFIT INTELLIGENCE
+   - Strictly matches the website's pure monochrome luxury editorial look
+   - Background: Pure White (#FFFFFF) & Soft Secondary (#F8F9FA)
+   - Sharp #000000 borders & brutalist drop-shadows (8px 8px 0 #000)
+   - Comprehensive Weekly, Monthly & Yearly Profit Analytics & Comparison
+   - Universal Perfectly Centered Modal Popups (Matching Website)
+   ========================================================================== */
+
+/* Page Background & Container */
+body.admin-website-body {
+  background-color: #F8F9FA;
+  color: #000000;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-page-container {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 36px 20px 80px;
+}
+
+/* Page Top Header Banner */
+.admin-website-banner {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.admin-banner-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: #000000;
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+.admin-banner-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #000000;
+  margin: 0 0 6px 0;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.admin-banner-subtitle {
+  font-size: 0.95rem;
+  color: #555555;
+  margin: 0;
+  max-width: 680px;
+}
+
+.admin-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Live Status Badge */
+.admin-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #000000;
+  background: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.admin-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* ==========================================================================
+   PROFIT INTELLIGENCE SECTION (Weekly, Monthly, Yearly & Comparisons)
+   ========================================================================== */
+
+.admin-profit-section {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 8px 8px 0px #000000;
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.admin-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #000000;
+  margin-bottom: 24px;
+}
+
+.admin-section-title-group h2 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 4px 0;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-section-title-group p {
+  font-size: 0.88rem;
+  color: #666666;
+  margin: 0;
+}
+
+/* Profit Top KPI Cards Grid */
+.profit-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.profit-kpi-card {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  padding: 22px;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.profit-kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.profit-kpi-card.highlight {
+  background: #000000;
+  color: #FFFFFF;
+}
+
+.profit-kpi-card.highlight .profit-kpi-label,
+.profit-kpi-card.highlight .profit-kpi-sub {
+  color: #CCCCCC;
+}
+
+.profit-kpi-card.highlight .profit-kpi-num {
+  color: #FFFFFF;
+}
+
+.profit-kpi-card.highlight .profit-kpi-border {
+  border-color: #333333;
+}
+
+.profit-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.profit-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #666666;
+}
+
+.profit-growth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.profit-growth-badge.dark {
+  background: #111827;
+  color: #34D399;
+  border-color: #374151;
+}
+
+.profit-kpi-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #000000;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.profit-kpi-sub {
+  font-size: 0.82rem;
+  color: #555555;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px dashed #E5E7EB;
+}
+
+.profit-kpi-card.highlight .profit-kpi-sub {
+  border-top-color: #333333;
+}
+
+/* Profit View Segmented Switcher */
+.profit-tab-rail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  background: #F4F4F5;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.profit-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #444444;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.profit-nav-btn:hover {
+  color: #000000;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.profit-nav-btn.active {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+/* Comparison Table (Side-by-Side) */
+.comparison-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  background: #FFFFFF;
+  margin-bottom: 24px;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.comparison-table th {
+  background: #F4F4F5;
+  border-bottom: 2px solid #000000;
+  border-right: 1px solid #D1D5DB;
+  padding: 14px 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #000000;
+}
+
+.comparison-table th:last-child {
+  border-right: none;
+}
+
+.comparison-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #E5E7EB;
+  border-right: 1px solid #F3F4F6;
+  color: #222222;
+  vertical-align: middle;
+}
+
+.comparison-table td:last-child {
+  border-right: none;
+}
+
+.comparison-table tr:hover td {
+  background-color: #FAFAFA;
+}
+
+.comparison-table tr.highlight-row td {
+  background-color: #F8F9FA;
+  font-weight: 800;
+  font-size: 1rem;
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+}
+
+.comparison-table tr.highlight-row td.profit-accent {
+  color: #059669;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+/* Profit Comparison Visual Bars */
+.profit-bar-comparison {
+  background: #F8F9FA;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  padding: 22px;
+  margin-top: 20px;
+}
+
+.profit-bar-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profit-bar-item {
+  margin-bottom: 16px;
+}
+
+.profit-bar-item:last-child {
+  margin-bottom: 0;
+}
+
+.profit-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.profit-bar-track {
+  width: 100%;
+  height: 24px;
+  background: #E5E7EB;
+  border: 1px solid #000000;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+}
+
+.profit-bar-fill {
+  height: 100%;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.profit-bar-fill.net {
+  background: #000000;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.profit-bar-fill.cost {
+  background: #9CA3AF;
+}
+
+/* Separate Breakdown Grids (Weekly, Monthly, Yearly) */
+.breakdown-pane {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.breakdown-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.breakdown-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.breakdown-subcard {
+  background: #FFFFFF;
+  border: 1.5px solid #000000;
+  border-radius: 2px;
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.breakdown-subcard-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #666666;
+  margin-bottom: 4px;
+}
+
+.breakdown-subcard-val {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #000000;
+}
+
+.breakdown-subcard-sub {
+  font-size: 0.72rem;
+  color: #059669;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   MAIN ADMIN TABS (Bookings, Services, Catalog, Barbers, Payments, WhatsApp)
+   ========================================================================== */
+
+.admin-main-nav-rail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px #000000;
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.admin-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 2px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #555555;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.admin-tab-btn:hover {
+  color: #000000;
+  background: #F4F4F5;
+  border-color: #E5E7EB;
+}
+
+.admin-tab-btn.active {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.4);
+}
+
+/* White Card Surface for Data Tables */
+.admin-data-card {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 8px 8px 0px #000000;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.admin-data-card-header {
+  padding: 20px 24px;
+  border-bottom: 2px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: #FFFFFF;
+}
+
+.admin-data-card-title h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #000000;
+  margin: 0 0 4px 0;
+}
+
+.admin-data-card-title p {
+  font-size: 0.85rem;
+  color: #666666;
+  margin: 0;
+}
+
+/* Table Search Input */
+.admin-search-box {
+  position: relative;
+  min-width: 260px;
+}
+
+.admin-search-box input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  border: 2px solid #000000;
+  border-radius: 2px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: #000000;
+  background: #FFFFFF;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.admin-search-box input:focus {
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.admin-search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: #555555;
+  pointer-events: none;
+}
+
+/* Data Table Clean Website Styling */
+.admin-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-website-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.admin-website-table thead th {
+  background: #F4F4F5;
+  border-bottom: 2px solid #000000;
+  padding: 14px 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.admin-website-table tbody tr {
+  border-bottom: 1px solid #E5E7EB;
+  transition: background-color 0.1s ease;
+}
+
+.admin-website-table tbody tr:hover {
+  background-color: #F9FAFB;
+}
+
+.admin-website-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.admin-website-table tbody td {
+  padding: 14px 18px;
+  color: #111827;
+  vertical-align: middle;
+}
+
+.admin-code-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  padding: 3px 6px;
+  border-radius: 2px;
+  color: #000000;
+}
+
+/* Client Avatar Monogram */
+.admin-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  background: #000000;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.admin-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-user-name {
+  font-weight: 700;
+  color: #000000;
+}
+
+.admin-user-phone {
+  font-size: 0.78rem;
+  color: #666666;
+}
+
+/* Status Badges */
+.admin-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 2px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+
+.admin-status-confirmed {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #A7F3D0;
+}
+
+.admin-status-pending {
+  background: #FFFBEB;
+  color: #92400E;
+  border-color: #FDE68A;
+}
+
+.admin-status-cancelled {
+  background: #FEF2F2;
+  color: #991B1B;
+  border-color: #FECACA;
+}
+
+.admin-status-paid {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+
+/* Action Buttons inside Table */
+.admin-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1.5px solid #000000;
+  background: #FFFFFF;
+  color: #000000;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.admin-action-btn:hover {
+  background: #000000;
+  color: #FFFFFF;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+.admin-action-btn.danger {
+  border-color: #DC2626;
+  color: #DC2626;
+  background: #FFFFFF;
+}
+
+.admin-action-btn.danger:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   PERFECTLY CENTERED MODAL POPUPS (Website Matching)
+   ========================================================================== */
+
+.admin-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 5000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-modal-overlay.active {
+  display: flex !important;
+}
+
+.admin-modal-dialog {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 12px 12px 0px #000000;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 32px;
+  position: relative;
+  animation: modalCenterZoom 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@keyframes modalCenterZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.admin-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 2px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+  color: #000000;
+  transition: all 0.15s ease;
+}
+
+.admin-modal-close:hover {
+  background: #000000;
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+.admin-modal-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #000000;
+  padding-right: 40px;
+}
+
+.admin-modal-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: #000000;
+  color: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-bottom: 6px;
+}
+
+.admin-modal-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #000000;
+  margin: 0 0 4px 0;
+}
+
+.admin-modal-desc {
+  font-size: 0.86rem;
+  color: #666666;
+  margin: 0;
+}
+
+.admin-modal-body {
+  margin-bottom: 24px;
+}
+
+.admin-form-group {
+  margin-bottom: 18px;
+}
+
+.admin-form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #000000;
+  margin-bottom: 6px;
+}
+
+.admin-form-input,
+.admin-form-select,
+.admin-form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #000000;
+  border-radius: 2px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #000000;
+  background: #FFFFFF;
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.admin-form-input:focus,
+.admin-form-select:focus,
+.admin-form-textarea:focus {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.admin-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px dashed #D1D5DB;
+  padding-top: 20px;
+}
+
+/* WhatsApp simulation bubble */
+.wa-chat-bubble {
+  background: #E7F7ED;
+  border: 1.5px solid #25D366;
+  border-radius: 6px;
+  padding: 16px 18px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #075E54;
+  position: relative;
+  margin-bottom: 16px;
+  box-shadow: 3px 3px 0px #128C7E;
+}
+
+.wa-chat-bubble strong {
+  color: #075E54;
+}
+
+/* Empty State */
+.admin-empty-wrap {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.admin-empty-wrap svg {
+  color: #9CA3AF;
+  margin-bottom: 12px;
+}
+
+.admin-empty-wrap h4 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #000000;
+}
+
+.admin-empty-wrap p {
+  font-size: 0.85rem;
+  color: #666666;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .admin-website-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .profit-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
