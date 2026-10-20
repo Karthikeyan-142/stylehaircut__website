@@ -15,8 +15,8 @@ let allAdminBarbers = [];
 let allAdminPayments = [];
 let allAdminNotifications = [];
 let bookingSearchQuery = '';
-let currentBookingViewMode = 'boxes'; // 'boxes' | 'table'
-let currentBookingStatusFilter = 'ALL'; // 'ALL' | 'TODAY' | 'CONFIRMED' | 'PENDING' | 'COMPLETED'
+let currentBookingViewMode = 'table'; // 'table' (default) | 'boxes'
+let currentBookingStatusFilter = 'ALL'; // 'ALL' | 'TODAY' | 'IN_CHAIR' | 'CONFIRMED' | 'PENDING' | 'COMPLETED' | 'WALKIN'
 let currentProfitPeriod = 'weekly'; // 'weekly' | 'monthly' | 'yearly' | 'comparison'
 
 // Financial Metrics Model
@@ -135,7 +135,8 @@ function setProfitPeriod(period) {
     btn.classList.toggle('active', btn.getAttribute('data-period') === period);
   });
 
-  renderSimpleProfitEquation(period);
+  renderProfitHero(period);
+  renderProfitWaterfall(period);
 
   // Toggle breakdown panels if viewing separate horizons
   document.querySelectorAll('.breakdown-pane').forEach(p => p.classList.remove('active'));
@@ -155,100 +156,185 @@ function setProfitPeriod(period) {
 }
 
 function renderProfitAnalytics() {
-  renderSimpleProfitEquation(currentProfitPeriod);
-  renderProfitKpis();
+  renderProfitHero(currentProfitPeriod);
+  renderProfitWaterfall(currentProfitPeriod);
   renderComparisonTable();
-  renderComparisonBars();
   renderSeparateBreakdowns();
+  renderProfitSimulator();
 }
 
-function renderSimpleProfitEquation(period) {
-  const container = document.getElementById('profitEquationContainer');
+function renderProfitHero(period) {
+  const container = document.getElementById('profitHeroContainer');
   if (!container) return;
 
   const key = (period === 'comparison') ? 'monthly' : period;
   const data = profitModel[key] || profitModel.weekly;
-  
-  let periodTitle = 'This Week (Current 7 Days)';
-  if (key === 'monthly') periodTitle = 'This Month (Current 30 Days)';
-  if (key === 'yearly') periodTitle = 'Full Year 2026 Run-rate';
+
+  let periodName = "This Week (Current 7 Days)";
+  if (key === 'monthly') periodName = "This Month (Current 30 Days)";
+  if (key === 'yearly') periodName = "Full Year 2026 Run-Rate";
 
   container.innerHTML = `
-    <!-- Segment 1: Money In -->
-    <div class="equation-segment">
-      <span class="equation-label">1. Total Client Billing (Money In)</span>
-      <div class="equation-val">₹${data.gross.toLocaleString()}</div>
-      <span class="equation-sub">${data.bookingsCount} Completed Haircuts &bull; ${periodTitle}</span>
+    <!-- Card 1: Clean Take-Home Profit (In Your Pocket) -->
+    <div class="profit-hero-card highlight">
+      <div>
+        <div class="profit-hero-top">
+          <span class="profit-hero-label">Clean Take-Home Profit</span>
+          <span class="profit-hero-badge green">${data.growth} growth</span>
+        </div>
+        <div class="profit-hero-val">₹${data.net.toLocaleString()}</div>
+        <div class="profit-hero-sub">
+          <strong>${data.margin}% pure profit margin</strong> in your pocket &bull; ${periodName}
+        </div>
+      </div>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid #A7F3D0; font-size:0.78rem; color:#065F46; font-weight:600;">
+        ✓ Direct money retained after master barber commissions &amp; salon supplies
+      </div>
     </div>
 
-    <div class="equation-operator">−</div>
-
-    <!-- Segment 2: Money Out -->
-    <div class="equation-segment">
-      <span class="equation-label">2. Salon Operating Expenses (Money Out)</span>
-      <div class="equation-val" style="color:#DC2626;">-₹${data.cost.toLocaleString()}</div>
-      <span class="equation-sub">Barber Splits (25%) + Supplies &amp; Shampoos (10%)</span>
+    <!-- Card 2: Total Client Billing (Gross Money In) -->
+    <div class="profit-hero-card">
+      <div>
+        <div class="profit-hero-top">
+          <span class="profit-hero-label">Total Client Billings (Money In)</span>
+          <span class="profit-hero-badge slate">100% Inflow</span>
+        </div>
+        <div class="profit-hero-val" style="color:var(--adm-text-primary);">₹${data.gross.toLocaleString()}</div>
+        <div class="profit-hero-sub">
+          <strong>${data.bookingsCount} completed haircuts</strong> &bull; Avg spend: ₹${data.avgSpend}
+        </div>
+      </div>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--adm-border); font-size:0.78rem; color:var(--adm-text-secondary);">
+        All cash, UPI scan &amp; online client payments collected at desk
+      </div>
     </div>
 
-    <div class="equation-operator">=</div>
-
-    <!-- Segment 3: Net Cash Profit -->
-    <div class="equation-segment result">
-      <span class="equation-label" style="color:#059669;">3. Pure Profit in Your Pocket (65%)</span>
-      <div class="equation-val">₹${data.net.toLocaleString()}</div>
-      <span class="equation-sub" style="color:#059669; font-weight:700;">Clean take-home earnings (${data.growth} growth vs last period)</span>
+    <!-- Card 3: Salon Operating Expenses (Money Out - 35%) -->
+    <div class="profit-hero-card">
+      <div>
+        <div class="profit-hero-top">
+          <span class="profit-hero-label">Operating Costs (Money Out)</span>
+          <span class="profit-hero-badge red">35% Outflow</span>
+        </div>
+        <div class="profit-hero-val" style="color:#DC2626;">-₹${data.cost.toLocaleString()}</div>
+        <div class="profit-hero-sub">
+          Stylist splits 25% (₹${Math.round(data.gross * 0.25).toLocaleString()}) &bull; Supplies 10% (₹${Math.round(data.gross * 0.10).toLocaleString()})
+        </div>
+      </div>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--adm-border); font-size:0.78rem; color:var(--adm-text-secondary);">
+        Predictable fixed cost ratio ensures you consistently retain 65%
+      </div>
     </div>
   `;
 }
 
-function renderProfitKpis() {
-  const w = profitModel.weekly;
-  const m = profitModel.monthly;
-  const y = profitModel.yearly;
+function renderProfitWaterfall(period) {
+  const container = document.getElementById('profitWaterfallContainer');
+  if (!container) return;
 
-  const kpiContainer = document.getElementById('profitKpiContainer');
-  if (!kpiContainer) return;
+  const key = (period === 'comparison') ? 'monthly' : period;
+  const data = profitModel[key] || profitModel.weekly;
 
-  kpiContainer.innerHTML = `
-    <!-- Weekly Profit Card -->
-    <div class="profit-kpi-card" onclick="setProfitPeriod('weekly')">
-      <div class="profit-kpi-top">
-        <span class="profit-kpi-label">This Week's Net Profit</span>
-        <span class="profit-growth-badge">${w.growth} YoY</span>
+  const stylistShare = Math.round(data.gross * 0.25);
+  const supplyShare = Math.round(data.gross * 0.10);
+
+  container.innerHTML = `
+    <div class="profit-waterfall-head">
+      <div>
+        <div class="profit-waterfall-title">Financial Inflow vs Outflow Split Gauge</div>
+        <div class="profit-waterfall-rule">Out of ₹${data.gross.toLocaleString()} total client collections, here is exactly where every rupee went:</div>
       </div>
-      <div class="profit-kpi-num">₹${w.net.toLocaleString()}</div>
-      <div class="profit-kpi-sub">
-        <span>From ₹${w.gross.toLocaleString()} Cash In</span>
-        <span><strong>${w.margin}% Take-Home</strong></span>
+      <button type="button" class="admin-action-btn" onclick="openProfitDeepModal('${key}')">
+        Audit Ledger &rarr;
+      </button>
+    </div>
+
+    <div class="profit-waterfall-bar">
+      <div class="profit-bar-seg profit" style="width:65%;">
+        ₹${data.net.toLocaleString()} Clean Profit (65%)
+      </div>
+      <div class="profit-bar-seg barber" style="width:25%;">
+        25% Stylists
+      </div>
+      <div class="profit-bar-seg supplies" style="width:10%;">
+        10%
       </div>
     </div>
 
-    <!-- Monthly Profit Card -->
-    <div class="profit-kpi-card highlight" onclick="setProfitPeriod('monthly')">
-      <div class="profit-kpi-top">
-        <span class="profit-kpi-label" style="color:#A1A1AA;">This Month's Net Profit</span>
-        <span class="profit-growth-badge dark">${m.growth} YoY</span>
+    <div class="profit-waterfall-legend">
+      <div class="legend-item">
+        <span class="legend-dot green"></span>
+        <span><strong>65% Pure Profit in Pocket:</strong> ₹${data.net.toLocaleString()}</span>
       </div>
-      <div class="profit-kpi-num">₹${m.net.toLocaleString()}</div>
-      <div class="profit-kpi-sub">
-        <span>From ₹${m.gross.toLocaleString()} Cash In</span>
-        <span><strong>${m.margin}% Take-Home</strong></span>
+      <div class="legend-item">
+        <span class="legend-dot blue"></span>
+        <span><strong>25% Master Barber Splits:</strong> ₹${stylistShare.toLocaleString()}</span>
       </div>
-    </div>
-
-    <!-- Yearly Profit Card -->
-    <div class="profit-kpi-card" onclick="setProfitPeriod('yearly')">
-      <div class="profit-kpi-top">
-        <span class="profit-kpi-label">Full Year 2026 Run-Rate</span>
-        <span class="profit-growth-badge">${y.growth} YoY</span>
-      </div>
-      <div class="profit-kpi-num">₹${y.net.toLocaleString()}</div>
-      <div class="profit-kpi-sub">
-        <span>From ₹${y.gross.toLocaleString()} Cash In</span>
-        <span><strong>${y.margin}% Take-Home</strong></span>
+      <div class="legend-item">
+        <span class="legend-dot amber"></span>
+        <span><strong>10% Grooming Products &amp; Washes:</strong> ₹${supplyShare.toLocaleString()}</span>
       </div>
     </div>
   `;
+}
+
+function renderProfitSimulator() {
+  const container = document.getElementById('profitSimulatorContainer');
+  if (!container) return;
+
+  container.innerHTML = `
+    <div>
+      <h4 style="font-size:0.95rem; font-weight:800; color:var(--adm-text-primary); margin:0 0 4px 0;">
+        ⚡ Interactive Salon Profit Estimator
+      </h4>
+      <p style="font-size:0.82rem; color:var(--adm-text-muted); margin:0;">
+        Estimate your weekly take-home profit based on expected customer count:
+      </p>
+    </div>
+
+    <div class="profit-calc-inputs">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <label style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--adm-text-secondary);">Clients / Week:</label>
+        <input type="range" id="simClientsRange" min="20" max="150" value="50" step="5" oninput="updateProfitSimulatorLive(this.value)" style="cursor:pointer; width:130px;">
+        <span id="simClientsVal" style="font-weight:800; font-size:0.92rem; min-width:30px;">50</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <label style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--adm-text-secondary);">Avg Ticket:</label>
+        <select id="simAvgSpend" class="admin-form-select" style="padding:6px 10px; font-size:0.82rem; width:100px;" onchange="updateProfitSimulatorLive()">
+          <option value="250">₹250 (Basic)</option>
+          <option value="350">₹350 (Combo)</option>
+          <option value="650" selected>₹650 (Signature)</option>
+          <option value="850">₹850 (Royal)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="profit-calc-result" id="simResultBox">
+      <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#047857;">Est. Clean Take-Home Profit</span>
+      <span id="simNetProfit" style="font-size:1.6rem; font-weight:900; color:#065F46; line-height:1.1;">₹21,125</span>
+      <span id="simGrossSub" style="font-size:0.76rem; color:#047857; font-weight:600; margin-top:2px;">From ₹32,500 Gross Inflow</span>
+    </div>
+  `;
+}
+
+function updateProfitSimulatorLive(clientsVal) {
+  const range = document.getElementById('simClientsRange');
+  const clientsLabel = document.getElementById('simClientsVal');
+  const avgSelect = document.getElementById('simAvgSpend');
+  const netLabel = document.getElementById('simNetProfit');
+  const grossSub = document.getElementById('simGrossSub');
+
+  if (!range || !avgSelect || !netLabel) return;
+
+  const count = parseInt(clientsVal || range.value) || 50;
+  if (clientsLabel) clientsLabel.textContent = count;
+  const avg = parseInt(avgSelect.value) || 650;
+
+  const gross = count * avg;
+  const net = Math.round(gross * 0.65);
+
+  netLabel.textContent = `₹${net.toLocaleString()}`;
+  if (grossSub) grossSub.textContent = `From ₹${gross.toLocaleString()} Gross Inflow (65% margin)`;
 }
 
 function renderComparisonTable() {
@@ -265,21 +351,21 @@ function renderComparisonTable() {
       <td>₹${w.gross.toLocaleString()}</td>
       <td>₹${m.gross.toLocaleString()}</td>
       <td>₹${y.gross.toLocaleString()}</td>
-      <td><span class="profit-growth-badge">+18.5% Avg</span></td>
+      <td><span class="profit-hero-badge green">+18.5% Avg</span></td>
     </tr>
     <tr>
-      <td><strong>Operating Expenses (35%)</strong><br><small style="color:#666;">Stylist split (25%) + Supplies (10%)</small></td>
+      <td><strong>Operating Expenses (35%)</strong><br><small style="color:var(--adm-text-muted);">Stylist split (25%) + Supplies (10%)</small></td>
       <td>₹${w.cost.toLocaleString()}</td>
       <td>₹${m.cost.toLocaleString()}</td>
       <td>₹${y.cost.toLocaleString()}</td>
       <td>Standard Fixed Split</td>
     </tr>
-    <tr class="highlight-row">
-      <td><strong>CLEAN TAKE-HOME PROFIT</strong></td>
-      <td class="profit-accent">₹${w.net.toLocaleString()}</td>
-      <td class="profit-accent">₹${m.net.toLocaleString()}</td>
-      <td class="profit-accent">₹${y.net.toLocaleString()}</td>
-      <td><span class="profit-growth-badge">Optimal Target Met</span></td>
+    <tr class="highlight-row" style="background:#F0FDF4; font-weight:800;">
+      <td style="color:#065F46;"><strong>CLEAN TAKE-HOME PROFIT</strong></td>
+      <td style="color:#047857;">₹${w.net.toLocaleString()}</td>
+      <td style="color:#047857;">₹${m.net.toLocaleString()}</td>
+      <td style="color:#047857;">₹${y.net.toLocaleString()}</td>
+      <td><span class="profit-hero-badge green">Optimal 65% Target</span></td>
     </tr>
     <tr>
       <td><strong>Net Profit Margin (%)</strong></td>
@@ -293,7 +379,7 @@ function renderComparisonTable() {
       <td>${w.bookingsCount} clients</td>
       <td>${m.bookingsCount} clients</td>
       <td>${y.bookingsCount} clients</td>
-      <td><span class="profit-growth-badge">+21% Volume</span></td>
+      <td><span class="profit-hero-badge slate">+21% Volume</span></td>
     </tr>
     <tr>
       <td><strong>Average Spend Per Client</strong></td>
@@ -304,63 +390,11 @@ function renderComparisonTable() {
     </tr>
     <tr>
       <td><strong>Period Growth Trend</strong></td>
-      <td><span class="profit-growth-badge">${w.growth}</span></td>
-      <td><span class="profit-growth-badge">${m.growth}</span></td>
-      <td><span class="profit-growth-badge">${y.growth}</span></td>
+      <td><span class="profit-hero-badge green">${w.growth}</span></td>
+      <td><span class="profit-hero-badge green">${m.growth}</span></td>
+      <td><span class="profit-hero-badge green">${y.growth}</span></td>
       <td>Consistently Compounding</td>
     </tr>
-  `;
-}
-
-function renderComparisonBars() {
-  const barsContainer = document.getElementById('profitComparisonBars');
-  if (!barsContainer) return;
-
-  const w = profitModel.weekly;
-  const m = profitModel.monthly;
-  const y = profitModel.yearly;
-
-  barsContainer.innerHTML = `
-    <div class="profit-bar-title">
-      <span>Profit Proportion: What You Keep (Net) vs What You Spend (Costs)</span>
-      <button type="button" class="admin-action-btn" onclick="openProfitDeepModal('all')">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-        Inspect Accounting Ledger
-      </button>
-    </div>
-
-    <div class="profit-bar-item">
-      <div class="profit-bar-labels">
-        <span>Weekly: ₹${w.net.toLocaleString()} Net / ₹${w.gross.toLocaleString()} Gross</span>
-        <span>${w.margin}% Take-Home Margin</span>
-      </div>
-      <div class="profit-bar-track">
-        <div class="profit-bar-fill net" style="width: 65%;">₹${w.net.toLocaleString()} Net (65%)</div>
-        <div class="profit-bar-fill cost" style="width: 35%;"></div>
-      </div>
-    </div>
-
-    <div class="profit-bar-item">
-      <div class="profit-bar-labels">
-        <span>Monthly: ₹${m.net.toLocaleString()} Net / ₹${m.gross.toLocaleString()} Gross</span>
-        <span>${m.margin}% Take-Home Margin</span>
-      </div>
-      <div class="profit-bar-track">
-        <div class="profit-bar-fill net" style="width: 65%;">₹${m.net.toLocaleString()} Net (65%)</div>
-        <div class="profit-bar-fill cost" style="width: 35%;"></div>
-      </div>
-    </div>
-
-    <div class="profit-bar-item">
-      <div class="profit-bar-labels">
-        <span>Yearly (2026): ₹${y.net.toLocaleString()} Net / ₹${y.gross.toLocaleString()} Gross</span>
-        <span>${y.margin}% Take-Home Margin</span>
-      </div>
-      <div class="profit-bar-track">
-        <div class="profit-bar-fill net" style="width: 65%;">₹${y.net.toLocaleString()} Net (65%)</div>
-        <div class="profit-bar-fill cost" style="width: 35%;"></div>
-      </div>
-    </div>
   `;
 }
 
@@ -498,19 +532,19 @@ function updateSidebarCounts() {
 }
 
 /* ==========================================================================
-   APPOINTMENTS CONTROLLER: BOX CARDS VIEW & LIST TABLE VIEW
+   APPOINTMENTS CONTROLLER: EASY-MANAGE TABLE & ATELIER CARDS VIEW
    ========================================================================== */
 
 function switchBookingViewMode(mode) {
   currentBookingViewMode = mode;
-  const btnBoxes = document.getElementById('btnViewBoxes');
   const btnTable = document.getElementById('btnViewTable');
-  const gridWrap = document.getElementById('adminBookingsBoxGrid');
+  const btnBoxes = document.getElementById('btnViewBoxes');
   const tableWrap = document.getElementById('adminBookingsTableWrap');
+  const gridWrap = document.getElementById('adminBookingsBoxGrid');
 
   if (btnBoxes && btnTable) {
-    btnBoxes.classList.toggle('active', mode === 'boxes');
     btnTable.classList.toggle('active', mode === 'table');
+    btnBoxes.classList.toggle('active', mode === 'boxes');
   }
 
   if (gridWrap && tableWrap) {
@@ -537,9 +571,70 @@ function filterAdminBookings(query) {
   renderAdminBookings();
 }
 
+function renderBookingsSummaryBar() {
+  const container = document.getElementById('bookingsSummaryBar');
+  if (!container) return;
+
+  const total = allAdminBookings.length;
+  const inChair = allAdminBookings.filter(b => b.bookingStatus === 'IN_CHAIR').length;
+  const confirmed = allAdminBookings.filter(b => b.bookingStatus === 'CONFIRMED').length;
+  const pendingPay = allAdminBookings.filter(b => b.paymentStatus !== 'PAID' && b.bookingStatus !== 'CANCELLED').length;
+  const totalRev = allAdminBookings.reduce((sum, b) => b.bookingStatus !== 'CANCELLED' ? sum + (b.totalAmount || 0) : sum, 0);
+
+  container.innerHTML = `
+    <!-- Stat 1: Total Appointments -->
+    <div class="mgmt-stat-pill">
+      <div class="mgmt-stat-info">
+        <span class="mgmt-stat-label">Total Appointments</span>
+        <span class="mgmt-stat-num">${total}</span>
+      </div>
+      <div class="mgmt-stat-icon" style="background:#F4F4F5; color:#18181B;">📋</div>
+    </div>
+
+    <!-- Stat 2: In Chair (Active Haircuts) -->
+    <div class="mgmt-stat-pill" style="border-color:#FDE68A; background:#FFFDF7;">
+      <div class="mgmt-stat-info">
+        <span class="mgmt-stat-label" style="color:#B45309;">In Chair (Cutting Now)</span>
+        <span class="mgmt-stat-num" style="color:#D97706;">${inChair}</span>
+      </div>
+      <div class="mgmt-stat-icon" style="background:#FEF3C7; color:#D97706;">✂️</div>
+    </div>
+
+    <!-- Stat 3: Confirmed Scheduled -->
+    <div class="mgmt-stat-pill" style="border-color:#A7F3D0; background:#F0FDF4;">
+      <div class="mgmt-stat-info">
+        <span class="mgmt-stat-label" style="color:#065F46;">Confirmed Scheduled</span>
+        <span class="mgmt-stat-num" style="color:#059669;">${confirmed}</span>
+      </div>
+      <div class="mgmt-stat-icon" style="background:#DCFCE7; color:#059669;">🟢</div>
+    </div>
+
+    <!-- Stat 4: Awaiting Payment -->
+    <div class="mgmt-stat-pill" style="border-color:#FED7AA; background:#FFFBF5;">
+      <div class="mgmt-stat-info">
+        <span class="mgmt-stat-label" style="color:#C2410C;">Awaiting Payment</span>
+        <span class="mgmt-stat-num" style="color:#EA580C;">${pendingPay}</span>
+      </div>
+      <div class="mgmt-stat-icon" style="background:#FFEDD5; color:#EA580C;">⏳</div>
+    </div>
+
+    <!-- Stat 5: Today's Total Value -->
+    <div class="mgmt-stat-pill">
+      <div class="mgmt-stat-info">
+        <span class="mgmt-stat-label">Total Bookings Value</span>
+        <span class="mgmt-stat-num" style="color:#047857;">₹${totalRev.toLocaleString()}</span>
+      </div>
+      <div class="mgmt-stat-icon" style="background:#ECFDF5; color:#047857;">💰</div>
+    </div>
+  `;
+}
+
 function renderAdminBookings() {
   const boxGrid = document.getElementById('adminBookingsBoxGrid');
   const tableBody = document.getElementById('adminBookingsTableBody');
+
+  // Update Summary Counters
+  renderBookingsSummaryBar();
 
   // Filter bookings
   const filtered = allAdminBookings.filter(b => {
@@ -557,12 +652,14 @@ function renderAdminBookings() {
     }
 
     // Status filter
+    if (currentBookingStatusFilter === 'IN_CHAIR' && b.bookingStatus !== 'IN_CHAIR') return false;
     if (currentBookingStatusFilter === 'CONFIRMED' && b.bookingStatus !== 'CONFIRMED') return false;
-    if (currentBookingStatusFilter === 'PENDING' && b.bookingStatus !== 'PENDING_PAYMENT') return false;
+    if (currentBookingStatusFilter === 'PENDING' && (b.paymentStatus === 'PAID' || b.bookingStatus === 'CANCELLED')) return false;
     if (currentBookingStatusFilter === 'COMPLETED' && b.bookingStatus !== 'COMPLETED') return false;
+    if (currentBookingStatusFilter === 'WALKIN' && !b.isOffline && !b.isWalkin && !b.bookingReference.includes('OFF') && !b.bookingReference.includes('SC-W')) return false;
     if (currentBookingStatusFilter === 'TODAY') {
       const today = new Date().toISOString().split('T')[0];
-      if (b.appointmentDate !== today && !b.isWalkin) return false;
+      if (b.appointmentDate !== today && !b.isOffline && !b.isWalkin) return false;
     }
 
     return true;
@@ -574,21 +671,135 @@ function renderAdminBookings() {
       <div class="admin-empty-wrap" style="grid-column: 1 / -1;">
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         <h4>No Appointments Found</h4>
-        <p>No client bookings match your current search or status filter. Try clearing the filter or add a walk-in client.</p>
-        <button type="button" class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="openWalkinCustomerModal()">+ Add Walk-In Customer</button>
+        <p>No client bookings match your current search or status filter. Try clearing the filter or admit a new offline customer.</p>
+        <button type="button" class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="openOfflineCustomerModal()">New Customer (Offline)</button>
       </div>
     `;
     if (boxGrid) boxGrid.innerHTML = emptyHtml;
-    if (tableBody) tableBody.innerHTML = `<tr><td colspan="9">${emptyHtml}</td></tr>`;
+    if (tableBody) tableBody.innerHTML = `<tr><td colspan="7">${emptyHtml}</td></tr>`;
     return;
   }
 
-  // 1. RENDER BOX TYPE CARDS VIEW
+  // 1. RENDER EASY-MANAGE TABLE VIEW (Default Primary View)
+  if (tableBody) {
+    tableBody.innerHTML = filtered.map(b => {
+      const rawName = b.customerName || 'Offline Client';
+      const nameParts = rawName.trim().split(/\s+/);
+      let initials = 'C';
+      if (nameParts.length >= 2) {
+        initials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
+      } else if (nameParts[0]) {
+        initials = nameParts[0].slice(0, 2).toUpperCase();
+      }
+
+      const isOffline = b.isOffline || b.isWalkin || b.bookingReference.includes('OFF') || b.bookingReference.startsWith('SC-W');
+      const isPaid = b.paymentStatus === 'PAID';
+
+      // Status selector styling class
+      let statusSelectClass = 'status-confirmed';
+      if (b.bookingStatus === 'IN_CHAIR') statusSelectClass = 'status-in-chair';
+      if (b.bookingStatus === 'COMPLETED') statusSelectClass = 'status-completed';
+      if (b.bookingStatus === 'CANCELLED') statusSelectClass = 'status-cancelled';
+
+      return `
+        <tr class="${isOffline ? 'walkin-row' : ''}">
+          <!-- Column 1: Client & Haircut Preference Note -->
+          <td>
+            <div class="table-client-cell">
+              <div class="table-client-avatar">${escapeHtml(initials)}</div>
+              <div class="table-client-meta">
+                <div class="table-client-name-row">
+                  <span class="table-client-name">${escapeHtml(rawName)}</span>
+                  ${isOffline ? '<span class="client-type-badge walkin">⚡ Offline Client</span>' : '<span class="client-type-badge online">🌐 Online</span>'}
+                  <span class="table-ref-code">#${escapeHtml(b.bookingReference)}</span>
+                </div>
+                <div class="table-client-phone-row">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <a href="tel:${escapeHtml(b.customerPhone || '')}" class="table-phone-link">${escapeHtml(b.customerPhone || 'Counter Client')}</a>
+                </div>
+                ${b.customerNotes ? `
+                  <div class="table-hair-style-chip" title="Client Haircut Consultation Note">
+                    <span class="chip-icon">✂️ Style Note:</span>
+                    <span class="chip-text">${escapeHtml(b.customerNotes)}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </td>
+
+          <!-- Column 2: Master Stylist -->
+          <td>
+            <div style="font-weight:700; color:var(--adm-text-primary);">💈 ${escapeHtml(b.barberName || 'Master Stylist')}</div>
+            <small style="color:var(--adm-text-muted); font-size:0.76rem;">Station ${b.id % 4 + 1}</small>
+          </td>
+
+          <!-- Column 3: Date & Slot -->
+          <td>
+            <div style="font-weight:700; color:var(--adm-text-primary);">${escapeHtml(b.appointmentDate || '')}</div>
+            <div style="font-size:0.8rem; color:var(--adm-text-muted); font-weight:600;">🕒 ${escapeHtml(b.startTime || '')}</div>
+          </td>
+
+          <!-- Column 4: Service & Price -->
+          <td>
+            <div style="font-weight:700; color:var(--adm-text-primary);">${escapeHtml(b.serviceName || 'Custom Service')}</div>
+            <div style="font-size:0.82rem; color:var(--adm-text-secondary); margin-top:2px;">
+              <strong>₹${b.totalAmount || 0}</strong> &bull; <span style="font-size:0.74rem; color:var(--adm-text-muted);">${escapeHtml(b.paymentMethod || 'UPI / Cash')}</span>
+            </div>
+          </td>
+
+          <!-- Column 5: LIVE INLINE STATUS SELECTOR (Easy Manage!) -->
+          <td>
+            <select class="table-inline-status-select ${statusSelectClass}" onchange="updateBookingStatusInline(${b.id}, this.value)" title="Change stage immediately inline">
+              <option value="CONFIRMED" ${b.bookingStatus === 'CONFIRMED' ? 'selected' : ''}>🟢 Confirmed</option>
+              <option value="IN_CHAIR" ${b.bookingStatus === 'IN_CHAIR' ? 'selected' : ''}>✂️ In Chair</option>
+              <option value="COMPLETED" ${b.bookingStatus === 'COMPLETED' ? 'selected' : ''}>✓ Completed</option>
+              <option value="CANCELLED" ${b.bookingStatus === 'CANCELLED' ? 'selected' : ''}>✕ Cancelled</option>
+            </select>
+          </td>
+
+          <!-- Column 6: 1-CLICK PAYMENT TOGGLE -->
+          <td>
+            ${isPaid ? `
+              <button type="button" class="table-pay-toggle is-paid" onclick="toggleBookingPaymentInline(${b.id})" title="Paid! Click to toggle if needed">
+                ✓ Paid
+              </button>
+            ` : `
+              <button type="button" class="table-pay-toggle is-pending" onclick="toggleBookingPaymentInline(${b.id})" title="Click to collect ₹${b.totalAmount || 0} & mark Paid">
+                <span class="pay-pulse"></span> Collect ₹${b.totalAmount || 0}
+              </button>
+            `}
+          </td>
+
+          <!-- Column 7: Fast Action Cluster -->
+          <td style="text-align:right;">
+            <div class="table-row-actions">
+              <button type="button" class="mgmt-btn-whatsapp" onclick="sendWhatsAppReceipt('${b.customerPhone}', '${b.customerName}', '${b.bookingReference}', '${b.serviceName}', '${b.appointmentDate}', '${b.startTime}', '${b.barberName}')" title="Send WhatsApp Confirmation / Alert">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.632.064-1.926-.475-1.474-.614-2.42-2.115-2.493-2.213-.072-.098-.592-.79-.592-1.506 0-.717.375-1.07.509-1.214.133-.145.293-.181.391-.181.098 0 .196.002.281.006.09.004.21.034.32.302.113.275.388.948.422 1.018.034.07.057.151.012.241-.045.09-.068.147-.136.226-.068.079-.144.177-.206.237-.068.066-.139.138-.06.273.08.136.353.582.757.942.52.463.959.607 1.096.674.136.068.216.057.297-.034.081-.09.348-.405.441-.544.093-.139.186-.116.312-.07.126.046.797.376.934.444.137.069.228.102.262.159.034.057.034.331-.11.736z"></path></svg>
+                <span>WhatsApp</span>
+              </button>
+
+              ${b.bookingStatus !== 'COMPLETED' ? `
+                <button type="button" class="mgmt-btn-done" onclick="quickCompleteBooking(${b.id})" title="1-Click Finish & Mark Paid">
+                  ✓ Done
+                </button>
+              ` : ''}
+
+              <button type="button" class="mgmt-btn-edit" onclick="openBookingModal(${b.id})" title="Open Deep Edit & Consultation Modal">
+                Manage
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // 2. RENDER BOX TYPE CARDS VIEW (Alternative View)
   if (boxGrid) {
     boxGrid.innerHTML = filtered.map(b => {
-      const rawName = b.customerName || 'Walk-in Client';
+      const rawName = b.customerName || 'Offline Client';
       const nameParts = rawName.trim().split(/\s+/);
-      let initials = 'W';
+      let initials = 'C';
       if (nameParts.length >= 2) {
         initials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
       } else if (nameParts[0]) {
@@ -603,10 +814,10 @@ function renderAdminBookings() {
       const statusClass = (isConfirmed || isCompleted) ? 'admin-status-confirmed' : (isCancelled ? 'admin-status-cancelled' : 'admin-status-pending');
       const paymentClass = isPaid ? 'admin-status-paid' : 'admin-status-pending';
 
-      const isWalkin = b.isWalkin || b.bookingReference.startsWith('SC-W');
+      const isOffline = b.isOffline || b.isWalkin || b.bookingReference.includes('OFF') || b.bookingReference.startsWith('SC-W');
 
       return `
-        <div class="appointment-box-card ${isWalkin ? 'walkin-card' : ''}">
+        <div class="appointment-box-card ${isOffline ? 'walkin-card' : ''}">
           <!-- Header -->
           <div class="appointment-box-header">
             <div class="appointment-client-row">
@@ -615,14 +826,14 @@ function renderAdminBookings() {
                 <div class="appointment-client-name">${escapeHtml(rawName)}</div>
                 <div class="appointment-client-phone">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  <span>${escapeHtml(b.customerPhone || 'Direct Walk-In')}</span>
+                  <span>${escapeHtml(b.customerPhone || 'Offline Client')}</span>
                 </div>
               </div>
             </div>
 
             <div class="appointment-box-meta">
               <span class="appointment-ref-pill">#${escapeHtml(b.bookingReference)}</span>
-              ${isWalkin ? '<span class="walkin-quick-tag">Walk-in</span>' : ''}
+              ${isOffline ? '<span class="client-type-badge walkin">⚡ Offline</span>' : '<span class="client-type-badge online">🌐 Online</span>'}
             </div>
           </div>
 
@@ -663,6 +874,9 @@ function renderAdminBookings() {
             </div>
 
             <div class="appointment-box-actions">
+              <button type="button" class="mgmt-btn-whatsapp" onclick="sendWhatsAppReceipt('${b.customerPhone}', '${b.customerName}', '${b.bookingReference}', '${b.serviceName}', '${b.appointmentDate}', '${b.startTime}', '${b.barberName}')" title="WhatsApp Receipt">
+                💬
+              </button>
               <button type="button" class="admin-action-btn" onclick="openBookingModal(${b.id})" title="Manage Status">
                 Manage
               </button>
@@ -677,56 +891,34 @@ function renderAdminBookings() {
       `;
     }).join('');
   }
+}
 
-  // 2. RENDER TABLE VIEW
-  if (tableBody) {
-    tableBody.innerHTML = filtered.map(b => {
-      const rawName = b.customerName || 'Walk-in Client';
-      const nameParts = rawName.trim().split(/\s+/);
-      let initials = 'W';
-      if (nameParts.length >= 2) {
-        initials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
-      } else if (nameParts[0]) {
-        initials = nameParts[0].slice(0, 2).toUpperCase();
-      }
+// INLINE OPERATIONS (EASY MANAGE)
+function updateBookingStatusInline(bookingId, newStatus) {
+  const b = allAdminBookings.find(item => item.id === bookingId);
+  if (!b) return;
 
-      const isConfirmed = b.bookingStatus === 'CONFIRMED' || b.bookingStatus === 'COMPLETED';
-      const isCancelled = b.bookingStatus === 'CANCELLED';
-      const isPaid = b.paymentStatus === 'PAID';
-
-      const statusClass = isConfirmed ? 'admin-status-confirmed' : (isCancelled ? 'admin-status-cancelled' : 'admin-status-pending');
-      const paymentClass = isPaid ? 'admin-status-paid' : 'admin-status-pending';
-
-      return `
-        <tr>
-          <td><span class="admin-code-badge">#${escapeHtml(b.bookingReference)}</span></td>
-          <td>
-            <div class="admin-user-cell">
-              <div class="admin-user-avatar">${escapeHtml(initials)}</div>
-              <div class="admin-user-info">
-                <span class="admin-user-name">${escapeHtml(rawName)}</span>
-                <span class="admin-user-phone">${escapeHtml(b.customerPhone || '')}</span>
-              </div>
-            </div>
-          </td>
-          <td><strong>${escapeHtml(b.serviceName || 'Custom Service')}</strong></td>
-          <td>💈 ${escapeHtml(b.barberName || 'Master Stylist')}</td>
-          <td>
-            <div>${escapeHtml(b.appointmentDate || '')}</div>
-            <small style="color:var(--adm-text-muted);">${escapeHtml(b.startTime || '')}</small>
-          </td>
-          <td><strong>₹${b.totalAmount || 0}</strong></td>
-          <td><span class="admin-status-tag ${statusClass}">${escapeHtml(b.bookingStatus || 'PENDING')}</span></td>
-          <td><span class="admin-status-tag ${paymentClass}">${escapeHtml(b.paymentStatus || 'PENDING')}</span></td>
-          <td>
-            <button type="button" class="admin-action-btn" onclick="openBookingModal(${b.id})">
-              Manage
-            </button>
-          </td>
-        </tr>
-      `;
-    }).join('');
+  b.bookingStatus = newStatus;
+  if (newStatus === 'COMPLETED' && b.paymentStatus !== 'PAID') {
+    b.paymentStatus = 'PAID';
   }
+
+  showToast(`Booking #${b.bookingReference} updated to ${newStatus}`);
+  renderAdminBookings();
+}
+
+function toggleBookingPaymentInline(bookingId) {
+  const b = allAdminBookings.find(item => item.id === bookingId);
+  if (!b) return;
+
+  if (b.paymentStatus === 'PAID') {
+    b.paymentStatus = 'PENDING';
+    showToast(`Booking #${b.bookingReference} payment marked Pending`);
+  } else {
+    b.paymentStatus = 'PAID';
+    showToast(`Payment collected for #${b.bookingReference}: ₹${b.totalAmount} (Settled ✓)`);
+  }
+  renderAdminBookings();
 }
 
 function quickCompleteBooking(bookingId) {
@@ -734,41 +926,69 @@ function quickCompleteBooking(bookingId) {
   if (b) {
     b.bookingStatus = 'COMPLETED';
     b.paymentStatus = 'PAID';
-    showToast(`Appointment #${b.bookingReference} marked Completed!`);
+    showToast(`Appointment #${b.bookingReference} marked Finished & Paid ✓`);
     renderAdminBookings();
   }
 }
 
+function sendWhatsAppReceipt(phone, name, ref, service, date, time, barber) {
+  const cleanPhone = (phone || '').replace(/[^0-9]/g, '');
+  const msg = encodeURIComponent(
+    `Hello ${name || 'Valued Client'},\n\nYour appointment #${ref} at StyleCut by Scissors is confirmed!\n\n✂️ Service: ${service}\n💈 Master Stylist: ${barber || 'Stylist on duty'}\n🕒 Slot: ${date} at ${time}\n\nWe look forward to seeing you at our luxury atelier.`
+  );
+  const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  window.open(waUrl, '_blank');
+  showToast(`WhatsApp message prepared for ${name || 'Client'}`);
+}
+
 /* ==========================================================================
-   DIRECT WALK-IN CUSTOMER INTAKE MODAL
-   (When customer comes directly to the shop to cut hair)
+   NEW CUSTOMER (OFFLINE / IN-SHOP) INTAKE MODAL
    ========================================================================== */
 
-function openWalkinCustomerModal() {
+function openOfflineCustomerModal() {
   openAdminModal(`
-    <div class="admin-modal-header">
-      <span class="walkin-quick-tag">⚡ Direct Shop Walk-In Client</span>
-      <h3 class="admin-modal-title">Walk-In Customer Intake</h3>
-      <p class="admin-modal-desc">Record direct client details, haircut notes, and assign an immediate chair in the salon.</p>
-    </div>
-
-    <div class="admin-modal-body">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-        <div class="admin-form-group">
-          <label>Customer Full Name *</label>
-          <input type="text" id="walkinName" class="admin-form-input" placeholder="e.g. Vikram Mehra" required autofocus>
-        </div>
-
-        <div class="admin-form-group">
-          <label>Mobile Number (for WhatsApp Receipt) *</label>
-          <input type="tel" id="walkinPhone" class="admin-form-input" placeholder="+91 98765 43210" required>
+    <div class="manage-modal-container">
+      <!-- Top Title -->
+      <div class="manage-modal-top">
+        <div class="manage-client-profile">
+          <div class="manage-avatar" style="background:#2563EB;">+</div>
+          <div>
+            <div class="manage-client-name-wrap">
+              <h3 class="manage-client-title">New Customer (Offline / Direct In-Shop)</h3>
+              <span class="manage-badge offline">⚡ Counter Admission</span>
+            </div>
+            <p class="manage-subdesc">Admit direct walk-in client, note styling preferences, and assign an immediate chair.</p>
+          </div>
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <!-- Customer Contact Row -->
+      <div class="manage-form-grid">
+        <div class="admin-form-group">
+          <label>Customer Full Name *</label>
+          <input type="text" id="offlineName" class="admin-form-input" placeholder="e.g. Vikram Mehra" required autofocus>
+        </div>
+
+        <div class="admin-form-group">
+          <label>Phone Number (for WhatsApp Receipt) *</label>
+          <input type="tel" id="offlinePhone" class="admin-form-input" placeholder="+91 98765 43210" required>
+        </div>
+      </div>
+
+      <!-- Haircut Consultation Notes -->
+      <div class="manage-consultation-box">
+        <div class="manage-consultation-title">
+          <span>✂️ Haircut Styling &amp; Consultation Notes</span>
+        </div>
+        <textarea id="offlineNotes" class="manage-notes-input" rows="2" placeholder="e.g. Low skin fade on sides, scissor trim on top crown, beard line-up with hot towel, sensitive scalp"></textarea>
+        <span class="manage-hint">This styling note will be displayed directly in the appointment row so the barber sees it immediately.</span>
+      </div>
+
+      <!-- Service & Barber Selection Grid -->
+      <div class="manage-form-grid">
         <div class="admin-form-group">
           <label>Service Requested</label>
-          <select id="walkinService" class="admin-form-select" onchange="updateWalkinPriceAuto()">
+          <select id="offlineService" class="admin-form-select" onchange="updateOfflinePriceAuto()">
             <option value="Premium Haircut|250">Premium Haircut (₹250 &bull; 45 mins)</option>
             <option value="Regular Haircut|150">Regular Haircut (₹150 &bull; 30 mins)</option>
             <option value="Haircut and Beard Combo|350" selected>Haircut &amp; Beard Combo (₹350 &bull; 60 mins)</option>
@@ -780,50 +1000,47 @@ function openWalkinCustomerModal() {
 
         <div class="admin-form-group">
           <label>Assigned Master Stylist</label>
-          <select id="walkinBarber" class="admin-form-select">
+          <select id="offlineBarber" class="admin-form-select">
             <option value="Arjun Sharma">💈 Arjun Sharma (Master Stylist - 12 Yrs)</option>
             <option value="Marcus Ray">💈 Marcus Ray (Fade Specialist - 8 Yrs)</option>
             <option value="Dev Patel">💈 Dev Patel (Beard Craftsman - 6 Yrs)</option>
             <option value="Vikram Singh">💈 Vikram Singh (Senior Barber - 10 Yrs)</option>
           </select>
         </div>
-      </div>
 
-      <div class="admin-form-group">
-        <label>Customer Hair Preference &amp; Consultation Notes</label>
-        <textarea id="walkinNotes" class="admin-form-textarea" rows="2" placeholder="e.g. Low skin fade on sides, scissor trim on top crown, beard line-up with hot towel, sensitive scalp"></textarea>
-      </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
         <div class="admin-form-group">
           <label>Payment Method</label>
-          <select id="walkinPayMethod" class="admin-form-select">
-            <option value="Cash at Desk">💵 Cash at Desk</option>
+          <select id="offlinePayMethod" class="admin-form-select">
             <option value="UPI / QR Code Scan" selected>📱 UPI / GPay / PhonePe</option>
+            <option value="Cash at Desk">💵 Cash at Desk</option>
             <option value="Credit / Debit Card">💳 Credit / Debit Card</option>
             <option value="Pay After Haircut">⏳ Pay After Haircut Finished</option>
           </select>
         </div>
 
         <div class="admin-form-group">
-          <label>Total Price (₹)</label>
-          <input type="number" id="walkinPrice" class="admin-form-input" value="350">
+          <label>Total Fare (₹)</label>
+          <input type="number" id="offlinePrice" class="admin-form-input" value="350">
         </div>
       </div>
-    </div>
 
-    <div class="admin-modal-actions">
-      <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">Cancel</button>
-      <button type="button" class="btn btn-primary" onclick="submitWalkinCustomer()">
-        <span>✓ Confirm Customer &amp; Seat in Chair</span>
-      </button>
+      <!-- Action Buttons Footer -->
+      <div class="manage-modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="submitOfflineCustomer()">
+          <span>✓ Admit Customer &amp; Assign Chair</span>
+        </button>
+      </div>
     </div>
   `);
 }
 
-function updateWalkinPriceAuto() {
-  const serviceVal = document.getElementById('walkinService').value;
-  const priceInput = document.getElementById('walkinPrice');
+// Backward-compatibility alias
+const openWalkinCustomerModal = openOfflineCustomerModal;
+
+function updateOfflinePriceAuto() {
+  const serviceVal = document.getElementById('offlineService').value;
+  const priceInput = document.getElementById('offlinePrice');
   if (serviceVal && priceInput) {
     const parts = serviceVal.split('|');
     if (parts.length > 1) {
@@ -832,27 +1049,27 @@ function updateWalkinPriceAuto() {
   }
 }
 
-function submitWalkinCustomer() {
-  const name = document.getElementById('walkinName').value.trim();
-  const phone = document.getElementById('walkinPhone').value.trim();
+function submitOfflineCustomer() {
+  const name = document.getElementById('offlineName').value.trim();
+  const phone = document.getElementById('offlinePhone').value.trim();
   if (!name || !phone) {
     showToast('Please enter customer name and phone number.');
     return;
   }
 
-  const [serviceName, priceStr] = document.getElementById('walkinService').value.split('|');
-  const price = parseInt(document.getElementById('walkinPrice').value) || parseInt(priceStr) || 250;
-  const barberName = document.getElementById('walkinBarber').value;
-  const notes = document.getElementById('walkinNotes').value.trim();
-  const payMethod = document.getElementById('walkinPayMethod').value;
+  const [serviceName, priceStr] = document.getElementById('offlineService').value.split('|');
+  const price = parseInt(document.getElementById('offlinePrice').value) || parseInt(priceStr) || 250;
+  const barberName = document.getElementById('offlineBarber').value;
+  const notes = document.getElementById('offlineNotes').value.trim();
+  const payMethod = document.getElementById('offlinePayMethod').value;
   const isPaidNow = payMethod !== 'Pay After Haircut';
 
   const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const todayDate = new Date().toISOString().split('T')[0];
 
-  const newWalkin = {
+  const newOffline = {
     id: Date.now(),
-    bookingReference: 'SC-W' + Math.floor(1000 + Math.random() * 9000),
+    bookingReference: 'SC-OFF' + Math.floor(100 + Math.random() * 900),
     customerName: name,
     customerPhone: phone,
     serviceName: serviceName,
@@ -860,26 +1077,27 @@ function submitWalkinCustomer() {
     appointmentDate: todayDate,
     startTime: currentTime + ' (Now)',
     totalAmount: price,
-    bookingStatus: 'CONFIRMED',
+    bookingStatus: 'IN_CHAIR',
     paymentStatus: isPaidNow ? 'PAID' : 'PENDING',
     paymentMethod: payMethod,
-    customerNotes: notes || 'Walk-in client service',
-    isWalkin: true
+    customerNotes: notes || 'Offline in-shop client',
+    isOffline: true
   };
 
-  // Add to the top of bookings
-  allAdminBookings.unshift(newWalkin);
+  // Add to top of bookings
+  allAdminBookings.unshift(newOffline);
 
   // Update revenue in profitModel
   profitModel.weekly.gross += price;
   profitModel.monthly.gross += price;
 
-  showToast(`Walk-in client ${name} seated with ${barberName}! Ref: #${newWalkin.bookingReference}`);
+  showToast(`Offline client ${name} seated with ${barberName}! Ref: #${newOffline.bookingReference}`);
   closeAdminModal();
   updateSidebarCounts();
   renderAdminBookings();
   renderProfitAnalytics();
 }
+
 
 /* ==========================================================================
    DATA LOADING & REST APIS
@@ -923,10 +1141,12 @@ async function fetchBookings() {
     allAdminBookings = data || [];
   } catch (err) {
     allAdminBookings = [
-      { id: 1, bookingReference: 'SC-91024', customerName: 'Rohan Verma', customerPhone: '+919876543211', serviceName: 'Premium Haircut', barberName: 'Arjun Sharma', appointmentDate: '2026-10-18', startTime: '14:30', totalAmount: 250, bookingStatus: 'CONFIRMED', paymentStatus: 'PAID', customerNotes: 'Low skin fade, taper on beard', paymentMethod: 'UPI' },
-      { id: 2, bookingReference: 'SC-88192', customerName: 'Karan Mehra', customerPhone: '+919876543212', serviceName: 'Regular Haircut', barberName: 'Dev Patel', appointmentDate: '2026-10-18', startTime: '16:00', totalAmount: 150, bookingStatus: 'PENDING_PAYMENT', paymentStatus: 'PENDING', customerNotes: 'Classic scissor cut', paymentMethod: 'Cash' },
-      { id: 3, bookingReference: 'SC-77312', customerName: 'Aditya Rao', customerPhone: '+919876543213', serviceName: 'Haircut and Beard Combo', barberName: 'Marcus Ray', appointmentDate: '2026-10-19', startTime: '11:00', totalAmount: 350, bookingStatus: 'CONFIRMED', paymentStatus: 'PAID', customerNotes: 'Mid fade with hot towel beard shape', paymentMethod: 'Card' },
-      { id: 4, bookingReference: 'SC-65421', customerName: 'Siddharth Nair', customerPhone: '+919876543214', serviceName: 'Hair Coloring', barberName: 'Vikram Singh', appointmentDate: '2026-10-19', startTime: '15:00', totalAmount: 500, bookingStatus: 'CONFIRMED', paymentStatus: 'PAID', customerNotes: 'Ash brown highlights', paymentMethod: 'UPI' }
+      { id: 1, bookingReference: 'SC-91024', customerName: 'Rohan Verma', customerPhone: '+919876543211', serviceName: 'Premium Haircut', barberName: 'Arjun Sharma', appointmentDate: '2026-10-20', startTime: '14:30', totalAmount: 250, bookingStatus: 'CONFIRMED', paymentStatus: 'PAID', customerNotes: 'Low skin fade on sides, scissor trim on crown, beard line-up', paymentMethod: 'UPI' },
+      { id: 2, bookingReference: 'SC-OFF409', customerName: 'Vikram Mehra', customerPhone: '+919876543215', serviceName: 'Haircut and Beard Combo', barberName: 'Marcus Ray', appointmentDate: '2026-10-20', startTime: '15:00', totalAmount: 350, bookingStatus: 'IN_CHAIR', paymentStatus: 'PAID', customerNotes: 'Texturized crop on top, taper fade on temples', paymentMethod: 'UPI', isOffline: true },
+      { id: 3, bookingReference: 'SC-88192', customerName: 'Karan Mehra', customerPhone: '+919876543212', serviceName: 'Regular Haircut', barberName: 'Dev Patel', appointmentDate: '2026-10-20', startTime: '16:00', totalAmount: 150, bookingStatus: 'CONFIRMED', paymentStatus: 'PENDING', customerNotes: 'Classic scissor cut with side part, natural neckline', paymentMethod: 'Cash' },
+      { id: 4, bookingReference: 'SC-77312', customerName: 'Aditya Rao', customerPhone: '+919876543213', serviceName: 'Haircut and Beard Combo', barberName: 'Vikram Singh', appointmentDate: '2026-10-20', startTime: '16:30', totalAmount: 350, bookingStatus: 'IN_CHAIR', paymentStatus: 'PAID', customerNotes: 'Mid fade with hot towel beard shape, matte finish', paymentMethod: 'Card' },
+      { id: 5, bookingReference: 'SC-OFF512', customerName: 'Arvind Krishnan', customerPhone: '+919876543216', serviceName: 'Beard Trim', barberName: 'Dev Patel', appointmentDate: '2026-10-20', startTime: '17:00', totalAmount: 100, bookingStatus: 'CONFIRMED', paymentStatus: 'PENDING', customerNotes: 'Beard sculpt & line-up with peppermint balm', paymentMethod: 'Cash', isOffline: true },
+      { id: 6, bookingReference: 'SC-65421', customerName: 'Siddharth Nair', customerPhone: '+919876543214', serviceName: 'Hair Coloring', barberName: 'Vikram Singh', appointmentDate: '2026-10-19', startTime: '15:00', totalAmount: 500, bookingStatus: 'COMPLETED', paymentStatus: 'PAID', customerNotes: 'Ash brown highlights with hair wash and blowdry', paymentMethod: 'UPI' }
     ];
   }
   renderAdminBookings();
@@ -1165,82 +1385,257 @@ function closeAdminModal(e) {
   document.body.style.overflow = '';
 }
 
-// 1. Centered Booking Management Modal
+// 1. Executive Manage Appointment Popup Modal Template
 function openBookingModal(bookingId) {
   const b = allAdminBookings.find(item => item.id === bookingId);
   if (!b) return;
 
+  const rawName = b.customerName || 'Offline Client';
+  const nameParts = rawName.trim().split(/\s+/);
+  let initials = 'C';
+  if (nameParts.length >= 2) {
+    initials = (nameParts[0][0] + nameParts[1][0]).toUpperCase();
+  } else if (nameParts[0]) {
+    initials = nameParts[0].slice(0, 2).toUpperCase();
+  }
+
+  const isOffline = b.isOffline || b.isWalkin || b.bookingReference.includes('OFF') || b.bookingReference.startsWith('SC-W');
+  const isPaid = b.paymentStatus === 'PAID';
+
   openAdminModal(`
-    <div class="admin-modal-header">
-      <span class="admin-modal-tag">Appointment Control</span>
-      <h3 class="admin-modal-title">Booking #${escapeHtml(b.bookingReference)}</h3>
-      <p class="admin-modal-desc">Client consultation details, status modification, and receipt generation.</p>
-    </div>
-
-    <div class="admin-modal-body">
-      <div style="background:var(--adm-surface-subtle); border:1px solid var(--adm-border); padding:18px; border-radius:var(--adm-radius-md); margin-bottom:18px;">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.9rem;">
-          <div><strong>Client Name:</strong> ${escapeHtml(b.customerName || 'N/A')}</div>
-          <div><strong>Phone Number:</strong> ${escapeHtml(b.customerPhone || 'N/A')}</div>
-          <div><strong>Service Booked:</strong> ${escapeHtml(b.serviceName || 'N/A')}</div>
-          <div><strong>Assigned Stylist:</strong> 💈 ${escapeHtml(b.barberName || 'N/A')}</div>
-          <div><strong>Schedule:</strong> ${escapeHtml(b.appointmentDate)} at ${escapeHtml(b.startTime)}</div>
-          <div><strong>Total Charge:</strong> ₹${b.totalAmount} (${b.paymentStatus})</div>
-        </div>
-        ${b.customerNotes ? `
-          <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--adm-border); font-size:0.84rem; color:var(--adm-text-secondary);">
-            <strong>Consultation Notes:</strong> ${escapeHtml(b.customerNotes)}
+    <div class="manage-modal-container">
+      <!-- Top Client Header -->
+      <div class="manage-modal-top">
+        <div class="manage-client-profile">
+          <div class="manage-avatar">${escapeHtml(initials)}</div>
+          <div>
+            <div class="manage-client-name-wrap">
+              <h3 class="manage-client-title">${escapeHtml(rawName)}</h3>
+              <span class="manage-badge ${isOffline ? 'offline' : 'online'}">
+                ${isOffline ? '⚡ Offline Client' : '🌐 Online Booking'}
+              </span>
+              <span class="manage-ref-code">#${escapeHtml(b.bookingReference)}</span>
+            </div>
+            <div class="manage-contact-line">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <a href="tel:${escapeHtml(b.customerPhone || '')}" class="manage-phone-link">${escapeHtml(b.customerPhone || 'Counter Client')}</a>
+              <button type="button" class="manage-wa-chip" onclick="sendWhatsAppReceipt('${b.customerPhone}', '${b.customerName}', '${b.bookingReference}', '${b.serviceName}', '${b.appointmentDate}', '${b.startTime}', '${b.barberName}')">
+                💬 WhatsApp Message
+              </button>
+            </div>
           </div>
-        ` : ''}
+        </div>
       </div>
 
-      <div class="admin-form-group">
-        <label>Update Booking Status</label>
-        <select id="modalStatusSelect" class="admin-form-select">
-          <option value="CONFIRMED" ${b.bookingStatus === 'CONFIRMED' ? 'selected' : ''}>CONFIRMED (Ready for Salon Visit)</option>
-          <option value="COMPLETED" ${b.bookingStatus === 'COMPLETED' ? 'selected' : ''}>COMPLETED (Haircut Finished)</option>
-          <option value="CANCELLED" ${b.bookingStatus === 'CANCELLED' ? 'selected' : ''}>CANCELLED (Refund / Slot Released)</option>
-          <option value="PENDING_PAYMENT" ${b.bookingStatus === 'PENDING_PAYMENT' ? 'selected' : ''}>PENDING PAYMENT (Awaiting Razorpay)</option>
-        </select>
+      <!-- Haircut & Styling Consultation Card -->
+      <div class="manage-consultation-box">
+        <div class="manage-consultation-title">
+          <span>✂️ Client Haircut Preference &amp; Consultation Notes</span>
+        </div>
+        <textarea id="modalEditNotes" class="manage-notes-input" rows="2" placeholder="e.g. Skin fade on sides, textured crop on crown, beard line-up with hot towel">${escapeHtml(b.customerNotes || '')}</textarea>
+        <span class="manage-hint">Displayed directly on reception table and assigned stylist's chair station.</span>
       </div>
 
-      <div class="admin-form-group">
-        <label>Payment Settlement Status</label>
-        <select id="modalPaymentSelect" class="admin-form-select">
-          <option value="PAID" ${b.paymentStatus === 'PAID' ? 'selected' : ''}>PAID (Settled)</option>
-          <option value="PENDING" ${b.paymentStatus === 'PENDING' ? 'selected' : ''}>PENDING (Awaiting Settlement)</option>
-          <option value="REFUNDED" ${b.paymentStatus === 'REFUNDED' ? 'selected' : ''}>REFUNDED (Reversed to Client)</option>
-        </select>
-      </div>
-    </div>
+      <!-- Service, Stylist & Schedule Grid -->
+      <div class="manage-form-grid">
+        <div class="admin-form-group">
+          <label>Service Selected</label>
+          <select id="modalEditService" class="admin-form-select" onchange="updateModalServicePrice()">
+            <option value="Regular Haircut|150" ${b.serviceName === 'Regular Haircut' ? 'selected' : ''}>Regular Haircut (₹150 &bull; 30 mins)</option>
+            <option value="Premium Haircut|250" ${b.serviceName === 'Premium Haircut' ? 'selected' : ''}>Premium Haircut (₹250 &bull; 45 mins)</option>
+            <option value="Haircut and Beard Combo|350" ${b.serviceName === 'Haircut and Beard Combo' ? 'selected' : ''}>Haircut &amp; Beard Combo (₹350 &bull; 60 mins)</option>
+            <option value="Beard Trim|100" ${b.serviceName === 'Beard Trim' ? 'selected' : ''}>Beard Trim &amp; Shape (₹100 &bull; 20 mins)</option>
+            <option value="Hair Wash and Styling|150" ${b.serviceName === 'Hair Wash and Styling' ? 'selected' : ''}>Hair Wash &amp; Styling (₹150 &bull; 30 mins)</option>
+            <option value="Hair Coloring|500" ${b.serviceName === 'Hair Coloring' ? 'selected' : ''}>Hair Coloring (₹500 &bull; 60 mins)</option>
+          </select>
+        </div>
 
-    <div class="admin-modal-actions">
-      <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">Close</button>
-      <button type="button" class="btn btn-primary" onclick="saveBookingModalChanges(${b.id})">Save Status Updates</button>
+        <div class="admin-form-group">
+          <label>Assigned Master Stylist</label>
+          <select id="modalEditBarber" class="admin-form-select">
+            <option value="Arjun Sharma" ${b.barberName === 'Arjun Sharma' ? 'selected' : ''}>💈 Arjun Sharma (Master Stylist - 12 Yrs)</option>
+            <option value="Marcus Ray" ${b.barberName === 'Marcus Ray' ? 'selected' : ''}>💈 Marcus Ray (Fade Specialist - 8 Yrs)</option>
+            <option value="Dev Patel" ${b.barberName === 'Dev Patel' ? 'selected' : ''}>💈 Dev Patel (Beard Craftsman - 6 Yrs)</option>
+            <option value="Vikram Singh" ${b.barberName === 'Vikram Singh' ? 'selected' : ''}>💈 Vikram Singh (Senior Barber - 10 Yrs)</option>
+          </select>
+        </div>
+
+        <div class="admin-form-group">
+          <label>Appointment Date</label>
+          <input type="date" id="modalEditDate" class="admin-form-input" value="${b.appointmentDate || ''}">
+        </div>
+
+        <div class="admin-form-group">
+          <label>Time Slot</label>
+          <input type="text" id="modalEditTime" class="admin-form-input" value="${escapeHtml(b.startTime || '14:30')}">
+        </div>
+      </div>
+
+      <!-- Stage Selector (Visual Segmented Buttons) -->
+      <div class="admin-form-group" style="margin-bottom:0;">
+        <label>Appointment Stage &bull; Chair Status</label>
+        <div class="manage-stage-selector" id="modalStageSelector">
+          <button type="button" class="stage-btn ${b.bookingStatus === 'CONFIRMED' ? 'active confirmed' : ''}" onclick="setModalStage('CONFIRMED')">
+            <span class="stage-dot green"></span>
+            <span>Confirmed</span>
+          </button>
+          <button type="button" class="stage-btn ${b.bookingStatus === 'IN_CHAIR' ? 'active in-chair' : ''}" onclick="setModalStage('IN_CHAIR')">
+            <span class="stage-dot amber"></span>
+            <span>✂️ In Chair</span>
+          </button>
+          <button type="button" class="stage-btn ${b.bookingStatus === 'COMPLETED' ? 'active completed' : ''}" onclick="setModalStage('COMPLETED')">
+            <span class="stage-dot blue"></span>
+            <span>✓ Completed</span>
+          </button>
+          <button type="button" class="stage-btn ${b.bookingStatus === 'CANCELLED' ? 'active cancelled' : ''}" onclick="setModalStage('CANCELLED')">
+            <span class="stage-dot red"></span>
+            <span>✕ Cancelled</span>
+          </button>
+        </div>
+        <input type="hidden" id="modalSelectedStatus" value="${b.bookingStatus || 'CONFIRMED'}">
+      </div>
+
+      <!-- Payment Settlement Section -->
+      <div class="manage-payment-deck">
+        <div>
+          <label style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--adm-text-secondary);">Payment Settlement Status</label>
+          <div class="manage-payment-toggles">
+            <button type="button" class="pay-toggle-btn ${isPaid ? 'active paid' : ''}" onclick="setModalPayment('PAID')">
+              ✓ PAID (Settled)
+            </button>
+            <button type="button" class="pay-toggle-btn ${!isPaid ? 'active pending' : ''}" onclick="setModalPayment('PENDING')">
+              ⏳ PENDING (Collect at Counter)
+            </button>
+          </div>
+          <input type="hidden" id="modalSelectedPayment" value="${b.paymentStatus || 'PENDING'}">
+        </div>
+
+        <div class="manage-payment-subgrid">
+          <div class="admin-form-group" style="margin-bottom:0;">
+            <label>Payment Mode</label>
+            <select id="modalEditPayMethod" class="admin-form-select">
+              <option value="UPI / QR Code Scan" ${b.paymentMethod && b.paymentMethod.includes('UPI') ? 'selected' : ''}>📱 UPI / GPay / PhonePe</option>
+              <option value="Cash at Desk" ${b.paymentMethod && b.paymentMethod.includes('Cash') ? 'selected' : ''}>💵 Cash at Desk</option>
+              <option value="Credit / Debit Card" ${b.paymentMethod && b.paymentMethod.includes('Card') ? 'selected' : ''}>💳 Credit / Debit Card</option>
+            </select>
+          </div>
+
+          <div class="admin-form-group" style="margin-bottom:0;">
+            <label>Billing Total (₹)</label>
+            <input type="number" id="modalEditPrice" class="admin-form-input" value="${b.totalAmount || 0}">
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="manage-modal-footer">
+        <button type="button" class="manage-btn-wa" onclick="sendWhatsAppReceipt('${b.customerPhone}', '${b.customerName}', '${b.bookingReference}', '${b.serviceName}', '${b.appointmentDate}', '${b.startTime}', '${b.barberName}')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.632.064-1.926-.475-1.474-.614-2.42-2.115-2.493-2.213-.072-.098-.592-.79-.592-1.506 0-.717.375-1.07.509-1.214.133-.145.293-.181.391-.181.098 0 .196.002.281.006.09.004.21.034.32.302.113.275.388.948.422 1.018.034.07.057.151.012.241-.045.09-.068.147-.136.226-.068.079-.144.177-.206.237-.068.066-.139.138-.06.273.08.136.353.582.757.942.52.463.959.607 1.096.674.136.068.216.057.297-.034.081-.09.348-.405.441-.544.093-.139.186-.116.312-.07.126.046.797.376.934.444.137.069.228.102.262.159.034.057.034.331-.11.736z"></path></svg>
+          <span>Send WhatsApp Receipt</span>
+        </button>
+
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="saveBookingModalChanges(${b.id})">
+            <span>✓ Save Updates</span>
+          </button>
+        </div>
+      </div>
     </div>
   `);
 }
 
+function setModalStage(stage) {
+  const hidden = document.getElementById('modalSelectedStatus');
+  if (hidden) hidden.value = stage;
+
+  const selector = document.getElementById('modalStageSelector');
+  if (!selector) return;
+
+  selector.querySelectorAll('.stage-btn').forEach(btn => {
+    btn.className = 'stage-btn';
+  });
+
+  if (window.event && window.event.currentTarget) {
+    const targetBtn = window.event.currentTarget;
+    if (stage === 'CONFIRMED') targetBtn.className = 'stage-btn active confirmed';
+    if (stage === 'IN_CHAIR') targetBtn.className = 'stage-btn active in-chair';
+    if (stage === 'COMPLETED') targetBtn.className = 'stage-btn active completed';
+    if (stage === 'CANCELLED') targetBtn.className = 'stage-btn active cancelled';
+  }
+}
+
+function setModalPayment(status) {
+  const hidden = document.getElementById('modalSelectedPayment');
+  if (hidden) hidden.value = status;
+
+  const container = document.querySelector('.manage-payment-toggles');
+  if (!container) return;
+
+  const btns = container.querySelectorAll('.pay-toggle-btn');
+  btns.forEach(btn => btn.className = 'pay-toggle-btn');
+
+  if (window.event && window.event.currentTarget) {
+    const targetBtn = window.event.currentTarget;
+    if (status === 'PAID') targetBtn.className = 'pay-toggle-btn active paid';
+    else targetBtn.className = 'pay-toggle-btn active pending';
+  }
+}
+
+function updateModalServicePrice() {
+  const select = document.getElementById('modalEditService');
+  const priceInput = document.getElementById('modalEditPrice');
+  if (select && priceInput) {
+    const parts = select.value.split('|');
+    if (parts.length > 1) {
+      priceInput.value = parts[1];
+    }
+  }
+}
+
 async function saveBookingModalChanges(bookingId) {
-  const status = document.getElementById('modalStatusSelect').value;
-  const payment = document.getElementById('modalPaymentSelect').value;
+  const status = document.getElementById('modalSelectedStatus') ? document.getElementById('modalSelectedStatus').value : 'CONFIRMED';
+  const payment = document.getElementById('modalSelectedPayment') ? document.getElementById('modalSelectedPayment').value : 'PAID';
+  const notesInput = document.getElementById('modalEditNotes');
+  const notes = notesInput ? notesInput.value.trim() : '';
+  const barber = document.getElementById('modalEditBarber') ? document.getElementById('modalEditBarber').value : 'Arjun Sharma';
+  const serviceVal = document.getElementById('modalEditService') ? document.getElementById('modalEditService').value : 'Premium Haircut|250';
+  const serviceName = serviceVal.split('|')[0];
+  const priceInput = document.getElementById('modalEditPrice');
+  const price = priceInput ? parseInt(priceInput.value) || 250 : 250;
+  const dateInput = document.getElementById('modalEditDate');
+  const date = dateInput ? dateInput.value : '';
+  const timeInput = document.getElementById('modalEditTime');
+  const time = timeInput ? timeInput.value : '';
+  const payMethodInput = document.getElementById('modalEditPayMethod');
+  const payMethod = payMethodInput ? payMethodInput.value : 'UPI / QR Code Scan';
+
+  const b = allAdminBookings.find(item => item.id === bookingId);
+  if (b) {
+    b.bookingStatus = status;
+    b.paymentStatus = payment;
+    b.customerNotes = notes;
+    b.barberName = barber;
+    b.serviceName = serviceName;
+    b.totalAmount = price;
+    if (date) b.appointmentDate = date;
+    if (time) b.startTime = time;
+    b.paymentMethod = payMethod;
+  }
 
   try {
     await API.put(`/admin/bookings/${bookingId}/status`, {
       bookingStatus: status,
       paymentStatus: payment
     });
-    showToast('Booking updated successfully.');
   } catch (err) {
-    const b = allAdminBookings.find(item => item.id === bookingId);
-    if (b) {
-      b.bookingStatus = status;
-      b.paymentStatus = payment;
-    }
-    showToast('Booking status updated.');
+    // offline/modeled fallback handles it
   }
+
+  showToast(`Booking #${b ? b.bookingReference : bookingId} updated successfully.`);
   closeAdminModal();
   renderAdminBookings();
+  renderProfitAnalytics();
 }
 
 // 2. Centered Service Tariff Modal

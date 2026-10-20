@@ -155,9 +155,9 @@
 
       <!-- Sidebar Quick Actions Bottom Card -->
       <div class="sidebar-actions-card">
-        <button type="button" class="sidebar-action-btn primary" onclick="openWalkinCustomerModal()" title="Add customer who walked directly into the shop">
+        <button type="button" class="sidebar-action-btn primary" onclick="openOfflineCustomerModal()" title="Add customer who entered directly into the shop">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          <span>+ Add Walk-In</span>
+          <span>New Customer (Offline)</span>
         </button>
 
         <button type="button" id="adminRefreshBtn" class="sidebar-action-btn secondary" onclick="loadDashboardData()" title="Re-sync data from server">
@@ -172,79 +172,92 @@
     <main class="admin-content-pane">
 
       <!-- ====================================================================
-           SECTION 1: ULTRA-SIMPLE PROFIT & REVENUE STRUCTURE
+           SECTION 1: SALON PROFIT & REVENUE EXECUTIVE COCKPIT
            ==================================================================== -->
       <div id="viewProfit" class="admin-section-pane active">
         
         <!-- Header Banner -->
         <div class="pane-header-card">
           <div class="pane-header-info">
-            <span class="pane-breadcrumb">Operations / Financial Accounting</span>
+            <span class="pane-breadcrumb">Operations / Financial Accounting &amp; Ledger</span>
             <h1 class="pane-title">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-              Profit &amp; Revenue Overview
+              Profit &amp; Revenue Analytics
             </h1>
             <p class="pane-subtitle">
-              Simple money breakdown: see exactly what clients paid, what was spent on barbers and supplies, and what you take home.
+              Professional salon financial accounting: track clean take-home profits, master barber payout commissions, supplies costs, and period performance benchmarks.
             </p>
           </div>
 
           <div class="pane-header-actions">
             <button type="button" class="btn btn-secondary btn-sm" onclick="openProfitDeepModal('monthly')">
-              <span>Full Accounting Ledger</span>
-              <span>&rarr;</span>
+              <span>Full Accounting Ledger &rarr;</span>
             </button>
           </div>
         </div>
 
-        <!-- Profit Summary Shell -->
-        <div class="profit-summary-shell">
+        <!-- Profit Cockpit Shell -->
+        <div class="profit-cockpit-shell">
           
-          <!-- Horizon Switcher Tabs -->
+          <!-- Period Horizon Switcher Tabs -->
           <div class="profit-horizon-rail" role="tablist">
             <button type="button" class="horizon-tab-btn active" data-period="weekly" onclick="setProfitPeriod('weekly')">
-              <span>📅 This Week's Profit</span>
+              <span>📅 This Week (7 Days)</span>
             </button>
             <button type="button" class="horizon-tab-btn" data-period="monthly" onclick="setProfitPeriod('monthly')">
-              <span>🗓️ This Month's Profit</span>
+              <span>🗓️ This Month (30 Days)</span>
             </button>
             <button type="button" class="horizon-tab-btn" data-period="yearly" onclick="setProfitPeriod('yearly')">
-              <span>🏛️ Full Year (2026) Profit</span>
+              <span>🏛️ Full Year (2026 Run-Rate)</span>
             </button>
             <button type="button" class="horizon-tab-btn" data-period="comparison" onclick="setProfitPeriod('comparison')">
               <span>📊 Compare All Periods Side-by-Side</span>
             </button>
           </div>
 
-          <!-- VISUAL EQUATION BAR (Money In - Money Out = Clean Take Home) -->
-          <div id="profitEquationContainer" class="profit-equation-banner">
+          <!-- 3 DOMINANT FINANCIAL HERO CARDS (Proper Template) -->
+          <div id="profitHeroContainer" class="profit-hero-grid">
             <!-- Rendered dynamically by admin-website.js -->
           </div>
 
-          <!-- Plain-English Salon Math Rule Banner -->
-          <div class="profit-plain-rule-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-            <div>
-              <strong>Simple Salon Formula:</strong> Out of every <strong>₹100</strong> a customer pays at StyleCut, you keep <strong>₹65 pure profit</strong> after paying your master barbers (₹25) and premium grooming supplies/shampoos (₹10).
+          <!-- FINANCIAL SPLIT GAUGE (Waterfall Meter) -->
+          <div id="profitWaterfallContainer" class="profit-waterfall-card">
+            <!-- Rendered dynamically by admin-website.js -->
+          </div>
+
+          <!-- BREAKDOWN PANES -->
+          <!-- 1. Weekly Performance Track -->
+          <div id="paneWeekly" class="breakdown-pane active">
+            <div id="weeklyBreakdownContent">
+              <!-- Rendered dynamically by admin-website.js -->
             </div>
           </div>
 
-          <!-- 3 Plain-English Profit Horizon KPI Cards -->
-          <div id="profitKpiContainer" class="profit-kpi-grid">
-            <!-- Rendered dynamically by admin-website.js -->
+          <!-- 2. Monthly Performance Track -->
+          <div id="paneMonthly" class="breakdown-pane">
+            <div id="monthlyBreakdownContent">
+              <!-- Rendered dynamically by admin-website.js -->
+            </div>
           </div>
 
-          <!-- VIEW 1: All Comparison Matrix -->
+          <!-- 3. Yearly Performance Track -->
+          <div id="paneYearly" class="breakdown-pane">
+            <div id="yearlyBreakdownContent">
+              <!-- Rendered dynamically by admin-website.js -->
+            </div>
+          </div>
+
+          <!-- 4. Comparison Matrix -->
           <div id="paneComparison" class="breakdown-pane">
             <div class="comparison-table-wrap">
               <table class="comparison-table">
                 <thead>
                   <tr>
-                    <th style="width:30%;">Simple Financial Metric</th>
-                    <th style="width:17%;">This Week (7 Days)</th>
-                    <th style="width:17%;">This Month (30 Days)</th>
-                    <th style="width:18%;">Full Year (2026 Run-Rate)</th>
-                    <th style="width:18%;">Performance Benchmark</th>
+                    <th style="width:28%;">Executive Financial Metric</th>
+                    <th style="width:18%;">This Week (7 Days)</th>
+                    <th style="width:18%;">This Month (30 Days)</th>
+                    <th style="width:18%;">Full Year (2026 Pace)</th>
+                    <th style="width:18%;">Benchmark Standard</th>
                   </tr>
                 </thead>
                 <tbody id="comparisonTableBody">
@@ -252,60 +265,44 @@
                 </tbody>
               </table>
             </div>
-
-            <!-- Comparative Visual Proportion Bars -->
-            <div id="profitComparisonBars" class="profit-bar-comparison">
-              <!-- Rendered dynamically by admin-website.js -->
-            </div>
           </div>
 
-          <!-- VIEW 2: Weekly Profit (Separately) -->
-          <div id="paneWeekly" class="breakdown-pane active">
-            <div id="weeklyBreakdownContent">
-              <!-- Rendered dynamically by admin-website.js -->
-            </div>
-          </div>
-
-          <!-- VIEW 3: Monthly Profit (Separately) -->
-          <div id="paneMonthly" class="breakdown-pane">
-            <div id="monthlyBreakdownContent">
-              <!-- Rendered dynamically by admin-website.js -->
-            </div>
-          </div>
-
-          <!-- VIEW 4: Yearly Profit (Separately) -->
-          <div id="paneYearly" class="breakdown-pane">
-            <div id="yearlyBreakdownContent">
-              <!-- Rendered dynamically by admin-website.js -->
-            </div>
+          <!-- INTERACTIVE SALON PROFIT ESTIMATOR -->
+          <div id="profitSimulatorContainer" class="profit-calc-card">
+            <!-- Rendered dynamically by admin-website.js -->
           </div>
 
         </div>
       </div>
 
       <!-- ====================================================================
-           SECTION 2: APPOINTMENTS - BOX CARDS VIEW & LIST TABLE VIEW
+           SECTION 2: APPOINTMENTS - INTERACTIVE EASY-MANAGEMENT TABLE VIEW
            ==================================================================== -->
       <div id="viewBookings" class="admin-section-pane">
         
         <div class="pane-header-card">
           <div class="pane-header-info">
-            <span class="pane-breadcrumb">Operations / Client Schedules</span>
+            <span class="pane-breadcrumb">Operations / Salon Schedule &amp; Reception Desk</span>
             <h1 class="pane-title">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
               Appointments &amp; Schedules
             </h1>
             <p class="pane-subtitle">
-              Client appointments in modern box card format with customer haircut notes and instant walk-in registration.
+              Interactive salon reception table: change client statuses directly inline, toggle payments, read haircut styling notes, and send instant WhatsApp confirmations.
             </p>
           </div>
 
           <div class="pane-header-actions">
-            <button type="button" class="btn btn-primary" onclick="openWalkinCustomerModal()">
+            <button type="button" class="btn btn-primary" onclick="openOfflineCustomerModal()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              <span>+ Add Walk-in Customer</span>
+              <span>New Customer (Offline)</span>
             </button>
           </div>
+        </div>
+
+        <!-- Salon Table Management Summary Ribbon (Live Counters) -->
+        <div id="bookingsSummaryBar" class="mgmt-summary-strip">
+          <!-- Rendered dynamically by admin-website.js -->
         </div>
 
         <!-- Bookings Toolbar: Search, Status Filters & View Mode Switcher -->
@@ -313,52 +310,47 @@
           <div class="bookings-filter-tabs">
             <button type="button" class="booking-filter-btn active" data-status="ALL" onclick="filterBookingsByStatus('ALL')">All Clients</button>
             <button type="button" class="booking-filter-btn" data-status="TODAY" onclick="filterBookingsByStatus('TODAY')">Today's Schedule</button>
+            <button type="button" class="booking-filter-btn" data-status="IN_CHAIR" onclick="filterBookingsByStatus('IN_CHAIR')">✂️ In Chair</button>
             <button type="button" class="booking-filter-btn" data-status="CONFIRMED" onclick="filterBookingsByStatus('CONFIRMED')">Confirmed</button>
             <button type="button" class="booking-filter-btn" data-status="PENDING" onclick="filterBookingsByStatus('PENDING')">Awaiting Payment</button>
             <button type="button" class="booking-filter-btn" data-status="COMPLETED" onclick="filterBookingsByStatus('COMPLETED')">Completed</button>
+            <button type="button" class="booking-filter-btn" data-status="WALKIN" onclick="filterBookingsByStatus('WALKIN')">⚡ Offline Clients</button>
           </div>
 
-          <div style="display:flex; align-items:center; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
             <!-- Live Search -->
-            <div class="admin-search-box" style="min-width:240px;">
+            <div class="admin-search-box" style="min-width:260px;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" placeholder="Search client, ref, barber, notes..." oninput="filterAdminBookings(this.value)" aria-label="Search appointments">
+              <input type="text" placeholder="Search client, phone, stylist, haircut note..." oninput="filterAdminBookings(this.value)" aria-label="Search appointments">
             </div>
 
-            <!-- View Switcher (Box Cards vs Table List) -->
+            <!-- View Switcher (Table is Default Primary, Box Cards Alternative) -->
             <div class="bookings-view-switch" role="group" aria-label="View Mode">
-              <button type="button" id="btnViewBoxes" class="view-switch-btn active" onclick="switchBookingViewMode('boxes')" title="Card Box View">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                <span>Boxes</span>
-              </button>
-              <button type="button" id="btnViewTable" class="view-switch-btn" onclick="switchBookingViewMode('table')" title="List Table View">
+              <button type="button" id="btnViewTable" class="view-switch-btn active" onclick="switchBookingViewMode('table')" title="Interactive Management Table">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                 <span>Table</span>
               </button>
+              <button type="button" id="btnViewBoxes" class="view-switch-btn" onclick="switchBookingViewMode('boxes')" title="Card Box View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Boxes</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- 1. APPOINTMENTS BOX CARDS VIEW (Default) -->
-        <div id="adminBookingsBoxGrid" class="appointment-box-grid">
-          <!-- Rendered dynamically by admin-website.js -->
-        </div>
-
-        <!-- 2. APPOINTMENTS LIST TABLE VIEW (Alternative) -->
-        <div id="adminBookingsTableWrap" class="admin-data-card" style="display:none; margin-top:16px;">
-          <div class="admin-table-container">
-            <table class="admin-website-table">
+        <!-- 1. APPOINTMENTS INTERACTIVE MANAGEMENT TABLE (Default Primary View) -->
+        <div id="adminBookingsTableWrap" class="mgmt-table-card">
+          <div class="mgmt-table-responsive">
+            <table class="mgmt-table">
               <thead>
                 <tr>
-                  <th>Booking Ref</th>
-                  <th>Client Name &amp; Phone</th>
-                  <th>Service Booked</th>
-                  <th>Assigned Stylist</th>
-                  <th>Schedule</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                  <th>Payment</th>
-                  <th>Actions</th>
+                  <th style="min-width: 250px;">Client &amp; Haircut Styling Preference</th>
+                  <th style="min-width: 140px;">Master Stylist</th>
+                  <th style="min-width: 130px;">Date &amp; Time</th>
+                  <th style="min-width: 140px;">Service &amp; Fare</th>
+                  <th style="min-width: 160px;">Stage (Inline Select)</th>
+                  <th style="min-width: 130px;">Payment (1-Click)</th>
+                  <th style="min-width: 170px; text-align:right;">Fast Salon Actions</th>
                 </tr>
               </thead>
               <tbody id="adminBookingsTableBody">
@@ -366,6 +358,11 @@
               </tbody>
             </table>
           </div>
+        </div>
+
+        <!-- 2. APPOINTMENTS BOX CARDS VIEW (Alternative View) -->
+        <div id="adminBookingsBoxGrid" class="appointment-box-grid" style="display:none; margin-top:16px;">
+          <!-- Rendered dynamically by admin-website.js -->
         </div>
 
       </div>
