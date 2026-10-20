@@ -1,13 +1,13 @@
 /* ==========================================================================
-   STYLECUT BY SCISSORS - SALON ADMINISTRATION & PROFIT INTELLIGENCE
+   STYLECUT BY SCISSORS - EXECUTIVE SALON ADMINISTRATION
+   - Left Sidebar Navigation with Right-Pane Content Workspace
    - Strictly matches the website's pure monochrome luxury editorial look
-   - Background: Pure White (#FFFFFF) & Soft Secondary (#F8F9FA)
-   - Sharp #000000 borders & brutalist drop-shadows (8px 8px 0 #000)
+   - Background: Pure White (#FFFFFF) & Soft Neutral (#F8F9FA)
+   - Sharp #000000 borders & brutalist drop-shadows (6px 6px 0 #000)
    - Comprehensive Weekly, Monthly & Yearly Profit Analytics & Comparison
-   - Universal Perfectly Centered Modal Popups (Matching Website)
+   - Universal Centered Modal Popups (Matching Website)
    ========================================================================== */
 
-/* Page Background & Container */
 body.admin-website-body {
   background-color: #F8F9FA;
   color: #000000;
@@ -16,87 +16,91 @@ body.admin-website-body {
   flex-direction: column;
 }
 
-.admin-page-container {
-  max-width: 1320px;
+/* ==========================================================================
+   SIDEBAR + RIGHT CONTENT WORKSPACE LAYOUT
+   ========================================================================== */
+
+.admin-workspace-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  max-width: 1440px;
   width: 100%;
   margin: 0 auto;
-  padding: 36px 20px 80px;
+  padding: 24px 20px 80px;
+  box-sizing: border-box;
 }
 
-/* Page Top Header Banner */
-.admin-website-banner {
+/* LEFT SIDEBAR NAVIGATION */
+.admin-sidebar {
+  width: 290px;
+  min-width: 290px;
+  position: sticky;
+  top: 86px;
   background: #FFFFFF;
   border: 2px solid #000000;
   box-shadow: 6px 6px 0px #000000;
   border-radius: 4px;
-  padding: 28px 32px;
-  margin-bottom: 28px;
+  padding: 20px 16px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100vh - 105px);
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
-.admin-banner-tag {
+/* Sidebar Header & Studio Health */
+.sidebar-top-card {
+  padding-bottom: 14px;
+  border-bottom: 2px solid #000000;
+}
+
+.sidebar-brand-tag {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   background: #000000;
   color: #FFFFFF;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 2px;
   margin-bottom: 8px;
 }
 
-.admin-banner-title {
-  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+.sidebar-title {
+  font-size: 1.15rem;
   font-weight: 900;
-  letter-spacing: -0.03em;
-  color: #000000;
-  margin: 0 0 6px 0;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
+  color: #000000;
+  margin: 0 0 8px 0;
+  line-height: 1.15;
 }
 
-.admin-banner-subtitle {
-  font-size: 0.95rem;
-  color: #555555;
-  margin: 0;
-  max-width: 680px;
-}
-
-.admin-banner-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* Live Status Badge */
-.admin-live-badge {
+.sidebar-live-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid #000000;
-  background: #FFFFFF;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  background: #ECFDF5;
+  border: 1px solid #10B981;
+  color: #065F46;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   border-radius: 2px;
 }
 
-.admin-live-dot {
-  width: 8px;
-  height: 8px;
+.sidebar-live-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #10B981;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
-  animation: pulseDot 2s infinite;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+  animation: pulseDot 2s infinite ease-in-out;
 }
 
 @keyframes pulseDot {
@@ -104,46 +108,229 @@ body.admin-website-body {
   50% { opacity: 0.4; transform: scale(0.85); }
 }
 
-/* ==========================================================================
-   PROFIT INTELLIGENCE SECTION (Weekly, Monthly, Yearly & Comparisons)
-   ========================================================================== */
-
-.admin-profit-section {
-  background: #FFFFFF;
-  border: 2px solid #000000;
-  box-shadow: 8px 8px 0px #000000;
-  border-radius: 4px;
-  padding: 28px;
-  margin-bottom: 32px;
+/* Sidebar Section Label */
+.sidebar-menu-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #71717A;
+  margin: 6px 0 2px 4px;
 }
 
-.admin-section-header {
+/* Sidebar Nav Buttons */
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-nav-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid #000000;
-  margin-bottom: 24px;
+  width: 100%;
+  padding: 11px 13px;
+  background: #FFFFFF;
+  border: 1.5px solid transparent;
+  border-radius: 3px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #333333;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
 }
 
-.admin-section-title-group h2 {
-  font-size: 1.45rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  margin: 0 0 4px 0;
-  color: #000000;
+.admin-nav-item-left {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.admin-section-title-group p {
-  font-size: 0.88rem;
-  color: #666666;
+.admin-nav-item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.admin-nav-item:hover {
+  background: #F4F4F5;
+  border-color: #000000;
+  color: #000000;
+  transform: translateX(2px);
+}
+
+.admin-nav-item.active {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
+  transform: translateX(3px);
+}
+
+.admin-nav-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #F4F4F5;
+  color: #000000;
+  border: 1px solid #D1D5DB;
+  line-height: 1.2;
+}
+
+.admin-nav-item.active .admin-nav-badge {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+}
+
+/* Sidebar Quick Actions Card */
+.sidebar-actions-card {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 2px dashed #D1D5DB;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-action-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.sidebar-action-btn.primary {
+  background: #000000;
+  color: #FFFFFF;
+  border: 1.5px solid #000000;
+}
+
+.sidebar-action-btn.primary:hover {
+  background: #FFFFFF;
+  color: #000000;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.sidebar-action-btn.secondary {
+  background: #FFFFFF;
+  color: #000000;
+  border: 1.5px solid #000000;
+}
+
+.sidebar-action-btn.secondary:hover {
+  background: #F4F4F5;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+/* ==========================================================================
+   RIGHT MAIN CONTENT WORKSPACE PANE
+   ========================================================================== */
+
+.admin-content-pane {
+  flex: 1;
+  min-width: 0; /* Prevents overflow inside flex child */
+}
+
+.admin-section-pane {
+  display: none;
+  animation: paneFadeIn 0.22s ease-out;
+}
+
+.admin-section-pane.active {
+  display: block;
+}
+
+@keyframes paneFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Right Section Header Banner */
+.pane-header-card {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 6px 6px 0px #000000;
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pane-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.pane-breadcrumb {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #71717A;
+  margin-bottom: 4px;
+}
+
+.pane-title {
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pane-subtitle {
+  font-size: 0.92rem;
+  color: #555555;
   margin: 0;
+  max-width: 680px;
+}
+
+/* ==========================================================================
+   PROFIT INTELLIGENCE SUITE (Weekly, Monthly, Yearly & Comparisons)
+   ========================================================================== */
+
+.admin-profit-card {
+  background: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: 8px 8px 0px #000000;
+  border-radius: 4px;
+  padding: 26px;
+  margin-bottom: 28px;
 }
 
 /* Profit Top KPI Cards Grid */
@@ -183,19 +370,15 @@ body.admin-website-body {
   color: #FFFFFF;
 }
 
-.profit-kpi-card.highlight .profit-kpi-border {
-  border-color: #333333;
-}
-
 .profit-kpi-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .profit-kpi-label {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -249,11 +432,11 @@ body.admin-website-body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px;
+  padding: 5px;
   background: #F4F4F5;
   border: 2px solid #000000;
   border-radius: 4px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   overflow-x: auto;
 }
 
@@ -262,7 +445,7 @@ body.admin-website-body {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -273,6 +456,7 @@ body.admin-website-body {
   border-radius: 2px;
   transition: all 0.15s ease;
   white-space: nowrap;
+  font-family: inherit;
 }
 
 .profit-nav-btn:hover {
@@ -293,7 +477,7 @@ body.admin-website-body {
   border: 2px solid #000000;
   border-radius: 4px;
   background: #FFFFFF;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .comparison-table {
@@ -310,7 +494,7 @@ body.admin-website-body {
   padding: 14px 18px;
   font-weight: 800;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   letter-spacing: 0.06em;
   color: #000000;
 }
@@ -345,7 +529,7 @@ body.admin-website-body {
 
 .comparison-table tr.highlight-row td.profit-accent {
   color: #059669;
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 900;
 }
 
@@ -415,10 +599,10 @@ body.admin-website-body {
   background: #9CA3AF;
 }
 
-/* Separate Breakdown Grids (Weekly, Monthly, Yearly) */
+/* Separate Breakdown Panes */
 .breakdown-pane {
   display: none;
-  animation: fadeIn 0.25s ease;
+  animation: fadeIn 0.22s ease;
 }
 
 .breakdown-pane.active {
@@ -432,7 +616,7 @@ body.admin-website-body {
 
 .breakdown-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -468,62 +652,16 @@ body.admin-website-body {
 }
 
 /* ==========================================================================
-   MAIN ADMIN TABS (Bookings, Services, Catalog, Barbers, Payments, WhatsApp)
+   DATA CARD & TABLES STYLING
    ========================================================================== */
 
-.admin-main-nav-rail {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px;
-  background: #FFFFFF;
-  border: 2px solid #000000;
-  border-radius: 4px;
-  box-shadow: 4px 4px 0px #000000;
-  margin-bottom: 24px;
-  overflow-x: auto;
-}
-
-.admin-tab-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 2px;
-  font-size: 0.86rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #555555;
-  background: transparent;
-  border: 1px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
-  font-family: inherit;
-}
-
-.admin-tab-btn:hover {
-  color: #000000;
-  background: #F4F4F5;
-  border-color: #E5E7EB;
-}
-
-.admin-tab-btn.active {
-  background: #000000 !important;
-  color: #FFFFFF !important;
-  border-color: #000000 !important;
-  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.4);
-}
-
-/* White Card Surface for Data Tables */
 .admin-data-card {
   background: #FFFFFF;
   border: 2px solid #000000;
   box-shadow: 8px 8px 0px #000000;
   border-radius: 4px;
   overflow: hidden;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .admin-data-card-header {
@@ -956,12 +1094,18 @@ body.admin-website-body {
 }
 
 /* Responsive adjustments */
-@media (max-width: 900px) {
-  .admin-website-banner {
+@media (max-width: 992px) {
+  .admin-workspace-layout {
     flex-direction: column;
-    align-items: flex-start;
   }
-  .profit-kpi-grid {
-    grid-template-columns: 1fr;
+  .admin-sidebar {
+    width: 100%;
+    min-width: 100%;
+    position: static;
+    max-height: none;
+  }
+  .sidebar-nav-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 }

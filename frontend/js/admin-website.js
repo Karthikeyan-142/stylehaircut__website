@@ -357,18 +357,42 @@ function switchProfitTab(paneId) {
    ========================================================================== */
 
 function initAdminMainTabs() {
-  const tabs = document.querySelectorAll('.admin-tab-btn');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.admin-tab-section').forEach(sec => sec.style.display = 'none');
+  const navItems = document.querySelectorAll('.admin-nav-item');
+  navItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      navItems.forEach(i => i.classList.remove('active'));
+      document.querySelectorAll('.admin-section-pane').forEach(p => p.classList.remove('active'));
 
-      tab.classList.add('active');
-      const targetId = tab.getAttribute('data-target');
-      const pane = document.getElementById(targetId);
-      if (pane) pane.style.display = 'block';
+      item.classList.add('active');
+      const targetId = item.getAttribute('data-target');
+      const targetPane = document.getElementById(targetId);
+      if (targetPane) {
+        targetPane.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   });
+}
+
+function updateSidebarCounts() {
+  const bCount = document.getElementById('sidebarBookingCount');
+  if (bCount) bCount.textContent = allAdminBookings.length;
+
+  const sCount = document.getElementById('sidebarServiceCount');
+  if (sCount) sCount.textContent = allAdminServices.length;
+
+  const hCount = document.getElementById('sidebarHairstyleCount');
+  if (hCount) hCount.textContent = allAdminHairstyles.length;
+
+  const barbCount = document.getElementById('sidebarBarberCount');
+  if (barbCount) barbCount.textContent = allAdminBarbers.length;
+
+  const pCount = document.getElementById('sidebarPaymentCount');
+  if (pCount) pCount.textContent = allAdminPayments.length;
+
+  const nCount = document.getElementById('sidebarNotificationCount');
+  if (nCount) nCount.textContent = allAdminNotifications.length;
 }
 
 /* ==========================================================================
@@ -388,6 +412,8 @@ async function loadDashboardData() {
     fetchPayments(),
     fetchNotifications()
   ]);
+
+  updateSidebarCounts();
 
   if (refreshBtn) {
     setTimeout(() => refreshBtn.classList.remove('spinning'), 400);
