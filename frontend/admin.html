@@ -3,194 +3,327 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | StyleCut by Scissors</title>
+  <title>Salon Administration &amp; Operations | StyleCut Atelier</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/account-dropdown.css">
+  <link rel="stylesheet" href="css/admin-template.css">
 </head>
-<body>
+<body class="admin-body">
 
-  <!-- Header -->
-  <header class="header">
-    <div class="container header-container">
-      <a href="index.html" class="brand-logo">
-        <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
-        <div class="brand-text">
-          <span class="brand-name">StyleCut</span>
-          <span class="brand-sub">Admin Console</span>
+  <!-- Executive Atelier Header Bar -->
+  <header class="admin-navbar">
+    <div class="admin-navbar-inner">
+      <a href="admin.html" class="admin-brand" aria-label="StyleCut Admin Console">
+        <div class="admin-brand-icon-wrap">
+          <img src="assets/icons/scissors.svg" alt="StyleCut Shears">
+        </div>
+        <div class="admin-brand-text">
+          <span class="admin-brand-title">StyleCut Atelier</span>
+          <span class="admin-brand-subtitle">Executive Operations Console</span>
         </div>
       </a>
 
-      <div class="nav-actions">
-        <a href="index.html" class="btn btn-outline btn-sm">Public Site</a>
-        <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Logout</button>
+      <div class="admin-nav-actions">
+        <!-- Live Engine Status -->
+        <span class="admin-status-pill">
+          <span class="admin-status-dot"></span>
+          <span>Live Studio &bull; Spring Boot 8085</span>
+        </span>
+
+        <!-- Sync / Refresh -->
+        <button type="button" id="adminRefreshBtn" class="admin-btn admin-btn-secondary" onclick="loadDashboardData()" title="Synchronize database records">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Sync Data</span>
+        </button>
+
+        <!-- Public Website Link -->
+        <a href="index.html" class="admin-btn admin-btn-secondary" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Public Website</span>
+        </a>
+
+        <!-- Account Logo & Dropdown (rendered by app.js) -->
+        <div class="nav-auth-state"></div>
       </div>
     </div>
   </header>
 
-  <main class="section" style="padding-top:24px;">
-    <div class="container">
-      <!-- Admin Header -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-        <div>
-          <h2>Salon Administration &amp; Operations</h2>
-          <p style="font-size:0.9rem;">Real-time booking oversight, payment reconciliation, catalog, and WhatsApp logs.</p>
+  <!-- Main Executive Command Center -->
+  <main class="admin-main-wrap">
+    
+    <!-- Hero Banner (Salon Administration & Operations) -->
+    <div class="admin-hero-banner">
+      <div>
+        <h1 class="admin-hero-title">Salon Administration &amp; Operations</h1>
+        <p class="admin-hero-subtitle">Real-time booking oversight, payment reconciliation, catalog, and WhatsApp logs.</p>
+      </div>
+
+      <div class="admin-hero-actions">
+        <a href="booking.html" class="admin-btn admin-btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Reservation</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Live KPI Statistics Grid -->
+    <div id="adminStatsGrid" class="admin-stats-grid">
+      <!-- Populated dynamically by admin.js -->
+    </div>
+
+    <!-- Segmented Command Tab Rail -->
+    <div class="admin-nav-rail" role="tablist">
+      <button type="button" class="admin-tab-btn active" data-target="tabBookings" role="tab" aria-selected="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>Appointments</span>
+      </button>
+
+      <button type="button" class="admin-tab-btn" data-target="tabServices" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+        <span>Services &amp; Pricing</span>
+      </button>
+
+      <button type="button" class="admin-tab-btn" data-target="tabHairstyles" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>Hairstyles Catalog</span>
+      </button>
+
+      <button type="button" class="admin-tab-btn" data-target="tabBarbers" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span>Barbers &amp; Rosters</span>
+      </button>
+
+      <button type="button" class="admin-tab-btn" data-target="tabPayments" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+        <span>Payments &amp; Refunds</span>
+      </button>
+
+      <button type="button" class="admin-tab-btn" data-target="tabNotifications" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        <span>WhatsApp Logs</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: Appointments / Bookings Management -->
+    <section id="tabBookings" class="admin-tab-pane" role="tabpanel">
+      <div class="admin-card-surface">
+        <div class="admin-card-header">
+          <div class="admin-card-title-group">
+            <h3>Client Appointments &amp; Schedules</h3>
+            <p>Real-time booking confirmations, stylist assignments, and status transitions.</p>
+          </div>
+
+          <div class="admin-search-wrapper">
+            <svg class="admin-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" class="admin-search-input" placeholder="Filter bookings by ref, client, barber..." oninput="filterAdminBookings(this.value)" aria-label="Search Bookings">
+          </div>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="loadDashboardData()">↻ Refresh Data</button>
-      </div>
 
-      <!-- KPI Statistics Grid -->
-      <div id="adminStatsGrid" class="admin-stats-grid">
-        <!-- Rendered dynamically by admin.js -->
-      </div>
-
-      <!-- Navigation Tabs -->
-      <div class="wizard-steps" style="margin-bottom:20px;">
-        <button class="admin-tab-btn filter-btn active" data-target="tabBookings">Appointments</button>
-        <button class="admin-tab-btn filter-btn" data-target="tabServices">Services &amp; Pricing</button>
-        <button class="admin-tab-btn filter-btn" data-target="tabHairstyles">Hairstyles Catalog</button>
-        <button class="admin-tab-btn filter-btn" data-target="tabBarbers">Barbers &amp; Schedules</button>
-        <button class="admin-tab-btn filter-btn" data-target="tabPayments">Payments &amp; Refunds</button>
-        <button class="admin-tab-btn filter-btn" data-target="tabNotifications">WhatsApp Logs</button>
-      </div>
-
-      <!-- Tab 1: Bookings Management -->
-      <div id="tabBookings" class="admin-tab-pane">
-        <div class="data-table-wrap">
-          <table class="data-table">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
             <thead>
               <tr>
                 <th>Booking Ref</th>
-                <th>Customer</th>
+                <th>Client</th>
                 <th>Service</th>
-                <th>Barber</th>
+                <th>Stylist</th>
                 <th>Date &amp; Time</th>
                 <th>Amount</th>
                 <th>Status</th>
                 <th>Payment</th>
-                <th>Actions</th>
+                <th>Manage</th>
               </tr>
             </thead>
             <tbody id="adminBookingsTableBody">
-              <!-- Rendered dynamically -->
+              <!-- Rendered dynamically by admin.js -->
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- Tab 2: Services Management -->
-      <div id="tabServices" class="admin-tab-pane" style="display:none;">
-        <div class="data-table-wrap">
-          <table class="data-table">
+    <!-- TAB 2: Services & Pricing Management -->
+    <section id="tabServices" class="admin-tab-pane" style="display:none;" role="tabpanel">
+      <div class="admin-card-surface">
+        <div class="admin-card-header">
+          <div class="admin-card-title-group">
+            <h3>Salon Services &amp; Tariff Management</h3>
+            <p>Adjust salon service rates, appointment duration allowances, and catalog visibility.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
             <thead>
               <tr>
                 <th>Service Name</th>
                 <th>Current Price</th>
-                <th>Duration</th>
-                <th>Catalog Status</th>
-                <th>Manage</th>
+                <th>Allocated Duration</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="adminServicesTableBody">
-              <!-- Rendered dynamically -->
+              <!-- Rendered dynamically by admin.js -->
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- Tab 3: Hairstyles Management -->
-      <div id="tabHairstyles" class="admin-tab-pane" style="display:none;">
-        <div class="data-table-wrap">
-          <table class="data-table">
+    <!-- TAB 3: Hairstyles Signature Catalog -->
+    <section id="tabHairstyles" class="admin-tab-pane" style="display:none;" role="tabpanel">
+      <div class="admin-card-surface">
+        <div class="admin-card-header">
+          <div class="admin-card-title-group">
+            <h3>Signature Hairstyles Catalog</h3>
+            <p>Manage style showcases, haircut categories, and client selection availability.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
             <thead>
               <tr>
                 <th>Hairstyle Name</th>
                 <th>Category</th>
-                <th>Status</th>
-                <th>Manage</th>
+                <th>Catalog Availability</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="adminHairstylesTableBody">
-              <!-- Rendered dynamically -->
+              <!-- Rendered dynamically by admin.js -->
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- Tab 4: Barbers Management -->
-      <div id="tabBarbers" class="admin-tab-pane" style="display:none;">
-        <div class="data-table-wrap">
-          <table class="data-table">
+    <!-- TAB 4: Master Barbers & Rosters -->
+    <section id="tabBarbers" class="admin-tab-pane" style="display:none;" role="tabpanel">
+      <div class="admin-card-surface">
+        <div class="admin-card-header">
+          <div class="admin-card-title-group">
+            <h3>Master Stylists &amp; Daily Rosters</h3>
+            <p>Review barber experience credentials, active duty statuses, and daily shift windows.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
             <thead>
               <tr>
                 <th>Barber Name</th>
-                <th>Experience</th>
-                <th>Working Hours</th>
-                <th>Status</th>
-                <th>Manage</th>
+                <th>Experience Level</th>
+                <th>Daily Working Hours</th>
+                <th>Duty Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="adminBarbersTableBody">
-              <!-- Rendered dynamically -->
+              <!-- Rendered dynamically by admin.js -->
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- Tab 5: Payments & Refunds -->
-      <div id="tabPayments" class="admin-tab-pane" style="display:none;">
-        <div class="data-table-wrap">
-          <table class="data-table">
+    <!-- TAB 5: Payment Reconciliation & Refunds -->
+    <section id="tabPayments" class="admin-tab-pane" style="display:none;" role="tabpanel">
+      <div class="admin-card-surface">
+        <div class="admin-card-header">
+          <div class="admin-card-title-group">
+            <h3>Razorpay Payment Reconciliation</h3>
+            <p>Cryptographic signature audit trails, settlement verifications, and instant reversal handling.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
             <thead>
               <tr>
                 <th>Booking Ref</th>
-                <th>Razorpay Payment ID</th>
-                <th>Amount</th>
+                <th>Gateway Payment ID</th>
+                <th>Settled Amount</th>
                 <th>Payment Status</th>
-                <th>Signature Verified</th>
-                <th>Refund Action</th>
+                <th>Signature Check</th>
+                <th>Reversal Action</th>
               </tr>
             </thead>
             <tbody id="adminPaymentsTableBody">
-              <!-- Rendered dynamically -->
+              <!-- Rendered dynamically by admin.js -->
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-      <!-- Tab 6: WhatsApp Notification Logs -->
-      <div id="tabNotifications" class="admin-tab-pane" style="display:none;">
-        <div class="data-table-wrap">
-          <table class="data-table">
+    <!-- TAB 6: WhatsApp Cloud API Delivery Logs -->
+    <section id="tabNotifications" class="admin-tab-pane" style="display:none;" role="tabpanel">
+      <div class="admin-card-surface">
+        <div class="admin-card-header">
+          <div class="admin-card-title-group">
+            <h3>WhatsApp Cloud API Outbound Logs</h3>
+            <p>Real-time delivery verification for customer appointment confirmations &amp; salon owner alerts.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
             <thead>
               <tr>
-                <th>Event Type</th>
+                <th>Dispatch Event</th>
                 <th>Booking Ref</th>
-                <th>Recipient Phone</th>
-                <th>Delivery Status</th>
-                <th>Provider Msg ID</th>
+                <th>Recipient Number</th>
+                <th>Gateway Status</th>
+                <th>Provider Message ID</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody id="adminNotificationsTableBody">
-              <!-- Rendered dynamically -->
+              <!-- Rendered dynamically by admin.js -->
             </tbody>
           </table>
         </div>
       </div>
+    </section>
 
-    </div>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <div>&copy; 2026 StyleCut by Scissors - Internal Administration Console</div>
+  <!-- Clean Console Footer -->
+  <footer class="footer" style="background:#09090C; border-top:1px solid #1F1F24;">
+    <div class="container" style="max-width:1400px;">
+      <div class="footer-bottom" style="color:#71717A;">
+        <div>&copy; 2026 StyleCut by Scissors &bull; Internal Administration &amp; Operations Studio</div>
+        <div class="footer-legal-links">
+          <a href="index.html" style="color:#A1A1AA;">Public Home</a>
+          <span>&bull;</span>
+          <a href="hairstyles.html" style="color:#A1A1AA;">Hairstyles</a>
+          <span>&bull;</span>
+          <a href="booking.html" style="color:#A1A1AA;">Booking Portal</a>
+        </div>
       </div>
     </div>
   </footer>
 
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/admin.js"></script>
