@@ -3,7 +3,7 @@
  * Handles base URLs, JWT authorization headers, JSON parsing, error normalization
  */
 
-const API_BASE_URL = window.location.origin.includes(':5500') || window.location.origin.includes(':3000') || window.location.protocol === 'file:'
+const API_BASE_URL = (window.location.protocol === 'file:' || window.location.port !== '8085')
   ? 'http://localhost:8085/api'
   : '/api';
 
