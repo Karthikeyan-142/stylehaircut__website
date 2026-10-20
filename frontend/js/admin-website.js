@@ -776,7 +776,7 @@ function openBookingModal(bookingId) {
     </div>
 
     <div class="admin-modal-body">
-      <div style="background:#F9FAFB; border:2px solid #000; padding:16px; border-radius:2px; margin-bottom:18px;">
+      <div style="background:var(--adm-surface-subtle); border:1px solid var(--adm-border); padding:18px; border-radius:var(--adm-radius-md); margin-bottom:18px;">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.9rem;">
           <div><strong>Client Name:</strong> ${escapeHtml(b.customerName || 'N/A')}</div>
           <div><strong>Phone Number:</strong> ${escapeHtml(b.customerPhone || 'N/A')}</div>
@@ -1081,7 +1081,7 @@ function openWhatsAppModal(notificationId) {
         Need to reschedule? Reply directly to this WhatsApp message!
       </div>
 
-      <div style="font-size:0.85rem; color:#555; background:#F9FAFB; border:1px solid #E5E7EB; padding:12px; border-radius:2px;">
+      <div style="font-size:0.85rem; color:var(--adm-text-secondary); background:var(--adm-surface-subtle); border:1px solid var(--adm-border); padding:16px; border-radius:var(--adm-radius-md);">
         <div><strong>Recipient:</strong> ${escapeHtml(n.recipientPhone)}</div>
         <div><strong>Dispatch Event:</strong> ${escapeHtml(n.eventType)}</div>
         <div><strong>Provider Message ID:</strong> <code>${escapeHtml(n.providerMessageId || 'N/A')}</code></div>
@@ -1151,17 +1151,17 @@ function openProfitDeepModal(period) {
           <td style="padding:8px 0;">&bull; Atelier Supplies, Disinfectant &amp; Pomades (10%)</td>
           <td style="text-align:right;">- ₹${suppliesShare.toLocaleString()}</td>
         </tr>
-        <tr style="border-bottom:2px solid #000; background:#F8F9FA;">
+        <tr style="border-bottom:1.5px solid var(--adm-border); background:var(--adm-surface-subtle);">
           <td style="padding:10px 8px;"><strong>TOTAL NET SALON PROFIT (65%)</strong></td>
-          <td style="text-align:right; padding:10px 8px; font-weight:900; font-size:1.2rem; color:#059669;">₹${net.toLocaleString()}</td>
+          <td style="text-align:right; padding:10px 8px; font-weight:800; font-size:1.15rem; color:var(--adm-emerald-text);">₹${net.toLocaleString()}</td>
         </tr>
-        <tr style="border-bottom:1px dashed #E5E7EB; color:#666;">
+        <tr style="border-bottom:1px dashed var(--adm-border); color:var(--adm-text-muted);">
           <td style="padding:8px 0;">Estimated GST &amp; Tax Provision (18%)</td>
           <td style="text-align:right;">- ₹${gstProvision.toLocaleString()}</td>
         </tr>
-        <tr style="background:#000; color:#FFF;">
-          <td style="padding:10px 8px;"><strong>RETAINED CASH SURPLUS</strong></td>
-          <td style="text-align:right; padding:10px 8px; font-weight:900; font-size:1.2rem;">₹${retainedProfit.toLocaleString()}</td>
+        <tr style="background:var(--adm-accent); color:#FFF;">
+          <td style="padding:10px 10px; border-radius:var(--adm-radius-sm) 0 0 var(--adm-radius-sm);"><strong>RETAINED CASH SURPLUS</strong></td>
+          <td style="text-align:right; padding:10px 10px; font-weight:800; font-size:1.15rem; border-radius:0 var(--adm-radius-sm) var(--adm-radius-sm) 0;">₹${retainedProfit.toLocaleString()}</td>
         </tr>
       </table>
 
