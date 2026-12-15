@@ -1,0 +1,5 @@
+com\jobauto\EndToEndJobAutomationIntegrationTest.class
+com\jobauto\SecurityAndEncryptionTest.class
+com\jobauto\ResumePdfParserServiceTest.class
+com\jobauto\EndToEndJobAutomationIntegrationTest$1.class
+com\jobauto\JobFilterAndMatchingServiceTest.class

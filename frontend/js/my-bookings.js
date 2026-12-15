@@ -8,7 +8,11 @@ let myBookings = [];
 document.addEventListener('DOMContentLoaded', () => {
   const user = API.getCurrentUser();
   if (!user) {
-    window.location.href = 'login.html?redirect=my-bookings.html';
+    if (typeof window.navigateSoft === 'function') {
+      window.navigateSoft('login.html?redirect=my-bookings.html');
+    } else {
+      window.location.href = 'login.html?redirect=my-bookings.html';
+    }
     return;
   }
 
@@ -24,9 +28,35 @@ async function loadCustomerBookings() {
   try {
     const data = await API.get('/customer/bookings');
     myBookings = data || [];
-    renderBookingsList();
   } catch (err) {
-    console.warn('Backend unavailable, showing demo bookings');
+    console.warn('Backend unavailable, loading synced local bookings');
+    myBookings = [];
+  }
+
+  // Merge any customer bookings stored locally in browser from booking.html
+  try {
+    const user = API.getCurrentUser();
+    const userEmail = user && user.email ? user.email.toLowerCase() : '';
+    const savedRaw = localStorage.getItem('stylecut_admin_bookings');
+    if (savedRaw) {
+      const savedList = JSON.parse(savedRaw);
+      if (Array.isArray(savedList)) {
+        savedList.forEach(sb => {
+          const sbEmail = (sb.customerEmail || '').toLowerCase();
+          const matchesUser = !sb.isOffline && !sb.isWalkin && (!sbEmail || !userEmail || sbEmail === userEmail);
+          const exists = myBookings.some(b =>
+            (sb.bookingReference && b.bookingReference === sb.bookingReference) ||
+            (sb.id && b.id === sb.id)
+          );
+          if (matchesUser && !exists) {
+            myBookings.unshift(sb);
+          }
+        });
+      }
+    }
+  } catch (e) {}
+
+  if (myBookings.length === 0) {
     myBookings = [
       {
         id: 101,
@@ -45,8 +75,8 @@ async function loadCustomerBookings() {
         transactionReference: 'pay_rzp_demo_8392'
       }
     ];
-    renderBookingsList();
   }
+  renderBookingsList();
 }
 
 function renderBookingsList() {
@@ -69,12 +99,12 @@ function renderBookingsList() {
     const isPaid = b.paymentStatus === 'PAID';
     return `
       <div class="summary-card" style="margin-bottom: 20px;">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom: 12px; border-bottom: 1px solid var(--color-border); padding-bottom: 12px;">
           <div>
             <span style="font-size:0.75rem; color:var(--color-text-muted); font-weight:700;">BOOKING REFERENCE</span>
-            <h3 style="font-size:1.25rem;">#${escapeHtml(b.bookingReference)}</h3>
+            <h3 style="font-size:1.2rem; word-break:break-word;">#${escapeHtml(b.bookingReference)}</h3>
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <span class="badge ${isPaid ? 'badge-confirmed' : 'badge-pending'}">${escapeHtml(b.paymentStatus)}</span>
             <span class="badge ${b.bookingStatus === 'CONFIRMED' ? 'badge-confirmed' : (isCancelled ? 'badge-cancelled' : 'badge-pending')}">${escapeHtml(b.bookingStatus)}</span>
           </div>
@@ -105,6 +135,7 @@ function renderBookingsList() {
 
         <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; border-top:1px dashed var(--color-border); padding-top:12px;">
           <button class="btn btn-outline btn-sm" onclick="openReceiptModal(${b.id})">Receipt / WhatsApp</button>
+          <button class="btn btn-outline btn-sm" onclick="openCustomerFeedbackModal(${b.id})">⭐ Review / Feedback</button>
           ${!isCancelled ? `
             <button class="btn btn-outline btn-sm" onclick="promptReschedule(${b.id})">Reschedule</button>
             <button class="btn btn-secondary btn-sm" onclick="confirmCancelBooking(${b.id})">Cancel Appointment</button>
@@ -197,4 +228,113 @@ Status: ${b.bookingStatus} (${b.paymentStatus})`
 function closeReceiptModal() {
   const modal = document.getElementById('receiptModal');
   if (modal) modal.classList.remove('active');
+}
+
+function openCustomerFeedbackModal(id) {
+  const b = myBookings.find(item => item.id == id);
+  if (!b) return;
+
+  const modal = document.getElementById('customerFeedbackModal');
+  const modalContent = document.getElementById('customerFeedbackModalContent');
+  if (!modal || !modalContent) return;
+
+  modalContent.innerHTML = `
+    <div>
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:4px;">Atelier Haircut Feedback</h3>
+      <p style="font-size:0.85rem; color:var(--color-text-muted); margin-bottom:16px;">
+        Ref: <strong>#${escapeHtml(b.bookingReference)}</strong> &bull; Stylist: <strong>${escapeHtml(b.barberName || 'Master Barber')}</strong>
+      </p>
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:0.8rem; font-weight:700; text-transform:uppercase; margin-bottom:6px;">Your Rating</label>
+        <select id="custFeedbackRating" class="form-input" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid #D4D4D8;">
+          <option value="5" selected>⭐⭐⭐⭐⭐ 5.0 - Master Craftsmanship / Excellent</option>
+          <option value="4">⭐⭐⭐⭐ 4.0 - Very Good</option>
+          <option value="3">⭐⭐⭐ 3.0 - Average (Comfort / AC / Minor delay)</option>
+          <option value="2">⭐⭐ 2.0 - Poor / Asymmetry / Need Correction</option>
+          <option value="1">⭐ 1.0 - Unacceptable</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:0.8rem; font-weight:700; text-transform:uppercase; margin-bottom:6px;">Review Category</label>
+        <select id="custFeedbackCategory" class="form-input" style="width:100%; padding:8px 12px; border-radius:6px; border:1px solid #D4D4D8;">
+          <option value="Master Craftsmanship" selected>Master Craftsmanship &amp; Fade</option>
+          <option value="Styling & Ambience">Styling &amp; Lounge Ambience</option>
+          <option value="Beard Artistry">Beard Artistry</option>
+          <option value="Wait Time Delay">Wait Time Delay</option>
+          <option value="Styling / Cut Asymmetry">Styling / Cut Issue</option>
+          <option value="Salon Facility & Comfort">Salon Comfort / AC</option>
+          <option value="Billing / Payment">Billing / Payment Issue</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <label style="display:block; font-size:0.8rem; font-weight:700; text-transform:uppercase; margin-bottom:6px;">Details &amp; Notes</label>
+        <textarea id="custFeedbackNotes" class="form-input" rows="3" placeholder="Tell our master barbers and atelier owner how your cut was..." style="width:100%; padding:10px 12px; border-radius:6px; border:1px solid #D4D4D8; font-family:inherit; font-size:0.85rem; box-sizing:border-box;"></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeCustomerFeedbackModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="submitCustomerFeedback(${b.id})">Submit Review ✓</button>
+      </div>
+    </div>
+  `;
+
+  modal.style.display = 'flex';
+  modal.classList.add('active');
+}
+
+function closeCustomerFeedbackModal() {
+  const modal = document.getElementById('customerFeedbackModal');
+  if (modal) {
+    modal.style.display = 'none';
+    modal.classList.remove('active');
+  }
+}
+
+function submitCustomerFeedback(bookingId) {
+  const b = myBookings.find(item => item.id == bookingId);
+  if (!b) return;
+
+  const ratingEl = document.getElementById('custFeedbackRating');
+  const catEl = document.getElementById('custFeedbackCategory');
+  const notesEl = document.getElementById('custFeedbackNotes');
+
+  const rating = parseInt(ratingEl ? ratingEl.value : '5') || 5;
+  const category = catEl ? catEl.value : 'General Review';
+  const notes = notesEl ? notesEl.value.trim() : '';
+
+  const user = API.getCurrentUser() || {};
+  const isProblem = rating <= 3;
+
+  const newEntry = {
+    id: Date.now(),
+    customerName: user.name || user.fullName || 'Verified Client',
+    customerPhone: user.phone || '+91 98450 12890',
+    bookingReference: b.bookingReference || `SC-${b.id}`,
+    barberName: b.barberName || 'Master Barber',
+    serviceName: b.serviceName || 'Custom Haircut',
+    rating: rating,
+    category: category,
+    isProblem: isProblem,
+    problemDetails: notes || (isProblem ? `Client reported an issue regarding ${category}.` : `Client rated 5-stars for ${category}.`),
+    status: isProblem ? 'OPEN' : 'RESOLVED',
+    ownerNote: '',
+    date: new Date().toISOString().replace('T', ' ').slice(0, 16)
+  };
+
+  try {
+    let existing = [];
+    const saved = localStorage.getItem('stylecut_admin_feedback');
+    if (saved) existing = JSON.parse(saved);
+    existing.unshift(newEntry);
+    localStorage.setItem('stylecut_admin_feedback', JSON.stringify(existing));
+    localStorage.removeItem('stylecut_feedback_cleared');
+  } catch (e) {
+    console.warn('Error saving feedback to localStorage:', e);
+  }
+
+  closeCustomerFeedbackModal();
+  showToast(isProblem ? '⚠️ Your feedback has been forwarded to the atelier owner for review.' : '⭐ Thank you! Your review has been recorded.');
 }

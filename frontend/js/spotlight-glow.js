@@ -45,29 +45,40 @@
 
     update() {
       const radius = 460; // Spotlight reach radius to illuminate neighboring cards
+      const vh = window.innerHeight || 800;
+
+      // Batch all getBoundingClientRect() reads BEFORE writing CSS variables (no read/write thrashing)
+      const rects = new Array(this.cards.length);
+      for (let i = 0; i < this.cards.length; i++) {
+        rects[i] = this.cards[i].getBoundingClientRect();
+      }
 
       for (let i = 0; i < this.cards.length; i++) {
         const card = this.cards[i];
-        const rect = card.getBoundingClientRect();
+        const rect = rects[i];
 
-        // Check if card is on screen
-        if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        if (rect.bottom < 0 || rect.top > vh) {
+          if (card.classList.contains('is-spotlit')) {
+            card.classList.remove('is-spotlit');
+            card.style.setProperty('--spotlight-opacity', '0');
+            card.style.setProperty('--border-glow-opacity', '0');
+          }
+          continue;
+        }
 
-        // Relative coordinates to card top-left
         const x = this.mouse.x - rect.left;
         const y = this.mouse.y - rect.top;
 
-        // Distance from cursor to card bounding box
         const dx = Math.max(0, -x, x - rect.width);
         const dy = Math.max(0, -y, y - rect.height);
         const distance = Math.hypot(dx, dy);
 
         if (distance < radius) {
           const intensity = Math.pow(1 - (distance / radius), 1.6);
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-          card.style.setProperty('--spotlight-opacity', `${Math.min(1, intensity * 0.95)}`);
-          card.style.setProperty('--border-glow-opacity', `${Math.min(1, intensity * 1.15)}`);
+          card.style.setProperty('--mouse-x', `${x.toFixed(1)}px`);
+          card.style.setProperty('--mouse-y', `${y.toFixed(1)}px`);
+          card.style.setProperty('--spotlight-opacity', `${Math.min(1, intensity * 0.95).toFixed(3)}`);
+          card.style.setProperty('--border-glow-opacity', `${Math.min(1, intensity * 1.15).toFixed(3)}`);
           card.classList.add('is-spotlit');
         } else if (card.classList.contains('is-spotlit')) {
           card.classList.remove('is-spotlit');
@@ -81,20 +92,92 @@
   /* ==========================================================================
      2. STAR BORDER ENGINE
      Twinkling star that travels the exact outline of any button, pill or card,
-     trailing light and stardust.
+     trailing light and stardust. (Zero per-frame layout reads!)
      ========================================================================== */
   class StarBorderEngine {
     constructor() {
       this.buttons = [];
+      this.rafId = null;
+      this.resizeObserver = null;
+      this.io = null;
+      this.scrollPaused = false;
+      this.scrollResumeTimer = null;
+      this.onScrollYieldBound = null;
       this.init();
     }
 
     init() {
+      if (typeof IntersectionObserver === 'function') {
+        this.io = new IntersectionObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const target = entries[i].target;
+            const item = this.buttons.find(b => b.el === target);
+            if (item) item.visible = entries[i].isIntersecting;
+          }
+        }, { rootMargin: '60px 0px' });
+      }
+
+      if (typeof ResizeObserver === 'function') {
+        this.resizeObserver = new ResizeObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const target = entries[i].target;
+            const item = this.buttons.find(b => b.el === target);
+            if (item) this.measureButton(item);
+          }
+        });
+      }
+
+      // Yield 80-node star animation during active page scroll so scrolling stays locked 60/120fps
+      this.onScrollYieldBound = () => {
+        this.scrollPaused = true;
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        clearTimeout(this.scrollResumeTimer);
+        this.scrollResumeTimer = setTimeout(() => {
+          this.scrollPaused = false;
+          if (!this.rafId && this.buttons.length > 0) {
+            this.startLoop();
+          }
+        }, 140);
+      };
+      window.addEventListener('scroll', this.onScrollYieldBound, { passive: true });
+
       const btnElements = document.querySelectorAll('.star-border-btn, .service-btn');
       btnElements.forEach(btn => this.registerButton(btn));
 
       if (this.buttons.length > 0) {
         this.startLoop();
+      }
+    }
+
+    measureButton(item) {
+      const w = item.el.offsetWidth;
+      const h = item.el.offsetHeight;
+      item.w = w;
+      item.h = h;
+      item.r = Math.min(6, Math.min(w, h) / 4);
+      item.perimeter = w > 0 && h > 0 ? 2 * (w - 2 * item.r) + 2 * (h - 2 * item.r) + 2 * Math.PI * item.r : 0;
+    }
+
+    destroy() {
+      if (this.rafId) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      clearTimeout(this.scrollResumeTimer);
+      if (this.onScrollYieldBound) {
+        window.removeEventListener('scroll', this.onScrollYieldBound);
+        this.onScrollYieldBound = null;
+      }
+      if (this.io) {
+        this.io.disconnect();
+        this.io = null;
+      }
+      if (this.resizeObserver) {
+        this.resizeObserver.disconnect();
+        this.resizeObserver = null;
       }
     }
 
@@ -129,13 +212,22 @@
 
       btn.appendChild(track);
 
-      this.buttons.push({
+      const item = {
         el: btn,
         head: starHead,
         dust: dustParticles,
         progress: Math.random() * 500, // Stagger initial start
-        speed: 1.35
-      });
+        speed: 1.35,
+        w: 0,
+        h: 0,
+        r: 4,
+        perimeter: 0,
+        visible: true
+      };
+      this.measureButton(item);
+      if (this.io) this.io.observe(btn);
+      if (this.resizeObserver) this.resizeObserver.observe(btn);
+      this.buttons.push(item);
     }
 
     getPerimeterCoord(w, h, r, distance, perimeter) {
@@ -211,35 +303,30 @@
     }
 
     startLoop() {
+      if (this.rafId || this.scrollPaused) return;
+      const tailGaps = [9, 18, 27, 36];
       const render = () => {
+        if (this.scrollPaused) {
+          this.rafId = null;
+          return;
+        }
         for (let i = 0; i < this.buttons.length; i++) {
           const item = this.buttons[i];
-          const btn = item.el;
+          if (!item.visible || item.w === 0 || item.h === 0 || item.perimeter === 0) continue;
 
-          const w = btn.offsetWidth;
-          const h = btn.offsetHeight;
-          if (w === 0 || h === 0) continue;
-
-          const r = Math.min(6, Math.min(w, h) / 4);
-          const perimeter = 2 * (w - 2 * r) + 2 * (h - 2 * r) + 2 * Math.PI * r;
-
-          // Advance star position along the perimeter
           item.progress += item.speed;
 
-          // Compute exact position for star head
-          const headPos = this.getPerimeterCoord(w, h, r, item.progress, perimeter);
-          item.head.style.transform = `translate3d(${headPos.x}px, ${headPos.y}px, 0)`;
+          const headPos = this.getPerimeterCoord(item.w, item.h, item.r, item.progress, item.perimeter);
+          item.head.style.transform = `translate3d(${headPos.x.toFixed(1)}px, ${headPos.y.toFixed(1)}px, 0)`;
 
-          // Compute trailing stardust positions
-          const tailGaps = [9, 18, 27, 36];
           for (let p = 0; p < item.dust.length; p++) {
-            const dustPos = this.getPerimeterCoord(w, h, r, item.progress - tailGaps[p], perimeter);
-            item.dust[p].style.transform = `translate3d(${dustPos.x}px, ${dustPos.y}px, 0)`;
+            const dustPos = this.getPerimeterCoord(item.w, item.h, item.r, item.progress - tailGaps[p], item.perimeter);
+            item.dust[p].style.transform = `translate3d(${dustPos.x.toFixed(1)}px, ${dustPos.y.toFixed(1)}px, 0)`;
           }
         }
-        requestAnimationFrame(render);
+        this.rafId = requestAnimationFrame(render);
       };
-      requestAnimationFrame(render);
+      this.rafId = requestAnimationFrame(render);
     }
   }
 
@@ -363,9 +450,19 @@
     }
   }
 
-  // Initialize on DOM Ready
+  // Initialize on DOM Ready (safely re-entrant for soft zero-reload page switches)
   document.addEventListener('DOMContentLoaded', () => {
-    window.spotlightManager = new SpotlightGlowManager();
+    if (window.spotlightManager && typeof window.spotlightManager.refreshCards === 'function') {
+      window.spotlightManager.refreshCards();
+    } else {
+      window.spotlightManager = new SpotlightGlowManager();
+    }
+    if (window.starBorderEngine && typeof window.starBorderEngine.destroy === 'function') {
+      window.starBorderEngine.destroy();
+    }
+    if (window.bbdCarousel && window.bbdCarousel.autoScrollTimer) {
+      clearInterval(window.bbdCarousel.autoScrollTimer);
+    }
     window.starBorderEngine = new StarBorderEngine();
     window.bbdCarousel = new BbdBillboardCarouselEngine();
   });

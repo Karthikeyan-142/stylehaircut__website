@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobPilot AI — Automated Fresher Java Job Application System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">Java 20 + Selenium</span>
+        <h1>JobPilot AI</h1>
+        <p>Automated Job Search, Resume Matching &amp; Human-Approved Submission</p>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="overview">
+          <span>Dashboard Overview</span>
+        </button>
+        <button class="nav-btn" data-tab="resume">
+          <span>Resume &amp; Profile</span>
+          <span class="nav-count" id="navResumeBadge">!</span>
+        </button>
+        <button class="nav-btn" data-tab="jobs">
+          <span>Job Discovery &amp; Match</span>
+          <span class="nav-count" id="navJobsBadge">0</span>
+        </button>
+        <button class="nav-btn" data-tab="applications">
+          <span>Applications &amp; Approvals</span>
+          <span class="nav-count" id="navApprovalBadge">0</span>
+        </button>
+        <button class="nav-btn" data-tab="schedule">
+          <span>Schedule &amp; Portals</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div>Signed in as: <strong id="userDisplayName">Guest</strong></div>
+        <div>Safety Gate: <strong>Always Pause Before Submit</strong></div>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2 id="pageTitle">Dashboard Overview</h2>
+          <p id="pageSubtitle">Track discovered fresher Java jobs, resume match scores, and pending approvals.</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="checkbox-row" style="margin-right:8px;">
+            <input type="checkbox" id="headlessToggle" checked />
+            <span>Headless Chrome</span>
+          </label>
+          <button class="btn btn-outline btn-sm" id="refreshAllBtn">Refresh</button>
+          <button class="btn btn-accent btn-sm" id="runPipelineTopBtn">Run Automation Pipeline</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div id="approvalAlertBanner" class="alert-banner alert-warning" style="display:none;">
+          <span id="approvalAlertText">Applications are waiting for your final submission approval.</span>
+          <button class="btn btn-primary btn-sm" onclick="switchTab('applications')">Review Approvals</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="tab-panel active">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Jobs Discovered</div>
+              <div class="kpi-value" id="kpiTotalJobs">0</div>
+              <div class="kpi-sub">Across configured portals</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Eligible Jobs</div>
+              <div class="kpi-value" id="kpiEligibleJobs">0</div>
+              <div class="kpi-sub">0–1 yrs, B.Tech/B.E, Java/SQL</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Jobs Matched</div>
+              <div class="kpi-value" id="kpiMatchedJobs">0</div>
+              <div class="kpi-sub">Scored against verified resume</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Applications Prepared</div>
+              <div class="kpi-value" id="kpiPreparedApps">0</div>
+              <div class="kpi-sub">Paused awaiting approval</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Applications Submitted</div>
+              <div class="kpi-value" id="kpiSubmittedApps">0</div>
+              <div class="kpi-sub">Portal confirmation verified</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Applications Pending</div>
+              <div class="kpi-value" id="kpiPendingApps">0</div>
+              <div class="kpi-sub">Awaiting review / login / gate</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Rejected Applications</div>
+              <div class="kpi-value" id="kpiRejectedApps">0</div>
+              <div class="kpi-sub" id="kpiFilteredSub">0 filtered-out jobs</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Duplicate Jobs Prevented</div>
+              <div class="kpi-value" id="kpiDuplicatesPrevented">0</div>
+              <div class="kpi-sub">Same company &amp; role blocked</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Approval &amp; Security Notifications</h3>
+                <button class="btn btn-outline btn-sm" id="markNotifsReadBtn">Mark All Read</button>
+              </div>
+              <div id="notificationsList" style="display:flex;flex-direction:column;gap:10px;">
+                <p style="color:var(--text-muted);font-size:13px;">No notifications yet.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Automation Runs</h3>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Trigger</th>
+                      <th>Status</th>
+                      <th>Discovered</th>
+                      <th>Prepared</th>
+                      <th>Summary</th>
+                    </tr>
+                  </thead>
+                  <tbody id="runLogsBody">
+                    <tr><td colspan="5" style="color:var(--text-muted);">No automation runs yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: RESUME & PROFILE -->
+        <section id="tab-resume" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>1. Upload PDF Resume</h3>
+                <span id="resumeVerifiedPill" class="pill pill-muted">Not Uploaded</span>
+              </div>
+              <div class="upload-zone" id="resumeDropZone">
+                <p style="font-weight:600;margin-bottom:6px;">Select or Drop Your Resume PDF</p>
+                <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">
+                  Parsed locally with Apache PDFBox. Original PDF is preserved for Selenium portal uploads.
+                </p>
+                <input type="file" id="resumeFileInput" accept=".pdf,application/pdf" style="max-width:280px;" />
+                <div style="margin-top:12px;">
+                  <button class="btn btn-accent" id="uploadResumeBtn">Upload &amp; Analyze PDF</button>
+                </div>
+              </div>
+              <div style="margin-top:16px;">
+                <label>Stored Original PDF File</label>
+                <div id="storedResumeMeta" style="font-size:13px;color:var(--text-secondary);margin-top:4px;">None uploaded yet.</div>
+              </div>
+              <div style="margin-top:16px;">
+                <label>Raw Extracted PDF Text (Audit View — Zero Fabricated Data)</label>
+                <div class="raw-text-box" id="rawPdfTextPreview">Upload a PDF resume to inspect extracted text...</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>2. Verify Extracted Profile</h3>
+              </div>
+              <form id="resumeVerifyForm" class="form-grid">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="profFullName" required />
+                </div>
+                <div class="form-group">
+                  <label>Email Address *</label>
+                  <input type="email" id="profEmail" required />
+                </div>
+                <div class="form-group">
+                  <label>Country Code *</label>
+                  <input type="text" id="profCountryCode" value="+91" required />
+                </div>
+                <div class="form-group">
+                  <label>Mobile Number *</label>
+                  <input type="text" id="profMobile" required />
+                </div>
+                <div class="form-group">
+                  <label>Gender *</label>
+                  <select id="profGender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-Binary">Non-Binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Current City *</label>
+                  <input type="text" id="profCity" required />
+                </div>
+                <div class="form-group">
+                  <label>Locality / Area</label>
+                  <input type="text" id="profLocality" placeholder="e.g., Fairlands / Velachery" />
+                </div>
+                <div class="form-group">
+                  <label>Education (Highest Qualification) *</label>
+                  <input type="text" id="profEducation" placeholder="B.Tech" required />
+                </div>
+                <div class="form-group full">
+                  <label>Specialization *</label>
+                  <input type="text" id="profSpecialization" placeholder="Artificial Intelligence and Data Science" required />
+                </div>
+                <div class="form-group">
+                  <label>College Name *</label>
+                  <input type="text" id="profCollege" required />
+                </div>
+                <div class="form-group">
+                  <label>Graduation Year *</label>
+                  <input type="number" id="profGradYear" min="2000" max="2035" required />
+                </div>
+                <div class="form-group">
+                  <label>Experience Level *</label>
+                  <input type="text" id="profExpLabel" value="Fresher" required />
+                </div>
+                <div class="form-group">
+                  <label>Experience (Years) *</label>
+                  <input type="number" id="profExpYears" step="0.5" min="0" value="0" required />
+                </div>
+                <div class="form-group full">
+                  <label>Technical Skills (comma separated) *</label>
+                  <input type="text" id="profSkills" placeholder="Java, SQL, OOPs, Python basics" required />
+                </div>
+                <div class="form-group full">
+                  <label>Certifications</label>
+                  <textarea id="profCertifications"></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>Projects</label>
+                  <textarea id="profProjects"></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>Preferred Roles (comma separated)</label>
+                  <input type="text" id="profPreferredRoles" />
+                </div>
+                <div class="form-group full">
+                  <label>Preferred Locations (comma separated)</label>
+                  <input type="text" id="profPreferredLocations" />
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-success">Verify &amp; Save Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: JOBS & MATCHING -->
+        <section id="tab-jobs" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Discover &amp; Match Fresher Java Jobs</h3>
+              </div>
+              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
+                Searches eligible entry-level roles across enabled portals, filters out senior/non-IT/paid/duplicate postings, and ranks matches against your verified resume.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-accent" id="discoverJobsBtn">Discover Jobs Now</button>
+                <button class="btn btn-outline" id="rematchJobsBtn">Recalculate Match %</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Import Direct Company Career / Job URL</h3>
+              </div>
+              <form id="importUrlForm" class="form-grid">
+                <div class="form-group full">
+                  <label>Job URL *</label>
+                  <input type="url" id="importJobUrl" placeholder="https://careers.company.com/jobs/java-fresher" required />
+                </div>
+                <div class="form-group">
+                  <label>Company Name (optional if JSON-LD present)</label>
+                  <input type="text" id="importCompany" />
+                </div>
+                <div class="form-group">
+                  <label>Job Title (optional)</label>
+                  <input type="text" id="importTitle" />
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-primary btn-sm">Import, Filter &amp; Match URL</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Discovered Jobs (Ranked by Match %)</h3>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-outline btn-sm job-filter-btn active" data-filter="ALL">All</button>
+                <button class="btn btn-outline btn-sm job-filter-btn" data-filter="ELIGIBLE">Eligible Only</button>
+                <button class="btn btn-outline btn-sm job-filter-btn" data-filter="REJECTED">Filtered Out</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Portal</th>
+                    <th>Company &amp; Role</th>
+                    <th>Location</th>
+                    <th>Eligibility</th>
+                    <th>Match %</th>
+                    <th>Skill Analysis</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="jobsTableBody">
+                  <tr><td colspan="7" style="color:var(--text-muted);">Click "Discover Jobs Now" after verifying your resume.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: APPLICATIONS & APPROVALS -->
+        <section id="tab-applications" class="tab-panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>Application Tracking &amp; Human Approval Queue</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm app-filter-btn active" data-status="">All</button>
+                <button class="btn btn-outline btn-sm app-filter-btn" data-status="AWAITING_APPROVAL">Awaiting Approval</button>
+                <button class="btn btn-outline btn-sm app-filter-btn" data-status="SUBMITTED">Submitted</button>
+                <button class="btn btn-outline btn-sm app-filter-btn" data-status="PAUSED_SECURITY_GATE">Security Gate</button>
+                <button class="btn btn-outline btn-sm app-filter-btn" data-status="REJECTED">Rejected</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Location</th>
+                    <th>Match %</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Portal Confirmation</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationsTableBody">
+                  <tr><td colspan="8" style="color:var(--text-muted);">No applications prepared yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SCHEDULE & PORTALS -->
+        <section id="tab-schedule" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Daily Automation Schedule</h3>
+              </div>
+              <form id="scheduleForm" class="form-grid">
+                <div class="form-group full">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="schedEnabled" />
+                    <span>Enable Daily Scheduled Job Search &amp; Preparation</span>
+                  </label>
+                </div>
+                <div class="form-group">
+                  <label>Daily Run Time (IST)</label>
+                  <input type="time" id="schedTime" value="09:00" required />
+                </div>
+                <div class="form-group">
+                  <label>Max Applications Per Run</label>
+                  <input type="number" id="schedMaxApps" min="1" max="50" value="10" required />
+                </div>
+                <div class="form-group">
+                  <label>Minimum Match % Threshold</label>
+                  <input type="number" id="schedMinMatch" min="0" max="100" value="55" required />
+                </div>
+                <div class="form-group">
+                  <label>Last Automated Run</label>
+                  <input type="text" id="schedLastRun" readonly />
+                </div>
+                <div class="form-group full" style="gap:8px;">
+                  <label class="checkbox-row"><input type="checkbox" id="schedAutoDiscover" checked /><span>Automatic Job Discovery</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="schedAutoMatch" checked /><span>Automatic Resume Matching</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="schedAutoPrepare" checked /><span>Automatic Form Preparation (Stops Before Submit)</span></label>
+                  <label class="checkbox-row"><input type="checkbox" id="schedNotifs" checked /><span>Application Approval Notifications</span></label>
+                </div>
+                <div class="form-group full" style="display:flex;flex-direction:row;gap:10px;">
+                  <button type="submit" class="btn btn-primary">Save Schedule</button>
+                  <button type="button" class="btn btn-accent" id="runScheduleNowBtn">Run Full Pipeline Now</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Authenticated Browser Session &amp; Portal Settings</h3>
+              </div>
+              <p style="font-size:12px;color:var(--text-secondary);margin-bottom:14px;">
+                Point Selenium to your own local Chrome User Data directory so portals use your already-signed-in session without storing plaintext passwords or bypassing login/CAPTCHA gates.
+              </p>
+              <div id="portalConfigsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Pre-Submit Approval Review Modal -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 id="reviewModalTitle">Application Pre-Submission Review</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeReviewModal()">Close</button>
+      </div>
+      <div id="reviewModalBody" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Auth / Local Vault Setup Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card narrow">
+      <div class="card-header">
+        <h3 id="authTitle">Sign In to JobPilot AI</h3>
+      </div>
+      <p id="authSubtitle" style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">
+        Your personal resume data and portal configurations are protected by JWT authentication and AES-256-GCM encryption.
+      </p>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group" id="authNameGroup" style="display:none;">
+          <label>Full Name</label>
+          <input type="text" id="authFullName" placeholder="Your Full Name" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <div id="authError" style="color:var(--danger);font-size:12px;display:none;"></div>
+        <button type="submit" class="btn btn-primary" id="authSubmitBtn">Sign In</button>
+        <button type="button" class="btn btn-outline btn-sm" id="toggleAuthModeBtn">Need an account? Create Local Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

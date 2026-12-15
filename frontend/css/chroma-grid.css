@@ -25,15 +25,15 @@
   --chroma-fade: 0.5s;
   --chroma-ratio: 16 / 10;
   --chroma-radius: 18px;
-  --chroma-tile: #000000;
-  --chroma-tile-edge: #27272A;
-  --chroma-tile-highlight: rgba(255, 255, 255, 0.12);
-  --chroma-media-edge: rgba(255, 255, 255, 0.10);
-  --chroma-well: #000000;
-  --chroma-ink: #FFFFFF;
-  --chroma-muted: #A1A1AA;
-  --chroma-hover: brightness(1.10);
-  --chroma-press: brightness(0.85);
+  --chroma-tile: var(--palette-700);
+  --chroma-tile-edge: var(--palette-500);
+  --chroma-tile-highlight: rgba(237, 239, 240, 0.12);
+  --chroma-media-edge: rgba(237, 239, 240, 0.10);
+  --chroma-well: var(--palette-600);
+  --chroma-ink: var(--palette-100);
+  --chroma-muted: var(--palette-300);
+  --chroma-hover: brightness(1.08);
+  --chroma-press: brightness(0.88);
 
   position: relative;
   width: 100%;
@@ -64,7 +64,7 @@
   grid-template-columns: repeat(3, 1fr);
 }
 
-/* Individual Chroma Photo Card (Matches Image 3 Box Size & Solid Black Tone) */
+/* Individual Chroma Photo Card (Matches Palette & Solid Obsidian Tone) */
 .chroma-card {
   position: relative;
   display: flex;
@@ -74,22 +74,22 @@
   padding: 10px;
   box-sizing: border-box;
   border-radius: var(--chroma-radius);
-  background-color: #000000 !important;
-  background: #000000 !important;
-  border: 1.5px solid #27272A;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  background-color: var(--palette-700) !important;
+  background: var(--palette-700) !important;
+  border: 1.5px solid var(--palette-500);
+  box-shadow: 0 4px 14px rgba(25, 24, 28, 0.12);
   color: var(--chroma-ink);
   text-decoration: none;
   overflow: hidden;
   isolation: isolate;
-  transition: border-color 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+  contain: layout style paint;
+  transition: border-color 0.22s ease, transform 0.22s ease;
   cursor: pointer;
 }
 
 .chroma-card:hover {
-  filter: var(--chroma-hover);
-  border-color: #71717A;
-  transform: translateY(-2px);
+  border-color: var(--palette-200);
+  transform: translate3d(0, -2px, 0);
 }
 
 a.chroma-card:active {
@@ -101,10 +101,16 @@ a.chroma-card:focus-visible {
   outline-offset: 2px;
 }
 
-/* Dynamic Spotlight Mask across Wash, Color Layer, and Border Glow */
-.chroma-wash,
-.chroma-color,
-.chroma-card-glow {
+/* Dynamic Spotlight Mask (Computed ONLY when cursor actively illuminates grid) */
+.chroma-grid:not(.is-chroma-lit) .chroma-wash,
+.chroma-grid:not(.is-chroma-lit) .chroma-color,
+.chroma-grid:not(.is-chroma-lit) .chroma-card-glow {
+  display: none;
+}
+
+.chroma-grid.is-chroma-lit .chroma-wash,
+.chroma-grid.is-chroma-lit .chroma-color,
+.chroma-grid.is-chroma-lit .chroma-card-glow {
   -webkit-mask-image: radial-gradient(
     circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
       calc(var(--chroma-y) - var(--chroma-oy, 0px)),
@@ -325,5 +331,25 @@ a.chroma-card:focus-visible {
   }
   .chroma-section {
     padding: 24px 0 36px;
+  }
+  .chroma-header-row {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .chroma-title {
+    white-space: normal;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+  .chroma-subtitle {
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .chroma-action-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
   }
 }

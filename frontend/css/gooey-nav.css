@@ -103,9 +103,9 @@
   transform-origin: right center;
 }
 
-/* Mobile: clean standard navigation in mobile menu */
-@media (max-width: 900px) {
+/* Mobile & Tablet: clean standard navigation in mobile menu */
+@media (max-width: 1024px) {
   .header .nav-menu {
-    display: none;
+    display: none !important;
   }
 }

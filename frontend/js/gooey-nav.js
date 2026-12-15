@@ -32,6 +32,20 @@ class FluidGooeyNav {
     }
   }
 
+  syncActiveRoute() {
+    this.items = Array.from(this.nav.querySelectorAll('.nav-link'));
+    this.activeItem = this.findActiveItem();
+    if (this.activeItem) {
+      this.positionPill(this.activeItem, true);
+    } else {
+      if (this.pill) this.pill.style.opacity = '0';
+      this.items.forEach(i => {
+        i.classList.remove('active');
+        i.style.color = '';
+      });
+    }
+  }
+
   findActiveItem() {
     const rawPath = window.location.pathname.split('/').pop() || 'index.html';
     const cleanPath = rawPath.split('?')[0].split('#')[0] || 'index.html';

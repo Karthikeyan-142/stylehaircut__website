@@ -128,7 +128,7 @@
 /* Two-Column Split Layout */
 .booking-split-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
   gap: 32px;
   align-items: start;
 }

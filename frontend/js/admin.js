@@ -403,15 +403,20 @@ async function toggleHairstyleStatus(id) {
 
 async function fetchBarbers() {
   try {
-    const data = await API.get('/barbers');
-    allAdminBarbers = data || [];
+    const data = await API.get('/admin/barbers');
+    allAdminBarbers = Array.isArray(data) ? data : [];
   } catch (err) {
-    allAdminBarbers = [
-      { id: 1, name: "Arjun Sharma", experienceYears: 12, workingHours: "09:00 - 18:00", active: true },
-      { id: 2, name: "Marcus Ray", experienceYears: 8, workingHours: "10:00 - 19:00", active: true },
-      { id: 3, name: "Dev Patel", experienceYears: 6, workingHours: "11:00 - 20:00", active: true },
-      { id: 4, name: "Vikram Singh", experienceYears: 10, workingHours: "09:00 - 18:00", active: true }
-    ];
+    try {
+      const publicData = await API.get('/barbers?includeAll=true');
+      allAdminBarbers = Array.isArray(publicData) ? publicData : [];
+    } catch (_) {
+      allAdminBarbers = [
+        { id: 1, name: "Arjun Sharma", experienceYears: 12, workingHours: "09:00 - 18:00", active: true },
+        { id: 2, name: "Marcus Ray", experienceYears: 8, workingHours: "10:00 - 19:00", active: true },
+        { id: 3, name: "Dev Patel", experienceYears: 6, workingHours: "11:00 - 20:00", active: true },
+        { id: 4, name: "Vikram Singh", experienceYears: 10, workingHours: "09:00 - 18:00", active: true }
+      ];
+    }
   }
   renderAdminBarbers();
 }
@@ -420,7 +425,9 @@ function renderAdminBarbers() {
   const tbody = document.getElementById('adminBarbersTableBody');
   if (!tbody) return;
 
-  tbody.innerHTML = allAdminBarbers.map(b => `
+  tbody.innerHTML = allAdminBarbers.map(b => {
+    const isOnDuty = b.active !== false;
+    return `
     <tr>
       <td>
         <div class="admin-client-cell">
@@ -431,18 +438,34 @@ function renderAdminBarbers() {
       <td><span class="admin-code">${b.experienceYears} Years Master Experience</span></td>
       <td>${escapeHtml(b.workingHours || '09:00 - 19:00')}</td>
       <td>
-        <span class="admin-badge ${b.active !== false ? 'admin-badge-confirmed' : 'admin-badge-cancelled'}">
+        <span class="admin-badge ${isOnDuty ? 'admin-badge-confirmed' : 'admin-badge-cancelled'}">
           <span class="admin-badge-dot"></span>
-          ${b.active !== false ? 'On Duty' : 'Off Duty'}
+          ${isOnDuty ? 'On Duty' : 'Off Duty'}
         </span>
       </td>
       <td>
-        <button type="button" class="admin-btn admin-btn-secondary" onclick="editBarberHours(${b.id})">
-          Edit Working Hours
-        </button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="admin-btn admin-btn-secondary" onclick="toggleAdminBarberDuty(${b.id}, ${!isOnDuty})">
+            ${isOnDuty ? 'Set Off Duty' : 'Set On Duty'}
+          </button>
+          <button type="button" class="admin-btn admin-btn-secondary" onclick="editBarberHours(${b.id})">
+            Edit Working Hours
+          </button>
+        </div>
       </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
+}
+
+async function toggleAdminBarberDuty(id, nextActive) {
+  try {
+    await API.put(`/admin/barbers/${id}`, { active: nextActive });
+    showToast(`Barber status updated to ${nextActive ? 'On Duty' : 'Off Duty'}.`);
+    fetchBarbers();
+  } catch (err) {
+    showToast('Status update failed: ' + err.message);
+  }
 }
 
 async function editBarberHours(id) {

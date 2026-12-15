@@ -1,5 +1,6 @@
 package com.stylecut.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.stylecut.enums.PaymentStatus;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
@@ -15,6 +16,7 @@ public class PaymentTransaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "booking_id", nullable = false)
     private Booking booking;

@@ -205,8 +205,8 @@ function renderHairstyles() {
         <div class="chroma-card" data-chroma-area="" data-category="${escapeHtml(item.category)}" data-search="${escapeHtml(searchData)}" style="--chroma-accent: ${meta.accent};" onclick="selectStyle(${item.id}, '${escapeHtml(meta.displayName)}')">
           <span class="chroma-wash" aria-hidden="true"></span>
           <div class="chroma-media" data-chroma-area="">
-            <img class="chroma-mono" src="${meta.image}" alt="${escapeHtml(meta.displayName)}" loading="lazy" decoding="async">
-            <img class="chroma-color" src="${meta.image}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="chroma-mono" src="${meta.image}" alt="${escapeHtml(meta.displayName)}" decoding="async">
+            <img class="chroma-color" src="${meta.image}" alt="" aria-hidden="true" decoding="async">
             <span class="chroma-media-rim" aria-hidden="true"></span>
           </div>
           <div class="chroma-info">

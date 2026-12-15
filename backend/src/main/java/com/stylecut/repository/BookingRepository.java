@@ -47,4 +47,10 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     @Query("SELECT COALESCE(SUM(b.amountPaid), 0) FROM Booking b WHERE b.paymentStatus = 'PAID'")
     long calculateTotalRevenue();
+
+    @Query("SELECT COALESCE(SUM(b.amountPaid), 0) FROM Booking b WHERE b.paymentStatus = 'PAID' AND b.appointmentDate = :date")
+    long calculateDailyRevenue(@Param("date") LocalDate date);
+
+    @Query("SELECT COALESCE(SUM(b.amountPaid), 0) FROM Booking b WHERE b.paymentStatus = 'PAID' AND b.appointmentDate >= :startDate AND b.appointmentDate <= :endDate")
+    long calculatePeriodRevenue(@Param("startDate") LocalDate startDate, @Param("endDate") LocalDate endDate);
 }

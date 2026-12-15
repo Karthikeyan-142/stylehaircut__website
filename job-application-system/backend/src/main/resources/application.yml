@@ -1,0 +1,60 @@
+server:
+  port: ${SERVER_PORT:8086}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: job-application-system
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/job_app_db?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:mysql}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+app:
+  timezone: ${APPLICATION_TIMEZONE:Asia/Kolkata}
+  base-url: ${APP_BASE_URL:http://localhost:8086}
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  security:
+    encryption-key: ${APP_ENCRYPTION_KEY:JobAutoAES256Key!2026SecureVault#}
+  storage:
+    resume-dir: ${RESUME_STORAGE_DIR:data/resumes}
+    screenshot-dir: ${SCREENSHOT_STORAGE_DIR:data/screenshots}
+  selenium:
+    headless: ${SELENIUM_HEADLESS:false}
+    chrome-binary: ${CHROME_BINARY:}
+    chrome-user-data-dir: ${CHROME_USER_DATA_DIR:}
+    chrome-profile-dir: ${CHROME_PROFILE_DIR:Default}
+    page-load-timeout-seconds: 30
+    implicit-wait-seconds: 5
+    keep-browser-open-for-approval: true
+  discovery:
+    adzuna-app-id: ${ADZUNA_APP_ID:}
+    adzuna-app-key: ${ADZUNA_APP_KEY:}
+    remoteok-enabled: ${REMOTEOK_ENABLED:false}
+    local-sandbox-enabled: ${LOCAL_SANDBOX_ENABLED:true}
+    selenium-live-search-enabled: ${SELENIUM_LIVE_SEARCH_ENABLED:false}

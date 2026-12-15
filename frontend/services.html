@@ -2,16 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Services &amp; Pricing | StyleCut by Scissors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
   <link rel="stylesheet" href="css/spotlight-glow.css">
+  <link rel="stylesheet" href="css/services-template.css?v=20261130_v2">
 </head>
-<body>
+<body class="services-page-wrap">
 
   <!-- Header -->
   <header class="header">
@@ -55,89 +59,435 @@
     <a href="booking.html" class="btn btn-primary">Book Appointment</a>
   </div>
 
-  <main class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tagline">Artisanal Grooming Menu</span>
-        <h1 class="section-title">Salon Services &amp; Transparent Pricing</h1>
-        <p class="section-subtitle">
-          Prices are retrieved authoritatively from our backend salon database. No hidden charges or surprise extras.
+  <main>
+    <!-- 1. Hero Editorial Header (Artisanal Grooming Menu & Standard of Excellence) -->
+    <section class="sc-hero">
+      <div class="container sc-hero-inner">
+        <div class="sc-eyebrow-pill">
+          <span class="sc-eyebrow-dot"></span>
+          <span>Artisanal Grooming Menu &bull; The Scissors Precision Standard</span>
+        </div>
+        <h1 class="sc-hero-title">
+          Master Haircut Architecture.
+          <span>Bespoke Grooming &amp; Beard Care.</span>
+        </h1>
+        <p class="sc-hero-subtitle">
+          Every haircut, skin fade, and beard sculpt is an unhurried craft. We combine anatomical skull analysis, single-use Japanese feather blades, and organic botanical scalp tonics with transparent, honest pricing.
         </p>
-      </div>
 
-      <div class="cards-grid">
-        <div class="service-card">
-          <div class="service-header">
-            <h3 class="service-title">Regular Haircut</h3>
-            <span class="service-price">₹150</span>
+        <!-- Stats Badges Deck -->
+        <div class="sc-stats-deck">
+          <div class="sc-stat-badge">
+            <span>Curated Menu</span>
+            <strong>6 Signature Services</strong>
           </div>
-          <span class="service-duration">⏱ 30 Minutes</span>
-          <p class="service-desc">Classic scissor work, clipper graduation, clean neckline shave, and styling product finish.</p>
-          <a href="booking.html?serviceId=1" class="btn btn-primary btn-sm">Book Service</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-header">
-            <h3 class="service-title">Premium Haircut</h3>
-            <span class="service-price">₹250</span>
+          <div class="sc-stat-badge">
+            <span>Dedication</span>
+            <strong>45-Min Unhurried Ritual</strong>
           </div>
-          <span class="service-duration">⏱ 45 Minutes</span>
-          <p class="service-desc">Precision skin fade or tailored scissor cut, invigorating shampoo massage, hot towel treatment, and beard edge.</p>
-          <a href="booking.html?serviceId=2" class="btn btn-primary btn-sm">Book Service</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-header">
-            <h3 class="service-title">Haircut &amp; Beard Combo</h3>
-            <span class="service-price">₹350</span>
+          <div class="sc-stat-badge">
+            <span>Hygiene</span>
+            <strong>100% Autoclave Sanitized</strong>
           </div>
-          <span class="service-duration">⏱ 60 Minutes</span>
-          <p class="service-desc">Complete signature haircut paired with beard sculpt, straight razor contouring, hot oil treatment, and styling.</p>
-          <a href="booking.html?serviceId=3" class="btn btn-primary btn-sm">Book Service</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-header">
-            <h3 class="service-title">Beard Trim</h3>
-            <span class="service-price">₹100</span>
+          <div class="sc-stat-badge">
+            <span>Client Rating</span>
+            <strong>5.0 ★ Excellence</strong>
           </div>
-          <span class="service-duration">⏱ 20 Minutes</span>
-          <p class="service-desc">Precision beard shaping, neckline definition, razor line cleanup, and beard oil nourishment.</p>
-          <a href="booking.html?serviceId=4" class="btn btn-primary btn-sm">Book Service</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-header">
-            <h3 class="service-title">Hair Wash &amp; Styling</h3>
-            <span class="service-price">₹150</span>
-          </div>
-          <span class="service-duration">⏱ 30 Minutes</span>
-          <p class="service-desc">Deep scalp scrub shampoo, conditioning rinse, blow-dry styling, and premium matte clay finish.</p>
-          <a href="booking.html?serviceId=5" class="btn btn-primary btn-sm">Book Service</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-header">
-            <h3 class="service-title">Hair Coloring</h3>
-            <span class="service-price">₹500</span>
-          </div>
-          <span class="service-duration">⏱ 60 Minutes</span>
-          <p class="service-desc">Natural grey blending, solid jet black monochrome tone, or subtle custom highlights using organic ammonia-free dye.</p>
-          <a href="booking.html?serviceId=6" class="btn btn-primary btn-sm">Book Service</a>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 2. The 4 Commitments to Craft (Pillars) -->
+    <section class="sc-pillars-section">
+      <div class="container">
+        <div class="sc-pillars-grid">
+          <div class="sc-pillar-box">
+            <span class="sc-pillar-icon">📐</span>
+            <h3 class="sc-pillar-title">Facial Geometry</h3>
+            <p class="sc-pillar-desc">Every cut begins with a dedicated skull contour, cowlick, and hair grain consultation before shears touch your hair.</p>
+          </div>
+          <div class="sc-pillar-box">
+            <span class="sc-pillar-icon">✂️</span>
+            <h3 class="sc-pillar-title">Surgical Shears</h3>
+            <p class="sc-pillar-desc">Traditional British scissor-over-comb architecture and razor-sharp graduation tailored to your natural flow.</p>
+          </div>
+          <div class="sc-pillar-box">
+            <span class="sc-pillar-icon">🌿</span>
+            <h3 class="sc-pillar-title">Botanical Scalp Care</h3>
+            <p class="sc-pillar-desc">Deep purifying organic cleansers, herbal tonics, and our signature eucalyptus hot-towel steam relaxation.</p>
+          </div>
+          <div class="sc-pillar-box">
+            <span class="sc-pillar-icon">🛡️</span>
+            <h3 class="sc-pillar-title">Autoclave Sterility</h3>
+            <p class="sc-pillar-desc">Hospital-grade autoclave sterilization, sealed UV tool chambers, and single-use Japanese feather razor blades.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Curated Services & Transparent Pricing Grid -->
+    <section class="sc-menu-section">
+      <div class="container">
+        <div class="sc-section-header">
+          <span class="sc-section-tag">Curated Tariffs &bull; No Hidden Extras</span>
+          <h2 class="sc-section-title">Salon Services &amp; Transparent Pricing</h2>
+          <p class="sc-section-desc">
+            All services include a personalized styling consultation, organic wash, hot-towel wrap, and professional matte finish.
+          </p>
+        </div>
+
+        <div class="sc-services-grid">
+          <!-- Service 1: Regular Haircut -->
+          <div class="sc-card">
+            <span class="sc-card-badge">ESSENTIAL CRAFT</span>
+            <div class="sc-card-top">
+              <h3 class="sc-card-title">Regular Haircut</h3>
+              <span class="sc-card-price">₹150</span>
+            </div>
+            <div class="sc-card-meta">
+              <span>⏱ 30 Minutes</span>
+              <span>&bull;</span>
+              <span>Master Barber</span>
+            </div>
+            <p class="sc-card-desc">
+              Classic scissor work and clipper graduation engineered for sharp, low-maintenance daily sophistication.
+            </p>
+            <ul class="sc-inclusions">
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Anatomical head contour consultation</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Precision neckline &amp; sideburn straight razor shave</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Matte clay or grooming tonic styling finish</span>
+              </li>
+            </ul>
+            <a href="booking.html?serviceId=1" class="sc-card-btn">Book Regular Haircut &rarr;</a>
+          </div>
+
+          <!-- Service 2: Premium Haircut (Featured) -->
+          <div class="sc-card featured">
+            <span class="sc-card-badge gold">MOST POPULAR ★</span>
+            <div class="sc-card-top">
+              <h3 class="sc-card-title">Premium Haircut</h3>
+              <span class="sc-card-price">₹250</span>
+            </div>
+            <div class="sc-card-meta">
+              <span>⏱ 45 Minutes</span>
+              <span>&bull;</span>
+              <span>Senior Stylist</span>
+            </div>
+            <p class="sc-card-desc">
+              Our flagship architectural session. Razor-sharp skin fade or tailored scissor crop with complete scalp therapy.
+            </p>
+            <ul class="sc-inclusions">
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Zero-gap foil skin fade or textured shear crop</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Purifying mint scalp wash &amp; stimulating massage</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Signature eucalyptus hot-towel steam &amp; beard edge</span>
+              </li>
+            </ul>
+            <a href="booking.html?serviceId=2" class="sc-card-btn">Book Premium Haircut &rarr;</a>
+          </div>
+
+          <!-- Service 3: Haircut & Beard Combo -->
+          <div class="sc-card">
+            <span class="sc-card-badge">COMPLETE OVERHAUL</span>
+            <div class="sc-card-top">
+              <h3 class="sc-card-title">Haircut &amp; Beard Combo</h3>
+              <span class="sc-card-price">₹350</span>
+            </div>
+            <div class="sc-card-meta">
+              <span>⏱ 60 Minutes</span>
+              <span>&bull;</span>
+              <span>Master Craftsman</span>
+            </div>
+            <p class="sc-card-desc">
+              The comprehensive executive transformation. Full haircut architecture paired with beard sculpt and straight-razor lines.
+            </p>
+            <ul class="sc-inclusions">
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Complete signature haircut with scalp cleanse</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Freehand beard shaping &amp; hot-foam razor edge</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Organic argan beard oil &amp; dual hot-towel ritual</span>
+              </li>
+            </ul>
+            <a href="booking.html?serviceId=3" class="sc-card-btn">Book Hair &amp; Beard Combo &rarr;</a>
+          </div>
+
+          <!-- Service 4: Beard Trim & Sculpt -->
+          <div class="sc-card">
+            <span class="sc-card-badge">BEARD SPECIALTY</span>
+            <div class="sc-card-top">
+              <h3 class="sc-card-title">Beard Trim &amp; Sculpt</h3>
+              <span class="sc-card-price">₹100</span>
+            </div>
+            <div class="sc-card-meta">
+              <span>⏱ 20 Minutes</span>
+              <span>&bull;</span>
+              <span>Beard Specialist</span>
+            </div>
+            <p class="sc-card-desc">
+              Sharp architectural lines and balanced facial volume that accentuate natural jawline definition and symmetry.
+            </p>
+            <ul class="sc-inclusions">
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Length gradation, balance &amp; mustache grooming</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Straight razor cheekbone &amp; neck cleanup</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Cedarwood beard butter nourishment &amp; cold towel</span>
+              </li>
+            </ul>
+            <a href="booking.html?serviceId=4" class="sc-card-btn">Book Beard Trim &rarr;</a>
+          </div>
+
+          <!-- Service 5: Hair Wash & Scalp Detox -->
+          <div class="sc-card">
+            <span class="sc-card-badge">WELLNESS THERAPY</span>
+            <div class="sc-card-top">
+              <h3 class="sc-card-title">Hair Wash &amp; Styling</h3>
+              <span class="sc-card-price">₹150</span>
+            </div>
+            <div class="sc-card-meta">
+              <span>⏱ 30 Minutes</span>
+              <span>&bull;</span>
+              <span>Scalp Specialist</span>
+            </div>
+            <p class="sc-card-desc">
+              A deeply refreshing treatment that eliminates buildup, soothes dry scalp, and revives natural hair volume.
+            </p>
+            <ul class="sc-inclusions">
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Double purifying sea-salt scrub &amp; scalp cleanse</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Deep botanical moisture conditioner rinse</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Directional high-velocity blow-dry &amp; clay finish</span>
+              </li>
+            </ul>
+            <a href="booking.html?serviceId=5" class="sc-card-btn">Book Wash &amp; Styling &rarr;</a>
+          </div>
+
+          <!-- Service 6: Artisanal Hair Coloring -->
+          <div class="sc-card">
+            <span class="sc-card-badge">COLOR ARTISTRY</span>
+            <div class="sc-card-top">
+              <h3 class="sc-card-title">Hair Coloring</h3>
+              <span class="sc-card-price">₹500</span>
+            </div>
+            <div class="sc-card-meta">
+              <span>⏱ 60 Minutes</span>
+              <span>&bull;</span>
+              <span>Color Craftsman</span>
+            </div>
+            <p class="sc-card-desc">
+              Natural grey reduction or solid rich monochrome tone using gentle, ammonia-free organic salon dyes.
+            </p>
+            <ul class="sc-inclusions">
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Custom shade consultation &amp; scalp barrier balm</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Ammonia-free organic dye with zero brassy tones</span>
+              </li>
+              <li class="sc-inclusion-item">
+                <svg class="sc-check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                <span>Post-color nutrient rinse &amp; tailored style finish</span>
+              </li>
+            </ul>
+            <a href="booking.html?serviceId=6" class="sc-card-btn">Book Hair Coloring &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Transparent Atelier Guarantees -->
+    <section class="sc-guarantees-section">
+      <div class="container">
+        <div class="sc-guarantees-grid">
+          <div class="sc-guarantee-card">
+            <div class="sc-guarantee-icon">⚡</div>
+            <div>
+              <h4 class="sc-guarantee-title">100% Upfront Pricing</h4>
+              <p class="sc-guarantee-desc">Fixed transparent tariffs with zero hidden charges or surprise salon extras.</p>
+            </div>
+          </div>
+          <div class="sc-guarantee-card">
+            <div class="sc-guarantee-icon">☕</div>
+            <div>
+              <h4 class="sc-guarantee-title">Espresso Hospitality</h4>
+              <p class="sc-guarantee-desc">Complimentary pour-over espresso and chilled water in our acoustic lounge.</p>
+            </div>
+          </div>
+          <div class="sc-guarantee-card">
+            <div class="sc-guarantee-icon">✂️</div>
+            <div>
+              <h4 class="sc-guarantee-title">7-Day Line-Up Promise</h4>
+              <p class="sc-guarantee-desc">Complimentary hairline touch-up within 7 days of any premium haircut.</p>
+            </div>
+          </div>
+          <div class="sc-guarantee-card">
+            <div class="sc-guarantee-icon">🛡️</div>
+            <div>
+              <h4 class="sc-guarantee-title">Single-Use Blades</h4>
+              <p class="sc-guarantee-desc">Fresh, sealed Japanese surgical feather blades for every single razor service.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Service FAQs Accordion -->
+    <section class="container sc-faq-section">
+      <div class="sc-section-header" style="margin-bottom:0;">
+        <span class="sc-section-tag">Frequently Answered</span>
+        <h3 class="sc-section-title">Client Service Questions &amp; Policies</h3>
+        <p class="sc-section-desc">Everything you need to know about preparing for your cut, booking, and session timings.</p>
+      </div>
+
+      <div class="sc-faq-list">
+        <!-- FAQ 1 -->
+        <div class="sc-faq-item active">
+          <button type="button" class="sc-faq-trigger" aria-expanded="true">
+            <span>Do I need to wash my hair before arriving?</span>
+            <svg class="sc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="sc-faq-answer">
+            <p>
+              It is not necessary. We provide a thorough hair wash and botanical scalp cleanse as part of our premium haircut, combo, and wash services. If you have heavy wax or clay products, arriving with dry, clean hair helps our barbers analyze your natural cowlick patterns faster.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="sc-faq-item">
+          <button type="button" class="sc-faq-trigger" aria-expanded="false">
+            <span>What is the difference between a Regular and Premium Haircut?</span>
+            <svg class="sc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="sc-faq-answer">
+            <p>
+              The Regular Haircut (₹150, 30 mins) is focused on precision clipper graduation, scissor work, and neckline cleanup. The Premium Haircut (₹250, 45 mins) includes an extended zero-gap skin fade or scissor crop, an invigorating peppermint scalp wash massage, and our signature eucalyptus hot-towel steam ritual.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="sc-faq-item">
+          <button type="button" class="sc-faq-trigger" aria-expanded="false">
+            <span>Can I customize or combine multiple services?</span>
+            <svg class="sc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="sc-faq-answer">
+            <p>
+              Yes! Our Haircut &amp; Beard Combo (₹350, 60 mins) already pairs our top haircut with a full beard sculpt and straight-razor shave. You can also add hair coloring or scalp detox rituals during your booking or directly with your barber upon arrival.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="sc-faq-item">
+          <button type="button" class="sc-faq-trigger" aria-expanded="false">
+            <span>How early should I arrive before my appointment?</span>
+            <svg class="sc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="sc-faq-answer">
+            <p>
+              We recommend arriving 5 to 10 minutes prior to your scheduled slot. This gives you time to check in, enjoy a freshly brewed pour-over espresso in our acoustic lounge, and discuss your desired look with your barber.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+            <div class="brand-text">
+              <span class="brand-name">StyleCut</span>
+              <span class="brand-sub">By Scissors</span>
+            </div>
+          </a>
+          <p>Precision haircutting, skin fades, and artisanal grooming crafted exclusively for men who value excellence.</p>
+          <div style="font-size:0.85rem; font-weight:700;">Look Good. Feel Good.</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hairstyles.html">Hairstyles Gallery</a></li>
+            <li><a href="services.html">Services &amp; Pricing</a></li>
+            <li><a href="barbers.html">Barber Profiles</a></li>
+            <li><a href="contact.html">About &amp; Contact</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Salon Hours</h4>
+          <ul class="footer-hours-list">
+            <li class="footer-hours-row"><span>Monday - Friday</span><strong>09:00 - 21:00</strong></li>
+            <li class="footer-hours-row"><span>Saturday</span><strong>08:30 - 21:30</strong></li>
+            <li class="footer-hours-row"><span>Sunday</span><strong>09:00 - 20:00</strong></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Location &amp; Contact</h4>
+          <p style="font-size:0.85rem; margin-bottom:8px;">104 Heritage Avenue, MG Road, Bangalore 560001</p>
+          <p style="font-size:0.85rem; margin-bottom:12px;">Email: contact@scissorsbarbers.in</p>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="width:100%;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
+        <div>&copy; 2026 StyleCut by Scissors. All Rights Reserved.</div>
         <div class="footer-legal-links">
-          <a href="hairstyles.html">Hairstyles</a>
+          <a href="contact.html">Privacy Policy</a>
           <span>•</span>
-          <a href="booking.html">Book Appointment</a>
+          <a href="contact.html">Terms of Service</a>
+          <span>•</span>
+          <a href="contact.html">Salon Policies</a>
         </div>
       </div>
     </div>
@@ -146,6 +496,7 @@
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
+  <script src="js/services.js"></script>
   <script src="js/spotlight-glow.js"></script>
 </body>
 </html>

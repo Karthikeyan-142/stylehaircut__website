@@ -90,4 +90,38 @@ public class AuthServiceTest {
         AuthDto.LoginRequest login = new AuthDto.LoginRequest("login2@test.com", "WrongPassword");
         assertThrows(BadCredentialsException.class, () -> authService.login(login));
     }
+
+    @Test
+    void testForgotPasswordWithEmailOtpResetsPasswordAfterVerification() {
+        AuthDto.RegisterRequest reg = new AuthDto.RegisterRequest(
+                "Reset User", "reset@test.com", "+919876500005", "OldPass@123"
+        );
+        authService.register(reg);
+
+        var otpPayload = authService.sendForgotPasswordOtp("reset@test.com");
+        String otp = (String) otpPayload.get("demoOtp");
+        assertNotNull(otp);
+        assertEquals(6, otp.length());
+
+        // Cannot reset before verifying OTP
+        assertThrows(IllegalArgumentException.class,
+                () -> authService.resetPasswordWithOtp(new AuthDto.ForgotPasswordResetRequest("reset@test.com", otp, "NewPass@456")));
+
+        // Wrong OTP must fail
+        assertThrows(IllegalArgumentException.class,
+                () -> authService.verifyForgotPasswordOtp("reset@test.com", "000000"));
+
+        // Verify valid OTP
+        authService.verifyForgotPasswordOtp("reset@test.com", otp);
+
+        // Now password reset succeeds
+        authService.resetPasswordWithOtp(new AuthDto.ForgotPasswordResetRequest("reset@test.com", otp, "NewPass@456"));
+
+        // Old password fails; new password logs in
+        assertThrows(BadCredentialsException.class,
+                () -> authService.login(new AuthDto.LoginRequest("reset@test.com", "OldPass@123")));
+        AuthDto.AuthResponse res = authService.login(new AuthDto.LoginRequest("reset@test.com", "NewPass@456"));
+        assertNotNull(res.getToken());
+        assertEquals("reset@test.com", res.getEmail());
+    }
 }

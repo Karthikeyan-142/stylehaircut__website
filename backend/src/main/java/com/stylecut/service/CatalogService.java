@@ -102,13 +102,44 @@ public class CatalogService {
     }
 
     @Transactional
+    public Barber createBarber(AdminDto.BarberCreateDto dto) {
+        String cleanName = dto.getName() != null ? dto.getName().trim() : "";
+        if (cleanName.isEmpty()) {
+            throw new IllegalArgumentException("Barber name is required");
+        }
+        Integer exp = (dto.getExperienceYears() != null && dto.getExperienceYears() >= 0)
+                ? dto.getExperienceYears()
+                : 3;
+        String specialties = (dto.getSpecialties() != null && !dto.getSpecialties().isBlank())
+                ? dto.getSpecialties().trim()
+                : "Precision Haircuts & Classic Fades";
+        String workingHours = (dto.getWorkingHours() != null && !dto.getWorkingHours().isBlank())
+                ? dto.getWorkingHours().trim()
+                : "09:00 - 18:00";
+        String imageUrl = (dto.getImageUrl() != null && !dto.getImageUrl().isBlank())
+                ? dto.getImageUrl().trim()
+                : "assets/images/barber-arjun-profile.jpg";
+
+        Barber barber = new Barber(cleanName, exp, specialties, imageUrl, workingHours);
+        barber.setActive(dto.getActive() == null || dto.getActive());
+        return barberRepository.save(barber);
+    }
+
+    @Transactional
     public Barber updateBarber(Long id, AdminDto.BarberUpdateDto dto) {
         Barber barber = getBarberById(id);
-        if (dto.getName() != null) barber.setName(dto.getName());
+        if (dto.getName() != null && !dto.getName().isBlank()) barber.setName(dto.getName().trim());
         if (dto.getSpecialties() != null) barber.setSpecialties(dto.getSpecialties());
         if (dto.getWorkingHours() != null) barber.setWorkingHours(dto.getWorkingHours());
         if (dto.getExperienceYears() != null) barber.setExperienceYears(dto.getExperienceYears());
+        if (dto.getImageUrl() != null && !dto.getImageUrl().isBlank()) barber.setImageUrl(dto.getImageUrl().trim());
         if (dto.getActive() != null) barber.setActive(dto.getActive());
         return barberRepository.save(barber);
+    }
+
+    @Transactional
+    public void deleteBarber(Long id) {
+        Barber barber = getBarberById(id);
+        barberRepository.delete(barber);
     }
 }

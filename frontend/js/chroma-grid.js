@@ -61,11 +61,29 @@
     }
 
     place() {
+      // Batch all layout reads before any style writes (zero interleaved forced reflow)
       const box = this.root.getBoundingClientRect();
-      this.root.querySelectorAll('[data-chroma-area]').forEach(node => {
+      const areas = Array.from(this.root.querySelectorAll('[data-chroma-area]'));
+      const coords = areas.map((node) => {
         const rect = node.getBoundingClientRect();
-        node.style.setProperty('--chroma-ox', `${rect.left - box.left}px`);
-        node.style.setProperty('--chroma-oy', `${rect.top - box.top}px`);
+        return {
+          node,
+          ox: (rect.left - box.left).toFixed(1),
+          oy: (rect.top - box.top).toFixed(1)
+        };
+      });
+      for (let i = 0; i < coords.length; i++) {
+        const c = coords[i];
+        c.node.style.setProperty('--chroma-ox', `${c.ox}px`);
+        c.node.style.setProperty('--chroma-oy', `${c.oy}px`);
+      }
+    }
+
+    schedulePlace() {
+      if (this.placeRaf) return;
+      this.placeRaf = requestAnimationFrame(() => {
+        this.placeRaf = 0;
+        this.place();
       });
     }
 
@@ -90,9 +108,18 @@
         Math.abs(this.state.ty - this.state.y) < 0.1 &&
         Math.abs(this.state.target - this.state.power) < 0.002;
 
+      if (this.state.power > 0.002 || this.state.target > 0) {
+        this.root.classList.add('is-chroma-lit');
+      } else {
+        this.root.classList.remove('is-chroma-lit');
+      }
+
       if (settled) {
         this.state.power = this.state.target;
         this.root.style.setProperty('--chroma-power', this.state.power.toFixed(4));
+        if (this.state.power <= 0.001) {
+          this.root.classList.remove('is-chroma-lit');
+        }
         this.last = 0;
       } else {
         this.raf = requestAnimationFrame(this.frame.bind(this));
@@ -116,6 +143,7 @@
         this.state.primed = true;
       }
       this.state.target = 1;
+      this.root.classList.add('is-chroma-lit');
       this.wake();
     }
 
@@ -133,10 +161,10 @@
       this.root.addEventListener('pointerleave', onLeaveBound);
       this.root.addEventListener('pointercancel', onLeaveBound);
 
-      const resizeObserver = new ResizeObserver(() => this.place());
+      // Coordinates are relative to this.root and do not change on scroll; never trigger reflows on scroll
+      const resizeObserver = new ResizeObserver(() => this.schedulePlace());
       resizeObserver.observe(this.root);
-      window.addEventListener('resize', () => this.place(), { passive: true });
-      window.addEventListener('scroll', () => this.place(), { passive: true });
+      window.addEventListener('resize', () => this.schedulePlace(), { passive: true });
     }
   }
 

@@ -3,9 +3,40 @@
  * Handles base URLs, JWT authorization headers, JSON parsing, error normalization
  */
 
-const API_BASE_URL = (window.location.protocol === 'file:' || window.location.port !== '8085')
+(function registerDomReadyHook() {
+  if (window.__scDomReadyHooked) return;
+  window.__scDomReadyHooked = true;
+  window.__scReadyHandlers = [];
+  window.__scLoadedScriptPaths = new Set();
+
+  const origAddEventListener = document.addEventListener.bind(document);
+  document.addEventListener = function(type, listener, options) {
+    if (type === 'DOMContentLoaded' && typeof listener === 'function') {
+      let scriptKey = '__inline__';
+      try {
+        if (document.currentScript && document.currentScript.src) {
+          scriptKey = new URL(document.currentScript.src, window.location.href).pathname;
+        }
+      } catch (_) {}
+      window.__scReadyHandlers.push({
+        key: scriptKey,
+        page: window.location.pathname,
+        fn: listener
+      });
+    }
+    return origAddEventListener(type, listener, options);
+  };
+})();
+
+const isLocalStaticDev = window.location.protocol === 'file:' ||
+  ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+    ['3000', '5500', '5501', '5173', '8080'].includes(window.location.port));
+
+const API_BASE_URL = isLocalStaticDev
   ? 'http://localhost:8085/api'
   : '/api';
+
+const AUTHORIZED_ADMIN_EMAIL = 'admin123@gmail.com';
 
 const API = {
   baseUrl: API_BASE_URL,
@@ -24,7 +55,21 @@ const API = {
 
   getCurrentUser() {
     const raw = localStorage.getItem('stylecut_user');
-    return raw ? JSON.parse(raw) : null;
+    try {
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  },
+
+  isAuthorizedAdmin() {
+    const token = this.getToken();
+    const user = this.getCurrentUser();
+    if (!token || !user || !user.email) return false;
+    const isExactAdminEmail = user.email.trim().toLowerCase() === AUTHORIZED_ADMIN_EMAIL;
+    const hasAdminRole = user.role === 'ROLE_ADMIN' ||
+      (Array.isArray(user.roles) && (user.roles.includes('ROLE_ADMIN') || user.roles.includes('ADMIN')));
+    return isExactAdminEmail && hasAdminRole;
   },
 
   setCurrentUser(user) {
@@ -62,9 +107,13 @@ const API = {
       const response = await fetch(url, config);
       
       if (response.status === 401 && !endpoint.includes('/auth/')) {
-        // Token expired or invalid
-        this.logout();
-        throw new Error('Session expired. Please log in again.');
+        // Token expired or invalid (skip forced redirect if running static offline session)
+        if (token && !token.startsWith('local-')) {
+          this.logout();
+        }
+        const sessionErr = new Error('Session expired. Please log in again.');
+        sessionErr.status = 401;
+        throw sessionErr;
       }
 
       const contentType = response.headers.get('content-type');
@@ -76,8 +125,14 @@ const API = {
       }
 
       if (!response.ok) {
-        const errorMsg = (data && data.message) || data || `Request failed with status ${response.status}`;
-        throw new Error(errorMsg);
+        let errorMsg = (data && data.message) || data || `Request failed with status ${response.status}`;
+        if (data && data.fieldErrors && typeof data.fieldErrors === 'object') {
+          const firstFieldMsg = Object.values(data.fieldErrors).find(Boolean);
+          if (firstFieldMsg) errorMsg = firstFieldMsg;
+        }
+        const apiErr = new Error(errorMsg);
+        apiErr.status = response.status;
+        throw apiErr;
       }
 
       return data;

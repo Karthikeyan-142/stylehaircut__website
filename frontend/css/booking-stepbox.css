@@ -8,7 +8,7 @@
 
 .stepbox-page-wrap {
   padding: 32px 0 64px;
-  background-color: #F8F9FA;
+  background-color: var(--palette-100);
   min-height: calc(100vh - 160px);
 }
 
@@ -23,8 +23,8 @@
   align-items: center;
   gap: 6px;
   background: #FFFFFF;
-  border: 1px solid #E4E4E7;
-  color: #18181B;
+  border: 1px solid var(--palette-200);
+  color: var(--palette-700);
   padding: 4px 14px;
   border-radius: 9999px;
   font-size: 0.72rem;
@@ -32,57 +32,50 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 4px rgba(25, 24, 28, 0.04);
 }
 
 .stepbox-tagline span.dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #22C55E;
+  background: var(--palette-500);
   display: inline-block;
-  box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+  box-shadow: 0 0 6px rgba(89, 95, 97, 0.6);
 }
 
 .stepbox-title {
   font-size: clamp(1.6rem, 2.8vw, 2.1rem);
   font-weight: 900;
-  color: #09090B;
+  color: var(--palette-700);
   letter-spacing: -0.02em;
   margin-bottom: 4px;
 }
 
 .stepbox-desc {
   font-size: 0.92rem;
-  color: #71717A;
+  color: var(--palette-500);
   max-width: 520px;
   margin: 0 auto;
 }
 
 /* ==========================================================================
-   CENTRAL BLACK BOOKING BOX
+   CENTRAL OBSIDIAN BOOKING BOX (From User Palette: #19181C)
    ========================================================================== */
 .stepbox-card {
   max-width: 680px;
   margin: 0 auto;
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
-  border: 1.5px solid #222226;
+  background-color: var(--palette-700) !important;
+  color: var(--palette-100) !important;
+  border: 1.5px solid var(--palette-600);
   border-radius: 20px;
   padding: 26px 30px;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 45px rgba(25, 24, 28, 0.35), 0 0 0 1px rgba(194, 201, 204, 0.1);
   position: relative;
   overflow: hidden;
 }
 
-@media (max-width: 640px) {
-  .stepbox-card {
-    padding: 20px 16px;
-    border-radius: 16px;
-  }
-}
-
-/* Ensure ALL text inside the black box defaults to white */
+/* Ensure ALL text inside the obsidian box defaults to palette-100 */
 .stepbox-card,
 .stepbox-card h1,
 .stepbox-card h2,
@@ -93,7 +86,7 @@
 .stepbox-card span,
 .stepbox-card label,
 .stepbox-card strong {
-  color: #FFFFFF;
+  color: var(--palette-100);
 }
 
 /* Step Progress Navigation Bar */
@@ -103,7 +96,7 @@
   justify-content: space-between;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #1F1F24;
+  border-bottom: 1px solid var(--palette-600);
   overflow-x: auto;
   gap: 6px;
 }
@@ -115,7 +108,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #71717A !important;
+  color: var(--palette-300) !important;
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -130,9 +123,9 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1.5px solid #3F3F46;
-  background: #111114;
-  color: #71717A !important;
+  border: 1.5px solid var(--palette-500);
+  background: var(--palette-600);
+  color: var(--palette-300) !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -142,24 +135,24 @@
 }
 
 .step-indicator.active {
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
 }
 
 .step-indicator.active .step-badge {
-  background: #FFFFFF !important;
-  color: #000000 !important;
-  border-color: #FFFFFF;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  background: var(--palette-100) !important;
+  color: var(--palette-700) !important;
+  border-color: var(--palette-100);
+  box-shadow: 0 0 12px rgba(237, 239, 240, 0.45);
 }
 
 .step-indicator.completed {
-  color: #D4D4D8 !important;
+  color: var(--palette-200) !important;
 }
 
 .step-indicator.completed .step-badge {
-  background: #27272A !important;
-  color: #FFFFFF !important;
-  border-color: #71717A;
+  background: var(--palette-500) !important;
+  color: var(--palette-100) !important;
+  border-color: var(--palette-400);
 }
 
 /* Step Header */
@@ -183,8 +176,8 @@
 
 /* STEP 1: Services & Style Elements */
 .step-style-bar {
-  background: #111114;
-  border: 1px solid #27272A;
+  background: var(--palette-600);
+  border: 1px solid var(--palette-500);
   border-radius: 12px;
   padding: 12px 14px;
   display: flex;
@@ -198,13 +191,13 @@
 .step-style-bar h4 {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   margin-bottom: 2px;
 }
 
 .step-style-bar p {
   font-size: 0.78rem;
-  color: #A1A1AA !important;
+  color: var(--palette-300) !important;
   margin: 0;
 }
 
@@ -212,9 +205,9 @@
   height: 38px;
   padding: 0 12px;
   border-radius: 8px;
-  border: 1.5px solid #3F3F46;
-  background: #18181B;
-  color: #FFFFFF !important;
+  border: 1.5px solid var(--palette-500);
+  background: var(--palette-600);
+  color: var(--palette-100) !important;
   font-size: 0.84rem;
   font-weight: 600;
   outline: none;
@@ -223,7 +216,7 @@
 }
 
 .step-select-input:focus {
-  border-color: #FFFFFF;
+  border-color: var(--palette-100);
 }
 
 .step-category-bar {
@@ -237,9 +230,9 @@
 .step-category-chip {
   padding: 5px 12px;
   border-radius: 9999px;
-  border: 1px solid #27272A;
-  background: #111114;
-  color: #A1A1AA !important;
+  border: 1px solid var(--palette-500);
+  background: var(--palette-600);
+  color: var(--palette-300) !important;
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
@@ -248,14 +241,14 @@
 }
 
 .step-category-chip:hover {
-  border-color: #71717A;
-  color: #FFFFFF !important;
+  border-color: var(--palette-200);
+  color: var(--palette-100) !important;
 }
 
 .step-category-chip.active {
-  background: #FFFFFF;
-  color: #000000 !important;
-  border-color: #FFFFFF;
+  background: var(--palette-100);
+  color: var(--palette-700) !important;
+  border-color: var(--palette-100);
   font-weight: 800;
 }
 
@@ -267,8 +260,8 @@
 }
 
 .step-service-card {
-  background: #111114;
-  border: 1.5px solid #27272A;
+  background: var(--palette-600);
+  border: 1.5px solid var(--palette-500);
   border-radius: 12px;
   padding: 14px;
   cursor: pointer;
@@ -279,15 +272,15 @@
 }
 
 .step-service-card:hover {
-  border-color: #71717A;
+  border-color: var(--palette-300);
   transform: translateY(-2px);
-  background: #16161C;
+  background: var(--palette-500);
 }
 
 .step-service-card.selected {
-  border: 2px solid #FFFFFF !important;
-  background: #1A1A22;
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--palette-100) !important;
+  background: var(--palette-500);
+  box-shadow: 0 0 16px rgba(237, 239, 240, 0.15);
 }
 
 .step-service-top {
@@ -301,27 +294,27 @@
 .step-service-title {
   font-size: 0.92rem;
   font-weight: 800;
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   margin: 0;
 }
 
 .step-service-price {
   font-size: 1.05rem;
   font-weight: 900;
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   white-space: nowrap;
 }
 
 .step-service-duration {
   font-size: 0.75rem;
-  color: #A1A1AA !important;
+  color: var(--palette-300) !important;
   font-weight: 600;
   margin-bottom: 6px;
 }
 
 .step-service-desc {
   font-size: 0.78rem;
-  color: #D4D4D8 !important;
+  color: var(--palette-200) !important;
   line-height: 1.35;
   margin-bottom: 10px;
 }
@@ -334,13 +327,13 @@
   padding: 3px 8px;
   border-radius: 9999px;
   align-self: flex-start;
-  background: #27272A;
-  color: #A1A1AA !important;
+  background: var(--palette-500);
+  color: var(--palette-200) !important;
 }
 
 .step-service-card.selected .step-service-badge {
-  background: #FFFFFF;
-  color: #000000 !important;
+  background: var(--palette-100);
+  color: var(--palette-700) !important;
 }
 
 /* ==========================================================================
@@ -354,8 +347,8 @@
 }
 
 .step-barber-card {
-  background: #111114;
-  border: 1.5px solid #27272A;
+  background: var(--palette-600);
+  border: 1.5px solid var(--palette-500);
   border-radius: 14px;
   padding: 14px 8px;
   text-align: center;
@@ -368,15 +361,15 @@
 }
 
 .step-barber-card:hover {
-  border-color: #FFFFFF;
+  border-color: var(--palette-100);
   transform: translateY(-2px);
-  background: #16161C;
+  background: var(--palette-500);
 }
 
 .step-barber-card.selected {
-  border: 2px solid #FFFFFF !important;
-  background: #1A1A22;
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.12);
+  border: 2px solid var(--palette-100) !important;
+  background: var(--palette-500);
+  box-shadow: 0 0 16px rgba(237, 239, 240, 0.18);
 }
 
 .step-barber-avatar {
@@ -384,15 +377,15 @@
   height: 54px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid #3F3F46;
+  border: 2px solid var(--palette-400);
   margin-bottom: 8px;
-  background: #18181B;
+  background: var(--palette-600);
   transition: border-color 0.2s;
 }
 
 .step-barber-card:hover .step-barber-avatar,
 .step-barber-card.selected .step-barber-avatar {
-  border-color: #FFFFFF;
+  border-color: var(--palette-100);
 }
 
 .step-barber-avatar img {
@@ -411,7 +404,7 @@
 .step-barber-name {
   font-size: 0.88rem;
   font-weight: 800;
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   margin-bottom: 2px;
   line-height: 1.2;
 }
@@ -425,7 +418,7 @@
 
 .step-barber-specialty {
   font-size: 0.72rem;
-  color: #A1A1AA !important;
+  color: var(--palette-300) !important;
   line-height: 1.25;
   margin-bottom: 8px;
   min-height: 28px;
@@ -438,15 +431,15 @@
   letter-spacing: 0.04em;
   padding: 3px 8px;
   border-radius: 9999px;
-  border: 1px solid #3F3F46;
-  color: #A1A1AA !important;
+  border: 1px solid var(--palette-400);
+  color: var(--palette-200) !important;
   transition: all 0.2s ease;
 }
 
 .step-barber-card.selected .step-barber-tag {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
-  color: #000000 !important;
+  background: var(--palette-100);
+  border-color: var(--palette-100);
+  color: var(--palette-700) !important;
 }
 
 /* STEP 3: Date & Time */
@@ -461,10 +454,10 @@
 .step-date-card {
   min-width: 58px;
   padding: 8px 4px;
-  border: 1.5px solid #27272A;
+  border: 1.5px solid var(--palette-500);
   border-radius: 10px;
-  background: #111114;
-  color: #FFFFFF !important;
+  background: var(--palette-600);
+  color: var(--palette-100) !important;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -472,27 +465,27 @@
 }
 
 .step-date-card:hover {
-  border-color: #71717A;
+  border-color: var(--palette-300);
   transform: translateY(-2px);
 }
 
 .step-date-card.selected {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
-  color: #000000 !important;
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
+  background: var(--palette-100);
+  border-color: var(--palette-100);
+  color: var(--palette-700) !important;
+  box-shadow: 0 0 16px rgba(237, 239, 240, 0.3);
 }
 
 .step-date-day {
   font-size: 0.65rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: #8E8E93 !important;
+  color: var(--palette-300) !important;
   margin-bottom: 2px;
 }
 
 .step-date-card.selected .step-date-day {
-  color: #000000 !important;
+  color: var(--palette-700) !important;
 }
 
 .step-date-num {
@@ -511,7 +504,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #A1A1AA !important;
+  color: var(--palette-300) !important;
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -527,9 +520,9 @@
 .step-slot-btn {
   padding: 8px 2px;
   border-radius: 8px;
-  border: 1.5px solid #27272A;
-  background: #111114;
-  color: #FFFFFF !important;
+  border: 1.5px solid var(--palette-500);
+  background: var(--palette-600);
+  color: var(--palette-100) !important;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -538,24 +531,24 @@
 }
 
 .step-slot-btn:hover:not(:disabled) {
-  border-color: #FFFFFF;
+  border-color: var(--palette-100);
   transform: translateY(-1px);
 }
 
 .step-slot-btn.selected {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
-  color: #000000 !important;
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.3);
+  background: var(--palette-100);
+  border-color: var(--palette-100);
+  color: var(--palette-700) !important;
+  box-shadow: 0 0 14px rgba(237, 239, 240, 0.35);
 }
 
 .step-slot-btn:disabled {
   opacity: 0.28;
-  background: #18181B;
-  border-color: #222226;
+  background: var(--palette-700);
+  border-color: var(--palette-600);
   cursor: not-allowed;
   text-decoration: line-through;
-  color: #71717A !important;
+  color: var(--palette-400) !important;
 }
 
 /* STEP 4: Details Form */
@@ -584,7 +577,7 @@
 .step-form-label {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   margin-bottom: 4px;
   display: flex;
   justify-content: space-between;
@@ -593,16 +586,16 @@
 .step-form-label small {
   font-size: 0.72rem;
   font-weight: 500;
-  color: #A1A1AA !important;
+  color: var(--palette-300) !important;
 }
 
 .step-form-input {
   height: 40px;
   padding: 0 14px;
   border-radius: 10px;
-  border: 1.5px solid #3F3F46;
-  background: #111114;
-  color: #FFFFFF !important;
+  border: 1.5px solid var(--palette-500);
+  background: var(--palette-600);
+  color: var(--palette-100) !important;
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s;
@@ -610,13 +603,13 @@
 }
 
 .step-form-input:focus {
-  border-color: #FFFFFF;
+  border-color: var(--palette-100);
 }
 
 /* STEP 5: Review All Details to Pay */
 .review-details-card {
-  background: #111114;
-  border: 1.5px solid #27272A;
+  background: var(--palette-600);
+  border: 1.5px solid var(--palette-500);
   border-radius: 14px;
   padding: 16px 20px;
   margin-bottom: 20px;
@@ -627,35 +620,35 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid #1F1F24;
+  border-bottom: 1px solid var(--palette-500);
   font-size: 0.88rem;
 }
 
 .review-item-label {
-  color: #A1A1AA !important;
+  color: var(--palette-300) !important;
   font-weight: 600;
 }
 
 .review-item-val {
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   font-weight: 800;
 }
 
 .review-item-row.total-row {
   border-bottom: none;
-  border-top: 1.5px solid #3F3F46;
+  border-top: 1.5px solid var(--palette-400);
   margin-top: 8px;
   padding-top: 12px;
   font-size: 1.15rem;
 }
 
 .review-item-row.total-row .review-item-label {
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   font-weight: 900;
 }
 
 .review-item-row.total-row .review-item-val {
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   font-size: 1.25rem;
   font-weight: 900;
 }
@@ -674,8 +667,8 @@
 }
 
 .payment-card-box {
-  background: #111114;
-  border: 1.5px solid #27272A;
+  background: var(--palette-600);
+  border: 1.5px solid var(--palette-500);
   border-radius: 12px;
   padding: 14px;
   cursor: pointer;
@@ -683,24 +676,24 @@
 }
 
 .payment-card-box:hover {
-  border-color: #71717A;
+  border-color: var(--palette-300);
 }
 
 .payment-card-box.selected {
-  border: 2px solid #FFFFFF;
-  background: #18181F;
+  border: 2px solid var(--palette-100);
+  background: var(--palette-500);
 }
 
 .payment-card-box h4 {
   font-size: 0.92rem;
   font-weight: 800;
-  color: #FFFFFF !important;
+  color: var(--palette-100) !important;
   margin-bottom: 2px;
 }
 
 .payment-card-box p {
   font-size: 0.76rem;
-  color: #A1A1AA !important;
+  color: var(--palette-300) !important;
   margin: 0;
 }
 
@@ -714,7 +707,7 @@
   gap: 14px;
   padding-top: 22px;
   margin-top: 22px;
-  border-top: 1px solid #1F1F24;
+  border-top: 1px solid var(--palette-600);
 }
 
 .btn-step-back {
@@ -725,9 +718,9 @@
   min-height: 54px;
   padding: 14px 26px;
   border-radius: 9999px !important;
-  border: 1.5px solid #3F3F46;
-  background: #111114;
-  color: #FFFFFF !important;
+  border: 1.5px solid var(--palette-500);
+  background: var(--palette-600);
+  color: var(--palette-100) !important;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
@@ -736,8 +729,8 @@
 }
 
 .btn-step-back:hover {
-  border-color: #FFFFFF;
-  background: #1F1F24;
+  border-color: var(--palette-100);
+  background: var(--palette-500);
   transform: translateY(-1px);
 }
 
@@ -751,20 +744,20 @@
   padding: 15px 56px 15px 30px;
   border-radius: 9999px !important;
   border: none;
-  background: #FFFFFF !important;
-  color: #000000 !important;
+  background: var(--palette-100) !important;
+  color: var(--palette-700) !important;
   font-size: 0.98rem;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 28px rgba(255, 255, 255, 0.45), 0 0 55px rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 0 28px rgba(237, 239, 240, 0.45), 0 0 55px rgba(237, 239, 240, 0.2), 0 4px 16px rgba(25, 24, 28, 0.5) !important;
   letter-spacing: -0.01em;
   flex: 1;
   text-decoration: none;
 }
 
 .btn-step-next span {
-  color: #000000 !important;
+  color: var(--palette-700) !important;
   font-weight: 800;
   text-align: center;
 }
@@ -772,7 +765,7 @@
 .btn-step-next svg {
   position: absolute;
   right: 24px;
-  stroke: #000000 !important;
+  stroke: var(--palette-700) !important;
   stroke-width: 3.2;
   width: 20px;
   height: 20px;
@@ -783,7 +776,7 @@
 .btn-step-next:hover:not(:disabled) {
   background: #FFFFFF !important;
   transform: translateY(-2px) scale(1.015);
-  box-shadow: 0 0 40px rgba(255, 255, 255, 0.75), 0 0 80px rgba(255, 255, 255, 0.35), 0 6px 22px rgba(0, 0, 0, 0.7) !important;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.75), 0 0 80px rgba(255, 255, 255, 0.35), 0 6px 22px rgba(25, 24, 28, 0.6) !important;
 }
 
 .btn-step-next:hover:not(:disabled) svg {
@@ -1036,4 +1029,119 @@
   background: #16A34A;
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+}
+
+/* Mobile & Tablet Responsive Overrides (placed last to override base rules) */
+@media (max-width: 640px) {
+  .stepbox-page-wrap {
+    padding: 20px 0 40px;
+  }
+  .stepbox-card {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+  .stepbox-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    overflow: visible;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .step-indicator {
+    min-width: 0;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    min-height: 48px;
+    padding: 4px 1px;
+    gap: 4px;
+    font-size: 0.58rem;
+    letter-spacing: 0.01em;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.15;
+    overflow: hidden;
+  }
+  .step-style-bar > div {
+    width: 100%;
+  }
+  .step-select-input {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .step-style-bar a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .step-category-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 8px;
+  }
+  .step-category-chip {
+    min-height: 40px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .step-services-grid {
+    grid-template-columns: 1fr;
+  }
+  .step-barbers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .step-slots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .step-slot-btn {
+    min-height: 44px;
+    padding: 10px 4px;
+  }
+  .step-form-input {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .review-details-card {
+    padding: 14px;
+  }
+  .review-item-row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .step-actions-footer {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+  .btn-step-back,
+  .btn-step-next {
+    width: 100% !important;
+    min-height: 48px;
+    padding: 12px 44px 12px 20px;
+    font-size: 0.92rem;
+    box-sizing: border-box;
+  }
+  .btn-step-back {
+    padding: 12px 20px;
+  }
+  .btn-step-next svg {
+    right: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .step-indicator {
+    font-size: 0.5rem;
+  }
+  .step-barbers-grid {
+    grid-template-columns: 1fr;
+  }
+  .step-slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

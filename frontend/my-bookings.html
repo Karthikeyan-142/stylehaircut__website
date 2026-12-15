@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>My Bookings | StyleCut by Scissors</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -46,7 +46,7 @@
 
   <main class="section">
     <div class="container" style="max-width:850px;">
-      <div class="section-header" style="text-align:left; display:flex; justify-content:space-between; align-items:flex-end;">
+      <div class="section-header" style="text-align:left; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px;">
         <div>
           <span class="section-tagline">Client Portal</span>
           <h1 class="section-title">My Appointments</h1>
@@ -69,10 +69,70 @@
     </div>
   </div>
 
+  <!-- Customer Feedback & Review Modal -->
+  <div id="customerFeedbackModal" class="modal-overlay" style="display:none;">
+    <div class="modal-dialog" style="max-width:500px; padding:26px; background:#FFFFFF; border-radius:14px; position:relative; box-shadow:0 20px 40px rgba(0,0,0,0.15);">
+      <button class="modal-close-btn" onclick="closeCustomerFeedbackModal()" style="position:absolute; top:14px; right:14px; font-size:1.4rem; background:none; border:none; cursor:pointer;">&times;</button>
+      <div id="customerFeedbackModalContent"></div>
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+            <div class="brand-text">
+              <span class="brand-name">StyleCut</span>
+              <span class="brand-sub">By Scissors</span>
+            </div>
+          </a>
+          <p>Precision haircutting, skin fades, and artisanal grooming crafted exclusively for men who value excellence.</p>
+          <div style="font-size:0.85rem; font-weight:700;">Look Good. Feel Good.</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hairstyles.html">Hairstyles Gallery</a></li>
+            <li><a href="services.html">Services &amp; Pricing</a></li>
+            <li><a href="barbers.html">Barber Profiles</a></li>
+            <li><a href="contact.html">About &amp; Contact</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Salon Hours</h4>
+          <ul class="footer-hours-list">
+            <li class="footer-hours-row"><span>Monday - Friday</span><strong>09:00 - 21:00</strong></li>
+            <li class="footer-hours-row"><span>Saturday</span><strong>08:30 - 21:30</strong></li>
+            <li class="footer-hours-row"><span>Sunday</span><strong>09:00 - 20:00</strong></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Location &amp; Contact</h4>
+          <p style="font-size:0.85rem; margin-bottom:8px;">104 Heritage Avenue, MG Road, Bangalore 560001</p>
+          <p style="font-size:0.85rem; margin-bottom:12px;">Email: contact@scissorsbarbers.in</p>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="width:100%;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
+        <div>&copy; 2026 StyleCut by Scissors. All Rights Reserved.</div>
+        <div class="footer-legal-links">
+          <a href="contact.html">Privacy Policy</a>
+          <span>•</span>
+          <a href="contact.html">Terms of Service</a>
+          <span>•</span>
+          <a href="contact.html">Salon Policies</a>
+        </div>
       </div>
     </div>
   </footer>

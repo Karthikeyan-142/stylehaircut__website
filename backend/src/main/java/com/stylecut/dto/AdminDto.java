@@ -9,6 +9,14 @@ public class AdminDto {
         private long completedAppointments;
         private long cancelledAppointments;
         private long totalRevenue;
+        private long dailyRevenue;
+        private long weeklyRevenue;
+        private long monthlyRevenue;
+        private long yearlyRevenue;
+        private long dailyProfit;
+        private long weeklyProfit;
+        private long monthlyProfit;
+        private long yearlyProfit;
         private long pendingPayments;
         private long failedPayments;
         private long totalRefunds;
@@ -28,6 +36,22 @@ public class AdminDto {
         public void setCancelledAppointments(long cancelledAppointments) { this.cancelledAppointments = cancelledAppointments; }
         public long getTotalRevenue() { return totalRevenue; }
         public void setTotalRevenue(long totalRevenue) { this.totalRevenue = totalRevenue; }
+        public long getDailyRevenue() { return dailyRevenue; }
+        public void setDailyRevenue(long dailyRevenue) { this.dailyRevenue = dailyRevenue; }
+        public long getWeeklyRevenue() { return weeklyRevenue; }
+        public void setWeeklyRevenue(long weeklyRevenue) { this.weeklyRevenue = weeklyRevenue; }
+        public long getMonthlyRevenue() { return monthlyRevenue; }
+        public void setMonthlyRevenue(long monthlyRevenue) { this.monthlyRevenue = monthlyRevenue; }
+        public long getYearlyRevenue() { return yearlyRevenue; }
+        public void setYearlyRevenue(long yearlyRevenue) { this.yearlyRevenue = yearlyRevenue; }
+        public long getDailyProfit() { return dailyProfit; }
+        public void setDailyProfit(long dailyProfit) { this.dailyProfit = dailyProfit; }
+        public long getWeeklyProfit() { return weeklyProfit; }
+        public void setWeeklyProfit(long weeklyProfit) { this.weeklyProfit = weeklyProfit; }
+        public long getMonthlyProfit() { return monthlyProfit; }
+        public void setMonthlyProfit(long monthlyProfit) { this.monthlyProfit = monthlyProfit; }
+        public long getYearlyProfit() { return yearlyProfit; }
+        public void setYearlyProfit(long yearlyProfit) { this.yearlyProfit = yearlyProfit; }
         public long getPendingPayments() { return pendingPayments; }
         public void setPendingPayments(long pendingPayments) { this.pendingPayments = pendingPayments; }
         public long getFailedPayments() { return failedPayments; }
@@ -86,6 +110,7 @@ public class AdminDto {
         private Integer experienceYears;
         private String specialties;
         private String workingHours;
+        private String imageUrl;
         private Boolean active;
 
         public BarberUpdateDto() {}
@@ -97,6 +122,31 @@ public class AdminDto {
         public void setSpecialties(String specialties) { this.specialties = specialties; }
         public String getWorkingHours() { return workingHours; }
         public void setWorkingHours(String workingHours) { this.workingHours = workingHours; }
+        public String getImageUrl() { return imageUrl; }
+        public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+        public Boolean getActive() { return active; }
+        public void setActive(Boolean active) { this.active = active; }
+    }
+
+    public static class BarberCreateDto {
+        private String name;
+        private Integer experienceYears;
+        private String specialties;
+        private String workingHours;
+        private String imageUrl;
+        private Boolean active;
+
+        public BarberCreateDto() {}
+        public String getName() { return name; }
+        public void setName(String name) { this.name = name; }
+        public Integer getExperienceYears() { return experienceYears; }
+        public void setExperienceYears(Integer experienceYears) { this.experienceYears = experienceYears; }
+        public String getSpecialties() { return specialties; }
+        public void setSpecialties(String specialties) { this.specialties = specialties; }
+        public String getWorkingHours() { return workingHours; }
+        public void setWorkingHours(String workingHours) { this.workingHours = workingHours; }
+        public String getImageUrl() { return imageUrl; }
+        public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
         public Boolean getActive() { return active; }
         public void setActive(Boolean active) { this.active = active; }
     }
@@ -106,5 +156,12 @@ public class AdminDto {
         public BookingStatusUpdateDto() {}
         public String getStatus() { return status; }
         public void setStatus(String status) { this.status = status; }
+    }
+
+    public static class BookingPaymentUpdateDto {
+        private String paymentStatus;
+        public BookingPaymentUpdateDto() {}
+        public String getPaymentStatus() { return paymentStatus; }
+        public void setPaymentStatus(String paymentStatus) { this.paymentStatus = paymentStatus; }
     }
 }

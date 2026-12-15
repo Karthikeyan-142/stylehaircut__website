@@ -120,7 +120,7 @@ let bookingState = {
   maxStepReached: 1,
   hairstyle: { id: 0, name: "Standard Barber Consultation (Decide at Salon)" },
   service: null,
-  barber: { id: 0, name: "Any Available Barber", imageUrl: "assets/images/scissors.svg" },
+  barber: { id: 0, name: "Any Available Barber", imageUrl: "assets/icons/scissors.svg" },
   date: '',
   timeSlot: '',
   customer: {
@@ -144,7 +144,7 @@ const FALLBACK_SERVICES = [
 ];
 
 const FALLBACK_BARBERS = [
-  { id: 0, name: "Any Available Barber", experienceYears: 10, rating: 5.0, specialties: "Earliest available opening with certified team", imageUrl: "assets/images/scissors.svg" },
+  { id: 0, name: "Any Available Barber", experienceYears: 10, rating: 5.0, specialties: "Earliest available opening with certified team", imageUrl: "assets/icons/scissors.svg" },
   { id: 1, name: "Arjun Sharma", experienceYears: 12, rating: 4.9, specialties: "Master Barber • Precision Fades & Beards", imageUrl: "assets/images/barber-arjun-profile.jpg" },
   { id: 2, name: "Marcus Ray", experienceYears: 8, rating: 4.8, specialties: "Senior Stylist • Modern Quiffs & Volumetric Texture", imageUrl: "assets/images/barber-marcus-profile.jpg" },
   { id: 3, name: "Dev Patel", experienceYears: 6, rating: 4.9, specialties: "Fade Specialist • Skin Fades & Sharp Line-ups", imageUrl: "assets/images/barber-dev-profile.jpg" },
@@ -266,9 +266,9 @@ async function loadBarbers() {
 
   try {
     const data = await API.get('/barbers');
-    if (data && data.length > 0) {
+    if (Array.isArray(data)) {
       const merged = [
-        { id: 0, name: "Any Available Barber", experienceYears: 10, rating: 5.0, specialties: "Earliest available opening with certified team", imageUrl: "assets/images/scissors.svg" },
+        { id: 0, name: "Any Available Barber", experienceYears: 10, rating: 5.0, specialties: data.length ? "Earliest available opening with certified team" : "No individual stylists currently on duty — select earliest team slot", imageUrl: "assets/icons/scissors.svg" },
         ...data
       ];
       renderBarbers(merged);
@@ -283,7 +283,7 @@ function renderBarbers(barbers) {
   if (!container || !Array.isArray(barbers)) return;
 
   const getProfileImage = (b) => {
-    if (b.id === 0) return 'assets/images/scissors.svg';
+    if (b.id === 0) return 'assets/icons/scissors.svg';
     if (b.name && b.name.includes('Arjun')) return 'assets/images/barber-arjun-profile.jpg';
     if (b.name && b.name.includes('Marcus')) return 'assets/images/barber-marcus-profile.jpg';
     if (b.name && b.name.includes('Dev')) return 'assets/images/barber-dev-profile.jpg';
@@ -511,7 +511,7 @@ function renderReviewDetails() {
   if (reviewHairstyle) reviewHairstyle.innerText = bookingState.hairstyle ? bookingState.hairstyle.name : 'Standard Consultation';
   if (reviewService) reviewService.innerText = `${bookingState.service ? bookingState.service.name : 'Regular Haircut'} (${duration} mins)`;
   if (reviewBarber) reviewBarber.innerText = bookingState.barber ? bookingState.barber.name : 'Any Available Barber';
-  if (reviewBarberImg) reviewBarberImg.src = bookingState.barber ? (bookingState.barber.imageUrl || 'assets/images/scissors.svg') : 'assets/images/scissors.svg';
+  if (reviewBarberImg) reviewBarberImg.src = bookingState.barber ? (bookingState.barber.imageUrl || 'assets/icons/scissors.svg') : 'assets/icons/scissors.svg';
   if (reviewDate) reviewDate.innerText = formatDisplayDate(bookingState.date);
   if (reviewTime) reviewTime.innerText = bookingState.timeSlot;
   if (reviewCustomer) reviewCustomer.innerText = bookingState.customer.fullName;
@@ -601,7 +601,7 @@ function validateCurrentStep() {
 
     case 2:
       if (!bookingState.barber) {
-        bookingState.barber = { id: 0, name: "Any Available Barber", imageUrl: "assets/images/scissors.svg" };
+        bookingState.barber = { id: 0, name: "Any Available Barber", imageUrl: "assets/icons/scissors.svg" };
       }
       return true;
 
@@ -810,6 +810,48 @@ function showConfirmationScreen(booking, payment) {
   const ref = booking ? booking.bookingReference : ('SC-' + Math.floor(100000 + Math.random() * 900000));
   const amount = booking ? (booking.totalAmount || bookingState.service.price) : bookingState.service.price;
   const isPaid = (payment && payment.status === 'PAID') || (booking && booking.paymentStatus === 'PAID');
+
+  // Synchronize new booking with admin console & persistent storage
+  try {
+    const newAdminBooking = {
+      id: (booking && booking.id) || Date.now(),
+      bookingReference: ref,
+      customerName: (bookingState.customer && bookingState.customer.fullName) || 'Online Customer',
+      customerPhone: (bookingState.customer && bookingState.customer.phone) || '+919876543210',
+      customerEmail: (bookingState.customer && bookingState.customer.email) || '',
+      serviceName: (bookingState.service && bookingState.service.name) || 'Regular Haircut',
+      barberName: (bookingState.barber && bookingState.barber.name) || 'Master Barber',
+      hairstyleName: (bookingState.hairstyle && bookingState.hairstyle.name) || 'Standard Cut',
+      appointmentDate: bookingState.date || new Date().toISOString().split('T')[0],
+      startTime: bookingState.timeSlot || '14:00',
+      totalAmount: Number(amount) || 250,
+      bookingStatus: 'CONFIRMED',
+      paymentStatus: isPaid ? 'PAID' : 'PENDING',
+      customerNotes: (bookingState.customer && bookingState.customer.notes) || 'Booked online via Website',
+      paymentMethod: isPaid ? 'UPI / Razorpay' : 'Pay at Salon',
+      isOffline: false,
+      createdAt: new Date().toISOString()
+    };
+
+    // Remove any cleared flag so newly booked customer records immediately show in admin
+    localStorage.removeItem('stylecut_bookings_cleared');
+
+    let adminBookings = [];
+    const rawAdmin = localStorage.getItem('stylecut_admin_bookings');
+    if (rawAdmin) {
+      try { adminBookings = JSON.parse(rawAdmin); } catch (e) { adminBookings = []; }
+    }
+    const existingIdx = adminBookings.findIndex(b => b.bookingReference === ref || (b.id && b.id === newAdminBooking.id));
+    if (existingIdx >= 0) {
+      adminBookings[existingIdx] = Object.assign({}, adminBookings[existingIdx], newAdminBooking);
+    } else {
+      adminBookings.unshift(newAdminBooking);
+    }
+    localStorage.setItem('stylecut_admin_bookings', JSON.stringify(adminBookings));
+    window.dispatchEvent(new Event('storage'));
+  } catch (syncErr) {
+    console.warn('Booking admin sync warning:', syncErr);
+  }
 
   const confBox = document.getElementById('confirmationBox');
   if (!confBox) return;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Sign In | StyleCut Atelier</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -103,18 +103,8 @@
             </div>
           </div>
 
-          <!-- Discrete Quick-Demo Chips & Forgot Password -->
+          <!-- Forgot Password -->
           <div class="quick-demo-row">
-            <div class="quick-demo-chips">
-              <button type="button" class="quick-demo-chip" onclick="fillDemo('client@example.com', 'Password@123', 'Client')">
-                <span>👤</span>
-                <span>Client Demo</span>
-              </button>
-              <button type="button" class="quick-demo-chip" onclick="fillDemo('admin@scissorsbarbers.in', 'Password@123', 'Admin')">
-                <span>⚡</span>
-                <span>Admin Demo</span>
-              </button>
-            </div>
             <a href="#" onclick="showForgot(event)" class="forgot-password-link">Forgot?</a>
           </div>
 
@@ -152,72 +142,164 @@
     </div>
   </footer>
 
+  <!-- Forgot / Reset Password Modal (Email OTP Flow) -->
+  <div id="forgotPasswordModal" class="forgot-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle" onclick="handleForgotBackdropClick(event)">
+    <div class="forgot-modal-dialog">
+      <button type="button" class="forgot-modal-close" onclick="closeForgotModal()" aria-label="Close reset password dialog">&times;</button>
+      <div class="forgot-modal-header">
+        <span class="forgot-modal-kicker">Email OTP Verification</span>
+        <h2 id="forgotModalTitle" class="forgot-modal-title">Reset Password</h2>
+        <p id="forgotModalSub" class="forgot-modal-sub">Enter your registered email to receive a 6-digit verification OTP.</p>
+      </div>
+
+      <!-- 3-Step Indicator -->
+      <div class="forgot-steps-bar" aria-label="Password reset progress">
+        <span class="forgot-step-pill active" id="forgotStepPill1">1. Send OTP</span>
+        <span class="forgot-step-pill" id="forgotStepPill2">2. Enter OTP</span>
+        <span class="forgot-step-pill" id="forgotStepPill3">3. Change Pass</span>
+      </div>
+
+      <div id="forgotInlineMsg" class="forgot-inline-msg" role="alert" aria-live="polite"></div>
+
+      <!-- Step 1: Enter Registered Email & Send OTP -->
+      <form id="forgotSendOtpForm" novalidate>
+        <div class="input-field-group">
+          <label class="input-field-label" for="forgotEmail">Registered Email</label>
+          <div class="input-field-wrapper">
+            <span class="input-field-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </span>
+            <input type="email" id="forgotEmail" class="input-field" placeholder="client@example.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="forgot-modal-actions">
+          <button type="button" class="forgot-cancel-btn" onclick="closeForgotModal()">Cancel</button>
+          <button type="submit" id="forgotSendOtpBtn" class="btn-atelier-submit forgot-submit-btn">
+            <span>Send OTP to Mail</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Step 2: Enter Email OTP -->
+      <form id="forgotVerifyOtpForm" style="display: none;" novalidate>
+        <div id="forgotDemoOtpBox" class="forgot-demo-otp-box" style="display: none;"></div>
+
+        <div class="input-field-group">
+          <label class="input-field-label" for="forgotOtpInput">6-Digit Email OTP</label>
+          <div class="input-field-wrapper">
+            <span class="input-field-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </span>
+            <input type="text" id="forgotOtpInput" class="input-field forgot-otp-input" placeholder="Enter 6-digit OTP" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+          </div>
+        </div>
+
+        <div class="forgot-otp-helper-row">
+          <button type="button" id="forgotChangeEmailBtn" class="forgot-text-action" onclick="setForgotStep(1)">&larr; Change Email</button>
+          <button type="button" id="forgotResendOtpBtn" class="forgot-text-action" onclick="resendForgotOtp()">Resend OTP</button>
+        </div>
+
+        <div class="forgot-modal-actions">
+          <button type="button" class="forgot-cancel-btn" onclick="closeForgotModal()">Cancel</button>
+          <button type="submit" id="forgotVerifyOtpBtn" class="btn-atelier-submit forgot-submit-btn">
+            <span>Verify OTP</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Step 3: Change Password (Unlocked After OTP Verification) -->
+      <form id="forgotResetPasswordForm" style="display: none;" novalidate>
+        <div class="input-field-group">
+          <label class="input-field-label" for="forgotNewPassword">New Password</label>
+          <div class="input-field-wrapper">
+            <span class="input-field-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </span>
+            <input type="password" id="forgotNewPassword" class="input-field" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password" style="padding-right: 42px;">
+            <button type="button" class="password-eye-btn" onclick="toggleFieldVisibility('forgotNewPassword', 'forgotEyeNew')" aria-label="Show or hide new password">
+              <svg id="forgotEyeNew" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="input-field-group">
+          <label class="input-field-label" for="forgotConfirmPassword">Confirm New Password</label>
+          <div class="input-field-wrapper">
+            <span class="input-field-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </span>
+            <input type="password" id="forgotConfirmPassword" class="input-field" placeholder="Repeat new password" required minlength="6" autocomplete="new-password" style="padding-right: 42px;">
+            <button type="button" class="password-eye-btn" onclick="toggleFieldVisibility('forgotConfirmPassword', 'forgotEyeConfirm')" aria-label="Show or hide confirm password">
+              <svg id="forgotEyeConfirm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="forgot-modal-actions">
+          <button type="button" class="forgot-cancel-btn" onclick="closeForgotModal()">Cancel</button>
+          <button type="submit" id="forgotSubmitBtn" class="btn-atelier-submit forgot-submit-btn">
+            <span>Change Password</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="js/three.min.js"></script>
-  <script src="js/spectral-drape.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/three.min.js" defer></script>
+  <script src="js/spectral-drape.js" defer></script>
 
-  <!-- Spectral Drape Background Initialization -->
+  <!-- Spectral Drape Background Initialization (Deferred so page slide finishes at 60/120fps) -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const pageWrap = document.querySelector('.login-page-wrap');
-      if (pageWrap && typeof initSpectralDrape === 'function') {
-        initSpectralDrape(pageWrap, {
-          colors: ['#6A4BFF', '#E4DBFF'], // Official React Bits Pro Spectral Violet & Crest
-          backgroundColor: '#0a0a0a',
-          density: 1.15,
-          dotSize: 1.0,
-          strands: 8,
-          amplitude: 1.0,
-          frequency: 1.0,
-          thickness: 0.72,
-          depth: 1.2,
-          softness: 0.65,
-          intensity: 1.25,
-          colorShift: 0.35,
-          tilt: -38,
-          turn: -42,
-          roll: 110,
-          speed: 0.95,
-          flow: 1.05,
-          interactive: true,
-          brush: 1.0,
-          brushRadius: 0.22,
-          clickRipples: true
-        });
-      }
+      setTimeout(() => {
+        const pageWrap = document.querySelector('.login-page-wrap');
+        if (pageWrap && typeof initSpectralDrape === 'function') {
+          initSpectralDrape(pageWrap, {
+            colors: ['#6A4BFF', '#E4DBFF'], // Official React Bits Pro Spectral Violet & Crest
+            backgroundColor: '#0a0a0a',
+            density: 1.15,
+            dotSize: 1.0,
+            strands: 8,
+            amplitude: 1.0,
+            frequency: 1.0,
+            thickness: 0.72,
+            depth: 1.2,
+            softness: 0.65,
+            intensity: 1.25,
+            colorShift: 0.35,
+            tilt: -38,
+            turn: -42,
+            roll: 110,
+            speed: 0.95,
+            flow: 1.05,
+            interactive: true,
+            brush: 1.0,
+            brushRadius: 0.22,
+            clickRipples: true
+          });
+        }
+      }, 240);
     });
   </script>
 
   <!-- Interactive Script -->
   <script>
-    function fillDemo(email, pass, label) {
-      const emailInput = document.getElementById('loginEmail');
-      const passInput = document.getElementById('loginPassword');
-      emailInput.value = email;
-      passInput.value = pass;
-
-      emailInput.style.borderColor = '#FFFFFF';
-      passInput.style.borderColor = '#FFFFFF';
-      setTimeout(() => {
-        emailInput.style.borderColor = '';
-        passInput.style.borderColor = '';
-      }, 700);
-
-      if (typeof showToast === 'function') {
-        showToast(`Filled ${label} demo credentials`);
-      }
-    }
-
-    function togglePasswordVisibility() {
-      const passInput = document.getElementById('loginPassword');
-      const eyeIcon = document.getElementById('eyeIcon');
+    function toggleFieldVisibility(inputId, iconId) {
+      const passInput = document.getElementById(inputId);
+      const eyeIcon = document.getElementById(iconId);
+      if (!passInput || !eyeIcon) return;
       if (passInput.type === 'password') {
         passInput.type = 'text';
         eyeIcon.innerHTML = `
@@ -233,14 +315,86 @@
       }
     }
 
-    function showForgot(e) {
-      e.preventDefault();
-      if (typeof showToast === 'function') {
-        showToast('Demo Mode: Click "Client Demo" or use Password@123');
-      } else {
-        alert('Demo Mode: Click "Client Demo" or use Password@123');
+    function togglePasswordVisibility() {
+      toggleFieldVisibility('loginPassword', 'eyeIcon');
+    }
+
+    function setForgotStep(step) {
+      const f1 = document.getElementById('forgotSendOtpForm');
+      const f2 = document.getElementById('forgotVerifyOtpForm');
+      const f3 = document.getElementById('forgotResetPasswordForm');
+      const p1 = document.getElementById('forgotStepPill1');
+      const p2 = document.getElementById('forgotStepPill2');
+      const p3 = document.getElementById('forgotStepPill3');
+      const sub = document.getElementById('forgotModalSub');
+
+      if (f1) f1.style.display = step === 1 ? 'block' : 'none';
+      if (f2) f2.style.display = step === 2 ? 'block' : 'none';
+      if (f3) f3.style.display = step === 3 ? 'block' : 'none';
+
+      [p1, p2, p3].forEach((pill, idx) => {
+        if (!pill) return;
+        pill.classList.remove('active', 'done');
+        if (idx + 1 < step) pill.classList.add('done');
+        else if (idx + 1 === step) pill.classList.add('active');
+      });
+
+      if (sub) {
+        if (step === 1) sub.textContent = 'Enter your registered email to receive a 6-digit verification OTP.';
+        else if (step === 2) sub.textContent = 'Check your email inbox and enter the 6-digit OTP below.';
+        else sub.textContent = 'OTP verified! Enter your new password below.';
       }
     }
+
+    function showForgot(e) {
+      if (e) e.preventDefault();
+      const modal = document.getElementById('forgotPasswordModal');
+      const loginEmailEl = document.getElementById('loginEmail');
+      const forgotEmailEl = document.getElementById('forgotEmail');
+      const forgotOtpEl = document.getElementById('forgotOtpInput');
+      const forgotNewEl = document.getElementById('forgotNewPassword');
+      const forgotConfirmEl = document.getElementById('forgotConfirmPassword');
+      const demoBox = document.getElementById('forgotDemoOtpBox');
+      const inlineMsg = document.getElementById('forgotInlineMsg');
+
+      if (!modal) return;
+      if (inlineMsg) {
+        inlineMsg.className = 'forgot-inline-msg';
+        inlineMsg.textContent = '';
+      }
+      if (demoBox) {
+        demoBox.style.display = 'none';
+        demoBox.innerHTML = '';
+      }
+      if (forgotEmailEl && loginEmailEl && loginEmailEl.value.trim()) {
+        forgotEmailEl.value = loginEmailEl.value.trim();
+      }
+      if (forgotOtpEl) forgotOtpEl.value = '';
+      if (forgotNewEl) forgotNewEl.value = '';
+      if (forgotConfirmEl) forgotConfirmEl.value = '';
+      if (typeof resetForgotOtpFlowState === 'function') resetForgotOtpFlowState();
+
+      setForgotStep(1);
+      modal.classList.add('open');
+      setTimeout(() => {
+        if (forgotEmailEl) forgotEmailEl.focus();
+      }, 60);
+    }
+
+    function closeForgotModal() {
+      const modal = document.getElementById('forgotPasswordModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function handleForgotBackdropClick(e) {
+      if (e.target && e.target.id === 'forgotPasswordModal') {
+        closeForgotModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeForgotModal();
+    });
   </script>
 </body>
 </html>

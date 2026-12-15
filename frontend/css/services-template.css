@@ -1,0 +1,563 @@
+/* ==========================================================================
+   StyleCut by Scissors - Services Page Luxury Editorial Template
+   Strict Monochromatic Palette:
+   - --palette-100: #EDEFF0 (Pale Mist / Platinum Light)
+   - --palette-200: #C2C9CC (Soft Silver Slate)
+   - --palette-300: #9BA3A8 (Cool Slate Grey)
+   - --palette-400: #7B8285 (Mid Slate Grey)
+   - --palette-500: #595F61 (Charcoal Slate Grey)
+   - --palette-600: #38383D (Deep Charcoal Anthracite)
+   - --palette-700: #19181C (Deep Dark Obsidian / Near Black)
+   ========================================================================== */
+
+/* Page Container */
+.services-page-wrap {
+  background-color: var(--palette-100, #EDEFF0);
+  min-height: 100vh;
+  color: var(--palette-700, #19181C);
+}
+
+/* --------------------------------------------------------------------------
+   1. HERO EDITORIAL HEADER
+   -------------------------------------------------------------------------- */
+.sc-hero {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--palette-100, #EDEFF0) 100%);
+  border-bottom: 1px solid var(--palette-200, #C2C9CC);
+  padding: 64px 0 52px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.sc-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba(194, 201, 204, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.sc-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.sc-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--palette-700, #19181C);
+  color: var(--palette-100, #EDEFF0);
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 12px rgba(25, 24, 28, 0.15);
+}
+
+.sc-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.sc-hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--palette-700, #19181C);
+  margin-bottom: 16px;
+}
+
+.sc-hero-title span {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 0.88em;
+  color: var(--palette-600, #38383D);
+  margin-top: 4px;
+}
+
+.sc-hero-subtitle {
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--palette-500, #595F61);
+  max-width: 720px;
+  margin: 0 auto 32px;
+}
+
+/* Stats Badges Deck */
+.sc-stats-deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.sc-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #FFFFFF;
+  border: 1px solid var(--palette-200, #C2C9CC);
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.sc-stat-badge strong {
+  color: var(--palette-700, #19181C);
+  font-weight: 800;
+}
+
+.sc-stat-badge span {
+  color: var(--palette-500, #595F61);
+}
+
+/* --------------------------------------------------------------------------
+   2. ATELIER SERVICE PILLARS (The 4 Commitments)
+   -------------------------------------------------------------------------- */
+.sc-pillars-section {
+  padding: 44px 0 20px;
+}
+
+.sc-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.sc-pillar-box {
+  background: #FFFFFF;
+  border: 1px solid var(--palette-200, #C2C9CC);
+  border-radius: 14px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.sc-pillar-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--palette-400, #7B8285);
+  box-shadow: 0 8px 20px rgba(25, 24, 28, 0.08);
+}
+
+.sc-pillar-icon {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.sc-pillar-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--palette-700, #19181C);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.sc-pillar-desc {
+  font-size: 0.82rem;
+  color: var(--palette-500, #595F61);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. UPGRADED SERVICE CARDS
+   -------------------------------------------------------------------------- */
+.sc-menu-section {
+  padding: 36px 0 64px;
+}
+
+.sc-section-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.sc-section-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--palette-500, #595F61);
+  margin-bottom: 8px;
+}
+
+.sc-section-title {
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--palette-700, #19181C);
+  margin-bottom: 10px;
+}
+
+.sc-section-desc {
+  font-size: 0.96rem;
+  color: var(--palette-500, #595F61);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.sc-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.sc-card {
+  background: #FFFFFF;
+  border: 1px solid var(--palette-200, #C2C9CC);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.sc-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--palette-700, #19181C);
+  box-shadow: 0 14px 34px rgba(25, 24, 28, 0.12);
+}
+
+.sc-card.featured {
+  border: 2px solid var(--palette-700, #19181C);
+  box-shadow: 0 8px 28px rgba(25, 24, 28, 0.12);
+}
+
+/* Badges */
+.sc-card-badge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: var(--palette-700, #19181C);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 10px rgba(25, 24, 28, 0.2);
+}
+
+.sc-card-badge.gold {
+  background: #000000;
+  color: #FBBF24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* Card Header */
+.sc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.sc-card-title {
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--palette-700, #19181C);
+  margin: 0;
+  flex: 1;
+}
+
+.sc-card-price {
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--palette-700, #19181C);
+  white-space: nowrap;
+}
+
+.sc-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--palette-400, #7B8285);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.sc-card-desc {
+  font-size: 0.88rem;
+  color: var(--palette-500, #595F61);
+  line-height: 1.55;
+  margin-bottom: 18px;
+  min-height: 42px;
+}
+
+/* Inclusions Checklist */
+.sc-inclusions {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px dashed var(--palette-200, #C2C9CC);
+  padding-top: 16px;
+  flex-grow: 1;
+}
+
+.sc-inclusion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--palette-600, #38383D);
+  line-height: 1.45;
+}
+
+.sc-check-icon {
+  width: 15px;
+  height: 15px;
+  color: #10B981;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Card Action Button */
+.sc-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  background: var(--palette-700, #19181C);
+  color: #FFFFFF;
+  border: 1px solid var(--palette-700, #19181C);
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(25, 24, 28, 0.12);
+}
+
+.sc-card-btn:hover {
+  background: #000000;
+  border-color: #000000;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(25, 24, 28, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   4. TRANSPARENT ATELIER GUARANTEES
+   -------------------------------------------------------------------------- */
+.sc-guarantees-section {
+  padding: 56px 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--palette-200, #C2C9CC);
+  border-bottom: 1px solid var(--palette-200, #C2C9CC);
+}
+
+.sc-guarantees-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.sc-guarantee-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.sc-guarantee-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--palette-100, #EDEFF0);
+  border: 1px solid var(--palette-200, #C2C9CC);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.sc-guarantee-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--palette-700, #19181C);
+  margin-bottom: 4px;
+}
+
+.sc-guarantee-desc {
+  font-size: 0.82rem;
+  color: var(--palette-500, #595F61);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. SERVICE FAQS ACCORDION
+   -------------------------------------------------------------------------- */
+.sc-faq-section {
+  padding: 64px 0 72px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.sc-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.sc-faq-item {
+  background: #FFFFFF;
+  border: 1px solid var(--palette-200, #C2C9CC);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.sc-faq-item.active {
+  border-color: var(--palette-700, #19181C);
+  box-shadow: 0 4px 14px rgba(25, 24, 28, 0.06);
+}
+
+.sc-faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--palette-700, #19181C);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.sc-faq-trigger:hover {
+  color: #000000;
+}
+
+.sc-faq-chevron {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+
+.sc-faq-item.active .sc-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.sc-faq-answer {
+  padding: 0 22px 18px;
+  font-size: 0.88rem;
+  color: var(--palette-500, #595F61);
+  line-height: 1.6;
+  display: none;
+}
+
+.sc-faq-item.active .sc-faq-answer {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .sc-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sc-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sc-guarantees-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sc-services-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .sc-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .sc-guarantees-grid {
+    grid-template-columns: 1fr;
+  }
+  .sc-hero {
+    padding: 36px 0 32px;
+  }
+  .sc-hero-title {
+    font-size: 1.9rem;
+  }
+  .sc-stats-deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sc-stat-badge {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .sc-card {
+    padding: 20px 16px;
+  }
+  .sc-card-btn,
+  .sc-faq-trigger {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 375px) {
+  .sc-stats-deck {
+    grid-template-columns: 1fr;
+  }
+}

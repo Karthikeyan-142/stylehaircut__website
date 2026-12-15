@@ -55,6 +55,13 @@ public class AdminController {
         return ResponseEntity.ok(adminService.updateBookingStatus(id, dto.getStatus()));
     }
 
+    @PutMapping("/bookings/{id}/payment")
+    public ResponseEntity<BookingDto.BookingResponse> updateBookingPayment(
+            @PathVariable Long id,
+            @RequestBody AdminDto.BookingPaymentUpdateDto dto) {
+        return ResponseEntity.ok(adminService.updateBookingPayment(id, dto.getPaymentStatus()));
+    }
+
     @GetMapping("/payments")
     public ResponseEntity<List<PaymentTransaction>> getAllPayments() {
         return ResponseEntity.ok(paymentService.getAllPayments());
@@ -72,6 +79,16 @@ public class AdminController {
         return ResponseEntity.ok(catalogService.toggleHairstyleActive(id));
     }
 
+    @GetMapping("/barbers")
+    public ResponseEntity<List<Barber>> getAllBarbers() {
+        return ResponseEntity.ok(catalogService.getAllBarbers());
+    }
+
+    @PostMapping("/barbers")
+    public ResponseEntity<Barber> createBarber(@RequestBody AdminDto.BarberCreateDto dto) {
+        return ResponseEntity.status(201).body(catalogService.createBarber(dto));
+    }
+
     @PutMapping("/barbers/{id}")
     public ResponseEntity<Barber> updateBarber(
             @PathVariable Long id,
@@ -79,8 +96,38 @@ public class AdminController {
         return ResponseEntity.ok(catalogService.updateBarber(id, dto));
     }
 
+    @DeleteMapping("/barbers/{id}")
+    public ResponseEntity<Void> deleteBarber(@PathVariable Long id) {
+        catalogService.deleteBarber(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/notifications")
     public ResponseEntity<List<NotificationDto.NotificationLogDto>> getNotificationLogs() {
         return ResponseEntity.ok(notificationService.getAllLogs());
+    }
+
+    @DeleteMapping("/bookings/{id}")
+    public ResponseEntity<Void> deleteBooking(@PathVariable Long id) {
+        adminService.deleteBooking(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/bookings/clear")
+    public ResponseEntity<Void> clearAllBookings() {
+        adminService.clearAllBookings();
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/notifications/clear")
+    public ResponseEntity<Void> clearAllNotifications() {
+        adminService.clearAllNotificationLogs();
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/data/clear")
+    public ResponseEntity<Void> clearAllData() {
+        adminService.clearAllData();
+        return ResponseEntity.noContent().build();
     }
 }

@@ -2,18 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Salon Administration &amp; Operations Studio | StyleCut by Scissors</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Owner Dashboard &amp; Financial Suite | StyleCut by Scissors</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/account-dropdown.css">
-  <link rel="stylesheet" href="css/admin-website.css">
+  <link rel="stylesheet" href="css/admin-website.css?v=20261130_v9">
+  <link rel="stylesheet" href="css/owner-dashboard.css?v=20261118_v13">
+  <script>
+    (function enforceAdminAccess() {
+      try {
+        var token = localStorage.getItem('stylecut_token');
+        var rawUser = localStorage.getItem('stylecut_user');
+        var user = rawUser ? JSON.parse(rawUser) : null;
+        var email = user && user.email ? String(user.email).trim().toLowerCase() : '';
+        var isAdmin = user && (user.role === 'ROLE_ADMIN' || (Array.isArray(user.roles) && user.roles.indexOf('ROLE_ADMIN') !== -1));
+        if (!token || !user || email !== 'admin123@gmail.com' || !isAdmin) {
+          document.documentElement.style.visibility = 'hidden';
+          if (user && email && email !== 'admin123@gmail.com') {
+            window.location.replace('my-bookings.html');
+          } else {
+            window.location.replace('login.html?redirect=admin.html');
+          }
+        }
+      } catch (e) {
+        window.location.replace('login.html?redirect=admin.html');
+      }
+    })();
+  </script>
 </head>
 <body class="admin-website-body">
 
-  <!-- Header & Navigation (Matching Website Look) -->
+  <!-- Header & Navigation (Matching Luxury Atelier Theme) -->
   <header class="header">
     <div class="container header-container">
       <a href="index.html" class="brand-logo" aria-label="StyleCut Home">
@@ -30,6 +52,7 @@
           <li><a href="hairstyles.html" class="nav-link">HAIRSTYLES</a></li>
           <li><a href="services.html" class="nav-link">SERVICES</a></li>
           <li><a href="barbers.html" class="nav-link">BARBERS</a></li>
+          <li><a href="contact.html" class="nav-link">ABOUT &amp; CONTACT</a></li>
           <li><a href="admin.html" class="nav-link active">ADMIN CONSOLE</a></li>
         </ul>
       </nav>
@@ -53,6 +76,7 @@
     <a href="hairstyles.html" class="nav-link">HAIRSTYLES</a>
     <a href="services.html" class="nav-link">SERVICES</a>
     <a href="barbers.html" class="nav-link">BARBERS</a>
+    <a href="contact.html" class="nav-link">ABOUT &amp; CONTACT</a>
     <a href="admin.html" class="nav-link active">ADMIN CONSOLE</a>
     <a href="my-bookings.html" class="nav-link">My Bookings</a>
     <a href="booking.html" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
@@ -66,47 +90,112 @@
     <!-- LEFT SIDEBAR NAVIGATION (With Open/Close Option) -->
     <aside class="admin-sidebar" aria-label="Admin Navigation Sidebar">
       
-      <!-- Sidebar Open/Close Toggle Header -->
+      <!-- Sidebar Open/Close Toggle Header with Right-Side Logo -->
       <div class="sidebar-toggle-row">
+        <span class="sidebar-mobile-active-pill" id="sidebarMobileActiveLabel">1. Dashboard Overview</span>
         <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="Toggle Navigation Sidebar" title="Collapse or Expand Navigation Menu">
           <svg id="sidebarToggleIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
           <span id="sidebarToggleText">Collapse Menu</span>
         </button>
-        <span class="sidebar-brand-tag">Atelier</span>
+        
+        <!-- Logo on the Right Side -->
+        <a href="index.html" class="sidebar-logo-right" title="StyleCut Atelier Studio">
+          <span class="sidebar-logo-text">StyleCut</span>
+          <img src="assets/icons/scissors.svg" alt="StyleCut Scissors" class="sidebar-logo-img">
+        </a>
       </div>
 
-      <!-- Studio Header Card -->
-      <div class="sidebar-top-card">
-        <h2 class="sidebar-title">Salon Operations</h2>
-        <div class="sidebar-live-pill">
-          <span class="sidebar-live-dot"></span>
-          <span>Live &bull; Port 8085</span>
-        </div>
-      </div>
-
-      <!-- Navigation Section: Core Operations -->
-      <div class="sidebar-menu-label">Operations &amp; Revenue</div>
+      <!-- Navigation Section: 8 OWNER DASHBOARD SECTIONS -->
+      <div class="sidebar-menu-label">Owner Financial Suite</div>
       <nav class="sidebar-nav-list" role="tablist">
         
-        <!-- 1. Profit & Financials -->
-        <button type="button" class="admin-nav-item active" data-target="viewProfit" role="tab" aria-selected="true" title="Profit & Revenue Intelligence">
+        <!-- 1. Dashboard Overview -->
+        <button type="button" class="admin-nav-item active" data-target="viewOverview" role="tab" aria-selected="true" title="Daily, Weekly, Monthly & Yearly Income">
+          <div class="admin-nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>1. Dashboard Overview</span>
+          </div>
+          <span class="admin-nav-badge">Live</span>
+        </button>
+
+        <!-- 2. Customer Records -->
+        <button type="button" class="admin-nav-item" data-target="viewCustomers" role="tab" aria-selected="false" title="Customer Name, Date, Haircut, Barber & Amount">
+          <div class="admin-nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>2. Customer Records</span>
+          </div>
+          <span class="admin-nav-badge" id="sidebarCustomerCount">11</span>
+        </button>
+
+        <!-- 3. Income Management -->
+        <button type="button" class="admin-nav-item" data-target="viewIncome" role="tab" aria-selected="false" title="Daily, Weekly, Monthly Income Reports">
           <div class="admin-nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-            <span>Profit &amp; Revenue</span>
+            <span>3. Income Management</span>
+          </div>
+          <span class="admin-nav-badge">Ledgers</span>
+        </button>
+
+        <!-- 4. Barber Management -->
+        <button type="button" class="admin-nav-item" data-target="viewBarbers" role="tab" aria-selected="false" title="Who performed each haircut and their performance">
+          <div class="admin-nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="7" r="4"></circle><path d="M6 21v-2a6 6 0 0 1 12 0v2"></path></svg>
+            <span>4. Barber Performance</span>
+          </div>
+          <span class="admin-nav-badge" id="sidebarBarberCount">4 Stylists</span>
+        </button>
+
+        <!-- 5. Expense Management -->
+        <button type="button" class="admin-nav-item" data-target="viewExpenses" role="tab" aria-selected="false" title="Rent, Electricity, Salary and Other Expenses">
+          <div class="admin-nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <span>5. Expense Management</span>
+          </div>
+          <span class="admin-nav-badge">Overhead</span>
+        </button>
+
+        <!-- 6. Profit Calculation -->
+        <button type="button" class="admin-nav-item" data-target="viewProfitCalc" role="tab" aria-selected="false" title="Total Income minus Total Expenses">
+          <div class="admin-nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><line x1="12" y1="6" x2="12" y2="8"></line><line x1="12" y1="16" x2="12" y2="18"></line></svg>
+            <span>6. Profit Calculation</span>
           </div>
           <span class="admin-nav-badge">65% Net</span>
         </button>
 
-        <!-- 2. Appointments -->
-        <button type="button" class="admin-nav-item" data-target="viewBookings" role="tab" aria-selected="false" title="Client Appointments">
+        <!-- 7. Payment History -->
+        <button type="button" class="admin-nav-item" data-target="viewPayments" role="tab" aria-selected="false" title="Cash, UPI, Card and Pending Payments">
           <div class="admin-nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-            <span>Appointments</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            <span>7. Payment History</span>
           </div>
-          <span class="admin-nav-badge" id="sidebarBookingCount">4</span>
+          <span class="admin-nav-badge" id="sidebarPaymentCount">Verified</span>
         </button>
 
-        <!-- 3. Services & Pricing -->
+        <!-- 8. Reports & Downloads -->
+        <button type="button" class="admin-nav-item" data-target="viewReports" role="tab" aria-selected="false" title="Download Daily, Weekly and Monthly PDF/Excel Reports">
+          <div class="admin-nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>8. Reports &amp; Exports</span>
+          </div>
+          <span class="admin-nav-badge">PDF / Excel</span>
+        </button>
+
+        <!-- 9. Customer Feedback & Problem Center -->
+        <button type="button" class="admin-nav-item" data-target="viewFeedback" role="tab" aria-selected="false" title="Customer Reviews, Satisfaction & Problem Resolution">
+          <div class="admin-nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+            <span>9. Customer Feedback</span>
+          </div>
+          <span class="admin-nav-badge red" id="sidebarProblemCount" style="background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5;">3 Issues</span>
+        </button>
+
+      </nav>
+
+      <!-- Secondary Catalog Navigation -->
+      <div class="sidebar-menu-label" style="margin-top:14px;">Salon Catalogs</div>
+      <nav class="sidebar-nav-list" role="tablist">
+        
         <button type="button" class="admin-nav-item" data-target="viewServices" role="tab" aria-selected="false" title="Services & Tariffs">
           <div class="admin-nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
@@ -115,7 +204,6 @@
           <span class="admin-nav-badge" id="sidebarServiceCount">6</span>
         </button>
 
-        <!-- 4. Hairstyles Catalog -->
         <button type="button" class="admin-nav-item" data-target="viewHairstyles" role="tab" aria-selected="false" title="Hairstyles Catalog">
           <div class="admin-nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
@@ -124,29 +212,10 @@
           <span class="admin-nav-badge" id="sidebarHairstyleCount">5</span>
         </button>
 
-        <!-- 5. Master Barbers -->
-        <button type="button" class="admin-nav-item" data-target="viewBarbers" role="tab" aria-selected="false" title="Master Barbers & Roster">
-          <div class="admin-nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-            <span>Master Barbers</span>
-          </div>
-          <span class="admin-nav-badge" id="sidebarBarberCount">4</span>
-        </button>
-
-        <!-- 6. Payments & Refunds -->
-        <button type="button" class="admin-nav-item" data-target="viewPayments" role="tab" aria-selected="false" title="Payments & Reconciliation">
-          <div class="admin-nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
-            <span>Payments &amp; Refunds</span>
-          </div>
-          <span class="admin-nav-badge" id="sidebarPaymentCount">4</span>
-        </button>
-
-        <!-- 7. WhatsApp Logs -->
         <button type="button" class="admin-nav-item" data-target="viewNotifications" role="tab" aria-selected="false" title="WhatsApp Cloud API Logs">
           <div class="admin-nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            <span>WhatsApp Logs</span>
+            <span>WhatsApp Cloud API</span>
           </div>
           <span class="admin-nav-badge" id="sidebarNotificationCount">3</span>
         </button>
@@ -155,14 +224,19 @@
 
       <!-- Sidebar Quick Actions Bottom Card -->
       <div class="sidebar-actions-card">
-        <button type="button" class="sidebar-action-btn primary" onclick="openOfflineCustomerModal()" title="Add customer who entered directly into the shop">
+        <button type="button" class="sidebar-action-btn primary" onclick="openWalkinCustomerModal()" title="Admit walk-in customer into salon chair">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          <span>New Customer (Offline)</span>
+          <span>Walk-in Customer</span>
         </button>
 
         <button type="button" id="adminRefreshBtn" class="sidebar-action-btn secondary" onclick="loadDashboardData()" title="Re-sync data from server">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
           <span>Sync Data</span>
+        </button>
+
+        <button type="button" class="sidebar-action-btn danger" onclick="openClearDataModal()" title="Purge test records or clear salon data">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+          <span>Clear Data</span>
         </button>
       </div>
 
@@ -172,159 +246,201 @@
     <main class="admin-content-pane">
 
       <!-- ====================================================================
-           SECTION 1: SALON PROFIT & REVENUE EXECUTIVE COCKPIT
+           SECTION 1: DASHBOARD OVERVIEW (Daily, Weekly, Monthly & Yearly Income)
            ==================================================================== -->
-      <div id="viewProfit" class="admin-section-pane active">
+      <div id="viewOverview" class="admin-section-pane active">
         
-        <!-- Header Banner -->
         <div class="pane-header-card">
           <div class="pane-header-info">
-            <span class="pane-breadcrumb">Operations / Financial Accounting &amp; Ledger</span>
+            <span class="pane-breadcrumb">Owner Financial Suite / Income Velocity</span>
             <h1 class="pane-title">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-              Profit &amp; Revenue Analytics
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              Dashboard Overview
             </h1>
             <p class="pane-subtitle">
-              Professional salon financial accounting: track clean take-home profits, master barber payout commissions, supplies costs, and period performance benchmarks.
+              Executive income overview tracking daily, weekly, monthly, and yearly revenue with chair occupancy and live salon metrics.
             </p>
           </div>
 
           <div class="pane-header-actions">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="openProfitDeepModal('monthly')">
-              <span>Full Accounting Ledger &rarr;</span>
+            <button type="button" class="btn btn-secondary btn-sm danger-outline" onclick="openClearDataModal()" title="Purge test records or reset salon data">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Clear Data</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openWalkinCustomerModal()">
+              <span>Walk-in Customer</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openReportsQuickDownload('daily')">
+              <span>📥 Daily Z-Report</span>
             </button>
           </div>
         </div>
 
-        <!-- Profit Cockpit Shell -->
-        <div class="profit-cockpit-shell">
-          
-          <!-- Period Horizon Switcher Tabs -->
-          <div class="profit-horizon-rail" role="tablist">
-            <button type="button" class="horizon-tab-btn active" data-period="weekly" onclick="setProfitPeriod('weekly')">
-              <span>📅 This Week (7 Days)</span>
-            </button>
-            <button type="button" class="horizon-tab-btn" data-period="monthly" onclick="setProfitPeriod('monthly')">
-              <span>🗓️ This Month (30 Days)</span>
-            </button>
-            <button type="button" class="horizon-tab-btn" data-period="yearly" onclick="setProfitPeriod('yearly')">
-              <span>🏛️ Full Year (2026 Run-Rate)</span>
-            </button>
-            <button type="button" class="horizon-tab-btn" data-period="comparison" onclick="setProfitPeriod('comparison')">
-              <span>📊 Compare All Periods Side-by-Side</span>
-            </button>
-          </div>
-
-          <!-- 3 DOMINANT FINANCIAL HERO CARDS (Proper Template) -->
-          <div id="profitHeroContainer" class="profit-hero-grid">
-            <!-- Rendered dynamically by admin-website.js -->
-          </div>
-
-          <!-- FINANCIAL SPLIT GAUGE (Waterfall Meter) -->
-          <div id="profitWaterfallContainer" class="profit-waterfall-card">
-            <!-- Rendered dynamically by admin-website.js -->
-          </div>
-
-          <!-- BREAKDOWN PANES -->
-          <!-- 1. Weekly Performance Track -->
-          <div id="paneWeekly" class="breakdown-pane active">
-            <div id="weeklyBreakdownContent">
-              <!-- Rendered dynamically by admin-website.js -->
-            </div>
-          </div>
-
-          <!-- 2. Monthly Performance Track -->
-          <div id="paneMonthly" class="breakdown-pane">
-            <div id="monthlyBreakdownContent">
-              <!-- Rendered dynamically by admin-website.js -->
-            </div>
-          </div>
-
-          <!-- 3. Yearly Performance Track -->
-          <div id="paneYearly" class="breakdown-pane">
-            <div id="yearlyBreakdownContent">
-              <!-- Rendered dynamically by admin-website.js -->
-            </div>
-          </div>
-
-          <!-- 4. Comparison Matrix -->
-          <div id="paneComparison" class="breakdown-pane">
-            <div class="comparison-table-wrap">
-              <table class="comparison-table">
-                <thead>
-                  <tr>
-                    <th style="width:28%;">Executive Financial Metric</th>
-                    <th style="width:18%;">This Week (7 Days)</th>
-                    <th style="width:18%;">This Month (30 Days)</th>
-                    <th style="width:18%;">Full Year (2026 Pace)</th>
-                    <th style="width:18%;">Benchmark Standard</th>
-                  </tr>
-                </thead>
-                <tbody id="comparisonTableBody">
-                  <!-- Rendered dynamically by admin-website.js -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- INTERACTIVE SALON PROFIT ESTIMATOR -->
-          <div id="profitSimulatorContainer" class="profit-calc-card">
-            <!-- Rendered dynamically by admin-website.js -->
-          </div>
-
+        <!-- 4 Dominant Income Velocity Cards (Daily, Weekly, Monthly, Yearly) -->
+        <div class="overview-hero-grid" id="overviewKpiGrid">
+          <!-- Rendered dynamically by admin-website.js -->
         </div>
+
+        <!-- Secondary Quick Operational Stats -->
+        <div class="secondary-stats-deck" id="overviewSecondaryStats">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- Dynamic Income Trajectory Chart (Daily / Weekly / Monthly Switcher) -->
+        <div class="overview-chart-card">
+          <div class="chart-header-row">
+            <div class="chart-title-wrap">
+              <h3 id="overviewVelocityTitle">7-Day Revenue Velocity (Monday - Sunday)</h3>
+              <p id="overviewVelocitySubtitle">Daily haircut income, completed client bookings, and peak atelier days.</p>
+            </div>
+            <div class="chart-header-controls">
+              <div class="velocity-toggle-pills" role="tablist" aria-label="Revenue Velocity Horizon">
+                <button type="button" class="velocity-pill" data-horizon="daily" onclick="switchRevenueVelocity('daily')" role="tab" aria-selected="false">Daily</button>
+                <button type="button" class="velocity-pill active" data-horizon="weekly" onclick="switchRevenueVelocity('weekly')" role="tab" aria-selected="true">Weekly</button>
+                <button type="button" class="velocity-pill" data-horizon="monthly" onclick="switchRevenueVelocity('monthly')" role="tab" aria-selected="false">Monthly</button>
+              </div>
+              <span class="kpi-badge positive" id="overviewVelocityBadge">✓ 65% Net Profit Retained</span>
+            </div>
+          </div>
+
+          <div class="income-bars-container" id="overviewBarsContainer">
+            <!-- Rendered dynamically by admin-website.js -->
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--palette-500); padding-top:6px;">
+            <span id="overviewVelocityFooterNote">Atelier Operating Hours: 09:00 - 21:00 Daily</span>
+            <span id="overviewVelocityFooterTotal">Total 7-Day Gross: <strong>₹28,500</strong></span>
+          </div>
+        </div>
+
+        <!-- Recent Client Admissions Stream -->
+        <div class="admin-data-card" style="margin-top:24px;">
+          <div class="admin-data-card-header">
+            <div class="admin-data-card-title">
+              <h3>Recent Client Activity &amp; Live In-Chair Status</h3>
+              <p>Latest haircut admissions, styling requests, and payment settlement confirmations.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchMainTab('viewCustomers')">
+              View All Customer Records &rarr;
+            </button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-website-table">
+              <thead>
+                <tr>
+                  <th>Client Name</th>
+                  <th>Service Requested</th>
+                  <th>Master Stylist</th>
+                  <th>Time / Date</th>
+                  <th>Fare (₹)</th>
+                  <th>Chair Stage</th>
+                </tr>
+              </thead>
+              <tbody id="overviewRecentActivityBody">
+                <!-- Rendered dynamically by admin-website.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
       </div>
 
       <!-- ====================================================================
-           SECTION 2: APPOINTMENTS - INTERACTIVE EASY-MANAGEMENT TABLE VIEW
+           SECTION 2: CUSTOMER RECORDS (Name, Date, Haircut, Barber, Amount)
            ==================================================================== -->
-      <div id="viewBookings" class="admin-section-pane">
+      <div id="viewCustomers" class="admin-section-pane">
         
         <div class="pane-header-card">
           <div class="pane-header-info">
-            <span class="pane-breadcrumb">Operations / Salon Schedule &amp; Reception Desk</span>
+            <span class="pane-breadcrumb">Operations / Client Register &amp; Haircut History</span>
             <h1 class="pane-title">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              Appointments &amp; Schedules
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              Customer Records
             </h1>
             <p class="pane-subtitle">
-              Interactive salon reception table: change client statuses directly inline, toggle payments, read haircut styling notes, and send instant WhatsApp confirmations.
+              Comprehensive customer database tracking customer name, appointment date, haircut requested, assigned master barber, and billing amount.
             </p>
           </div>
 
           <div class="pane-header-actions">
-            <button type="button" class="btn btn-primary" onclick="openOfflineCustomerModal()">
+            <button type="button" class="btn btn-secondary danger-outline" onclick="openClearDataModal()" title="Purge test records or clear customer bookings">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              <span>Clear Data</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openWalkinCustomerModal()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              <span>New Customer (Offline)</span>
+              <span>Walk-in Customer</span>
             </button>
           </div>
         </div>
 
-        <!-- Salon Table Management Summary Ribbon (Live Counters) -->
+        <!-- 2 PRIMARY CUSTOMER RECORD OPTIONS: APPOINTMENT CUSTOMERS & WALKIN CUSTOMERS -->
+        <div class="customer-type-tabs-container">
+          <div class="customer-type-tabs" role="tablist" aria-label="Customer Record Classification">
+            <button type="button" class="cust-type-pill active" data-type="ALL" onclick="switchCustomerRecordType('ALL')" id="tabAllCustomers">
+              <span class="pill-icon">👥</span>
+              <div class="pill-text-wrap">
+                <span class="pill-label">All Customers</span>
+                <span class="pill-hint">Master Combined Register</span>
+              </div>
+              <span class="pill-badge" id="countAllCust">0</span>
+            </button>
+
+            <button type="button" class="cust-type-pill" data-type="APPOINTMENT" onclick="switchCustomerRecordType('APPOINTMENT')" id="tabApptCustomers">
+              <span class="pill-icon">📅</span>
+              <div class="pill-text-wrap">
+                <span class="pill-label">Appointment Customers</span>
+                <span class="pill-hint">Online Pre-Booked &amp; Confirmed Slots</span>
+              </div>
+              <span class="pill-badge" id="countApptCust">0</span>
+            </button>
+
+            <button type="button" class="cust-type-pill" data-type="WALKIN" onclick="switchCustomerRecordType('WALKIN')" id="tabWalkinCustomers">
+              <span class="pill-icon">⚡</span>
+              <div class="pill-text-wrap">
+                <span class="pill-label">Walk-in Customers</span>
+                <span class="pill-hint">In-Salon Immediate Counter Clients</span>
+              </div>
+              <span class="pill-badge" id="countWalkinCust">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Strip Ribbon -->
         <div id="bookingsSummaryBar" class="mgmt-summary-strip">
           <!-- Rendered dynamically by admin-website.js -->
         </div>
 
-        <!-- Bookings Toolbar: Search, Status Filters & View Mode Switcher -->
+        <!-- Toolbar: Filters, Search, View Switcher -->
         <div class="bookings-toolbar">
           <div class="bookings-filter-tabs">
-            <button type="button" class="booking-filter-btn active" data-status="ALL" onclick="filterBookingsByStatus('ALL')">All Clients</button>
+            <button type="button" class="booking-filter-btn active" data-status="ALL" onclick="filterBookingsByStatus('ALL')">All Customers</button>
             <button type="button" class="booking-filter-btn" data-status="TODAY" onclick="filterBookingsByStatus('TODAY')">Today's Schedule</button>
             <button type="button" class="booking-filter-btn" data-status="IN_CHAIR" onclick="filterBookingsByStatus('IN_CHAIR')">✂️ In Chair</button>
             <button type="button" class="booking-filter-btn" data-status="CONFIRMED" onclick="filterBookingsByStatus('CONFIRMED')">Confirmed</button>
             <button type="button" class="booking-filter-btn" data-status="PENDING" onclick="filterBookingsByStatus('PENDING')">Awaiting Payment</button>
             <button type="button" class="booking-filter-btn" data-status="COMPLETED" onclick="filterBookingsByStatus('COMPLETED')">Completed</button>
-            <button type="button" class="booking-filter-btn" data-status="WALKIN" onclick="filterBookingsByStatus('WALKIN')">⚡ Offline Clients</button>
+            <button type="button" class="booking-filter-btn" data-status="WALKIN" onclick="filterBookingsByStatus('WALKIN')">⚡ Walk-in Clients</button>
           </div>
 
-          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <!-- Live Search -->
-            <div class="admin-search-box" style="min-width:260px;">
+            <div class="admin-search-box" style="min-width:220px;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" placeholder="Search client, phone, stylist, haircut note..." oninput="filterAdminBookings(this.value)" aria-label="Search appointments">
+              <input type="text" placeholder="Search customer, phone, haircut..." oninput="filterAdminBookings(this.value)" aria-label="Search customer records">
             </div>
 
-            <!-- View Switcher (Table is Default Primary, Box Cards Alternative) -->
+            <!-- Sort By Order -->
+            <select id="bookingSortSelect" class="mgmt-sort-select" onchange="changeBookingSort(this.value)" aria-label="Sort customer records" title="Sort order of customer records">
+              <option value="TIME_ASC" selected>🕒 Slot Time (12:30 &rarr; 19:30 Chronological)</option>
+              <option value="DATE_DESC">📅 Date (Newest First)</option>
+              <option value="NAME_ASC">👤 Customer Name (A &rarr; Z)</option>
+              <option value="AMOUNT_DESC">💰 Amount (High &rarr; Low)</option>
+              <option value="STAGE">✂️ Stage (In Chair &bull; Confirmed &bull; Done)</option>
+            </select>
+
+            <!-- View Switcher -->
             <div class="bookings-view-switch" role="group" aria-label="View Mode">
               <button type="button" id="btnViewTable" class="view-switch-btn active" onclick="switchBookingViewMode('table')" title="Interactive Management Table">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
@@ -338,19 +454,20 @@
           </div>
         </div>
 
-        <!-- 1. APPOINTMENTS INTERACTIVE MANAGEMENT TABLE (Default Primary View) -->
+        <!-- Primary Customer Management Table -->
         <div id="adminBookingsTableWrap" class="mgmt-table-card">
           <div class="mgmt-table-responsive">
             <table class="mgmt-table">
               <thead>
                 <tr>
-                  <th style="min-width: 250px;">Client &amp; Haircut Styling Preference</th>
-                  <th style="min-width: 140px;">Master Stylist</th>
-                  <th style="min-width: 130px;">Date &amp; Time</th>
-                  <th style="min-width: 140px;">Service &amp; Fare</th>
-                  <th style="min-width: 160px;">Stage (Inline Select)</th>
-                  <th style="min-width: 130px;">Payment (1-Click)</th>
-                  <th style="min-width: 170px; text-align:right;">Fast Salon Actions</th>
+                  <th style="width: 19%;">Customer Name &amp; Phone</th>
+                  <th style="width: 14%;">Service</th>
+                  <th style="width: 13%;">Master Barber</th>
+                  <th style="width: 11%;">Date &amp; Slot</th>
+                  <th style="width: 7%;">Fare</th>
+                  <th style="width: 11%;">Stage</th>
+                  <th style="width: 10%;">Payment</th>
+                  <th style="width: 15%; min-width: 140px; text-align:right;">Actions</th>
                 </tr>
               </thead>
               <tbody id="adminBookingsTableBody">
@@ -360,7 +477,7 @@
           </div>
         </div>
 
-        <!-- 2. APPOINTMENTS BOX CARDS VIEW (Alternative View) -->
+        <!-- Box Cards View Alternative -->
         <div id="adminBookingsBoxGrid" class="appointment-box-grid" style="display:none; margin-top:16px;">
           <!-- Rendered dynamically by admin-website.js -->
         </div>
@@ -368,8 +485,534 @@
       </div>
 
       <!-- ====================================================================
-           SECTION 3: SERVICES & TARIFFS
+           SECTION 3: INCOME MANAGEMENT (Daily, Weekly, Monthly Reports)
            ==================================================================== -->
+      <div id="viewIncome" class="admin-section-pane">
+        
+        <div class="pane-header-card">
+          <div class="pane-header-info">
+            <span class="pane-breadcrumb">Owner Financial Suite / Revenue Breakdown</span>
+            <h1 class="pane-title">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              Income Management
+            </h1>
+            <p class="pane-subtitle">
+              Comprehensive income accounting segmented into Daily, Weekly, and Monthly cycles with service revenue contributions.
+            </p>
+          </div>
+
+          <div class="pane-header-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openReportsQuickDownload('monthly')">
+              <span>📥 Export Income Ledger</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizon Switcher Tabs -->
+        <div class="income-tabs-rail" role="tablist">
+          <button type="button" class="income-tab-btn active" data-horizon="daily" onclick="switchIncomeHorizon('daily')">
+            📅 Daily Income Reports
+          </button>
+          <button type="button" class="income-tab-btn" data-horizon="weekly" onclick="switchIncomeHorizon('weekly')">
+            🗓️ Weekly Income Reports
+          </button>
+          <button type="button" class="income-tab-btn" data-horizon="monthly" onclick="switchIncomeHorizon('monthly')">
+            🏛️ Monthly Revenue Analysis
+          </button>
+        </div>
+
+        <!-- Income Horizon Container (Daily, Weekly, Monthly Tables) -->
+        <div id="incomeHorizonContainer">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- Service Category Contribution Card -->
+        <div class="service-contribution-card">
+          <h3 style="margin:0 0 6px 0; font-size:1.15rem; font-weight:800; color:var(--palette-700);">
+            Service Category Revenue Contribution
+          </h3>
+          <p style="font-size:0.84rem; color:var(--palette-500); margin:0 0 20px 0;">
+            Share of salon income generated by signature haircuts, combos, and treatments.
+          </p>
+          <div id="incomeServiceDistributionContainer">
+            <!-- Rendered dynamically by admin-website.js -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           SECTION 4: BARBER MANAGEMENT (Who performed each haircut & performance)
+           ==================================================================== -->
+      <div id="viewBarbers" class="admin-section-pane">
+        
+        <div class="pane-header-card">
+          <div class="pane-header-info">
+            <span class="pane-breadcrumb">Operations / Staff &amp; Stylist Floor</span>
+            <h1 class="pane-title">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="7" r="4"></circle><path d="M6 21v-2a6 6 0 0 1 12 0v2"></path></svg>
+              Barber Management &amp; Performance
+            </h1>
+            <p class="pane-subtitle">
+              Monitor which master barber performed each haircut, haircuts completed, revenue produced, commission earnings, and chair station availability.
+            </p>
+          </div>
+
+          <div class="pane-header-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddBarberModal()">
+              <span>+ Add New Barber</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportBarberRosterReport()">
+              <span>📥 Export Stylist Payouts</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Master Barber Performance Cards Grid -->
+        <div class="barber-performance-grid" id="barberPerformanceCardsContainer">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- Individual Haircuts Performance Log Table -->
+        <div class="admin-data-card" style="margin-top:24px;">
+          <div class="admin-data-card-header">
+            <div class="admin-data-card-title">
+              <h3>Barber Haircut Performance Log</h3>
+              <p>Granular log of every haircut performed, customer served, and barber commission earned.</p>
+            </div>
+
+            <!-- Filter by Barber -->
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label style="font-size:0.8rem; font-weight:700; color:var(--palette-500);">Filter Barber:</label>
+              <select id="barberLogFilterSelect" class="admin-form-select" style="min-width:180px; padding:6px 10px;" onchange="filterBarberHaircutLog(this.value)">
+                <option value="ALL">All Master Stylists</option>
+                <option value="Arjun Sharma">💈 Arjun Sharma</option>
+                <option value="Marcus Ray">💈 Marcus Ray</option>
+                <option value="Dev Patel">💈 Dev Patel</option>
+                <option value="Vikram Singh">💈 Vikram Singh</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-website-table">
+              <thead>
+                <tr>
+                  <th>Time / Date</th>
+                  <th>Master Barber</th>
+                  <th>Customer Served</th>
+                  <th>Haircut Performed</th>
+                  <th>Service Fare</th>
+                  <th>Barber Commission (25%)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="barberHaircutLogTableBody">
+                <!-- Rendered dynamically by admin-website.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           SECTION 5: EXPENSE MANAGEMENT (Rent, Electricity, Salary & Expenses)
+           ==================================================================== -->
+      <div id="viewExpenses" class="admin-section-pane">
+        
+        <div class="pane-header-card">
+          <div class="pane-header-info">
+            <span class="pane-breadcrumb">Owner Financial Suite / Operating Overheads</span>
+            <h1 class="pane-title">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              Expense Management
+            </h1>
+            <p class="pane-subtitle">
+              Track fixed salon overheads (atelier rent, commercial electricity), master barber payroll, grooming consumables, and maintenance costs.
+            </p>
+          </div>
+
+          <div class="pane-header-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddExpenseModal()">
+              <span>+ Log New Expense</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Expense Summary Cards -->
+        <div class="expense-hero-deck" id="expenseSummaryDeck">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- Expense Table Ledger -->
+        <div class="admin-data-card">
+          <div class="admin-data-card-header">
+            <div class="admin-data-card-title">
+              <h3>Salon Outflow &amp; Operating Expense Ledger</h3>
+              <p>Itemized record of rent, electricity, salaries, and styling supplies with payment modes.</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label style="font-size:0.8rem; font-weight:700; color:var(--palette-500);">Category:</label>
+              <select id="expenseCategoryFilter" class="admin-form-select" style="min-width:160px; padding:6px 10px;" onchange="filterExpenseTable(this.value)">
+                <option value="ALL">All Categories</option>
+                <option value="Rent">🏢 Salon Rent</option>
+                <option value="Electricity">⚡ Electricity &amp; Power</option>
+                <option value="Salaries">💼 Stylist Salaries</option>
+                <option value="Supplies">🧴 Pomades &amp; Supplies</option>
+                <option value="Maintenance">✂️ Maintenance &amp; Tools</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-website-table">
+              <thead>
+                <tr>
+                  <th>Expense Date</th>
+                  <th>Category</th>
+                  <th>Description / Item</th>
+                  <th>Vendor / Payee</th>
+                  <th>Payment Method</th>
+                  <th>Amount (₹)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody">
+                <!-- Rendered dynamically by admin-website.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           SECTION 6: PROFIT CALCULATION (Total Income minus Total Expenses)
+           ==================================================================== -->
+      <div id="viewProfitCalc" class="admin-section-pane">
+        
+        <div class="pane-header-card">
+          <div class="pane-header-info">
+            <span class="pane-breadcrumb">Owner Financial Suite / Net Profit Intelligence</span>
+            <h1 class="pane-title">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><line x1="12" y1="6" x2="12" y2="8"></line><line x1="12" y1="16" x2="12" y2="18"></line></svg>
+              Profit Calculation
+            </h1>
+            <p class="pane-subtitle">
+              Precise salon financial formula: Total Gross Income minus Total Operating Expenses equals Clean Take-Home Net Profit.
+            </p>
+          </div>
+
+          <div class="pane-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openProfitDeepModal('monthly')">
+              <span>Full P&amp;L Audit Ledger &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- The Core Visual Mathematical Equation Banner -->
+        <div class="profit-equation-banner" id="profitEquationBanner">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- 3 Dominant Profit Hero Cards -->
+        <div class="profit-hero-grid" id="profitCalcHeroContainer">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- Waterfall Split Gauge Bar -->
+        <div class="waterfall-meter-wrap" id="profitCalcWaterfallContainer">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- Interactive Salon Profit Estimator (Interactive Simulator) -->
+        <div id="profitSimulatorContainer" class="profit-calc-card">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           SECTION 7: PAYMENT HISTORY (Cash, UPI, Card & Pending Payments)
+           ==================================================================== -->
+      <div id="viewPayments" class="admin-section-pane">
+        
+        <div class="pane-header-card">
+          <div class="pane-header-info">
+            <span class="pane-breadcrumb">Cashier &amp; Reconciliation / Payment Register</span>
+            <h1 class="pane-title">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+              Payment History
+            </h1>
+            <p class="pane-subtitle">
+              Verified payment transactions across Cash at Desk, UPI / QR Scans, Credit/Debit cards, and pending customer payments.
+            </p>
+          </div>
+
+          <div class="pane-header-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportPaymentHistoryCsv()">
+              <span>📊 Export Payment History</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Payment Channel Summary Deck (4 Cards) -->
+        <div class="payment-kpi-row" id="paymentKpiRowContainer">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+        <!-- Payment Method Filters Toolbar -->
+        <div class="bookings-toolbar" style="margin-bottom:16px;">
+          <div class="bookings-filter-tabs">
+            <button type="button" class="booking-filter-btn active" data-paymethod="ALL" onclick="filterPaymentHistory('ALL')">All Payments</button>
+            <button type="button" class="booking-filter-btn" data-paymethod="UPI" onclick="filterPaymentHistory('UPI')">📱 UPI / QR Code</button>
+            <button type="button" class="booking-filter-btn" data-paymethod="Cash" onclick="filterPaymentHistory('Cash')">💵 Cash at Desk</button>
+            <button type="button" class="booking-filter-btn" data-paymethod="Card" onclick="filterPaymentHistory('Card')">💳 Credit / Debit Card</button>
+            <button type="button" class="booking-filter-btn" data-paymethod="PENDING" onclick="filterPaymentHistory('PENDING')">⏳ Pending Payments</button>
+          </div>
+        </div>
+
+        <!-- Payments Ledger Table -->
+        <div class="admin-data-card">
+          <div class="admin-table-container">
+            <table class="admin-website-table">
+              <thead>
+                <tr>
+                  <th>Booking Ref</th>
+                  <th>Customer Name</th>
+                  <th>Payment Method</th>
+                  <th>Amount (₹)</th>
+                  <th>Gateway / Receipt ID</th>
+                  <th>Date &amp; Time</th>
+                  <th>Settlement Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminPaymentsTableBody">
+                <!-- Rendered dynamically by admin-website.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           SECTION 8: REPORTS & EXPORTS (Daily, Weekly, Monthly PDF / Excel)
+           ==================================================================== -->
+      <div id="viewReports" class="admin-section-pane">
+        
+        <div class="pane-header-card">
+          <div class="pane-header-info">
+            <span class="pane-breadcrumb">Owner Financial Suite / Compliance &amp; Exports</span>
+            <h1 class="pane-title">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Reports &amp; Data Exports
+            </h1>
+            <p class="pane-subtitle">
+              Download official salon audit reports: Daily Closing (Z-Report), Weekly Performance Audits, and Monthly Comprehensive P&amp;L Statements in PDF and Excel/CSV formats.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Instant Report Export Boxes -->
+        <div class="reports-card-grid">
+          
+          <!-- Report 1: Daily Report -->
+          <div class="report-export-box">
+            <div class="report-box-top">
+              <span class="report-badge-pill">Daily Closing (Z-Report)</span>
+              <h3>Today's Financial Summary</h3>
+              <p>End-of-day register closing: haircuts completed today, cash desk balance, UPI settled, barber commissions, and client intake register.</p>
+            </div>
+            <div class="report-actions-btn-group">
+              <button type="button" class="btn-report-dl pdf" onclick="downloadDailyPdfReport()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Download PDF</span>
+              </button>
+              <button type="button" class="btn-report-dl excel" onclick="downloadDailyCsvReport()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span>Export Excel</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Report 2: Weekly Report -->
+          <div class="report-export-box">
+            <div class="report-box-top">
+              <span class="report-badge-pill">7-Day Weekly Audit</span>
+              <h3>Weekly Revenue Report</h3>
+              <p>Weekly client volume, stylist productivity rankings, consumable supplies used, and week-over-week growth trajectory comparisons.</p>
+            </div>
+            <div class="report-actions-btn-group">
+              <button type="button" class="btn-report-dl pdf" onclick="downloadWeeklyPdfReport()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Download PDF</span>
+              </button>
+              <button type="button" class="btn-report-dl excel" onclick="downloadWeeklyCsvReport()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span>Export Excel</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Report 3: Monthly Report -->
+          <div class="report-export-box">
+            <div class="report-box-top">
+              <span class="report-badge-pill">30-Day Comprehensive P&amp;L</span>
+              <h3>Monthly Financial Statement</h3>
+              <p>Certified Profit &amp; Loss audit statement: Gross receipts, itemized expenses (rent, electricity, staff payroll, supplies), net profit, and tax provision.</p>
+            </div>
+            <div class="report-actions-btn-group">
+              <button type="button" class="btn-report-dl pdf" onclick="downloadMonthlyPdfReport()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Download PDF</span>
+              </button>
+              <button type="button" class="btn-report-dl excel" onclick="downloadMonthlyCsvReport()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span>Export Excel</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Custom Date Range Export Tool -->
+        <div class="custom-exporter-card">
+          <h3 style="margin:0 0 4px 0; font-size:1.2rem; font-weight:800; color:var(--palette-700);">Custom Date Range Exporter</h3>
+          <p style="font-size:0.86rem; color:var(--palette-500); margin:0;">Select custom start and end dates to generate custom accounting extracts in CSV or printable document format.</p>
+
+          <div class="custom-export-controls">
+            <div class="admin-form-group" style="margin-bottom:0;">
+              <label>From Date</label>
+              <input type="date" id="exportStartDate" class="admin-form-input" value="2026-10-01">
+            </div>
+
+            <div class="admin-form-group" style="margin-bottom:0;">
+              <label>To Date</label>
+              <input type="date" id="exportEndDate" class="admin-form-input" value="2026-10-31">
+            </div>
+
+            <div class="admin-form-group" style="margin-bottom:0;">
+              <label>Data Domain</label>
+              <select id="exportDataDomain" class="admin-form-select">
+                <option value="ALL">All Financial Data (Income + Expenses + Bookings)</option>
+                <option value="BOOKINGS">Customer Records &amp; Haircuts Only</option>
+                <option value="EXPENSES">Operating Expenses &amp; Overheads Only</option>
+                <option value="BARBERS">Stylist Commission Log Only</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="generateCustomExport()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Generate Export (CSV / Excel)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ====================================================================
+           SECTION 9: CUSTOMER FEEDBACK & PROBLEM CENTER
+           ==================================================================== -->
+      <div id="viewFeedback" class="admin-section-pane">
+        
+        <div class="pane-header-card">
+          <div class="pane-header-info">
+            <span class="pane-breadcrumb">Operations / Quality Assurance &amp; Client Care</span>
+            <h1 class="pane-title">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+              Customer Feedback &amp; Problem Center
+            </h1>
+            <p class="pane-subtitle">
+              Inspect real-time client satisfaction ratings, review customer-reported issues, and execute immediate owner resolutions.
+            </p>
+          </div>
+
+          <div class="pane-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterFeedback('PROBLEMS')">
+              <span>⚠️ Show Problem Tickets</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddFeedbackModal()">
+              <span>+ Log Feedback / Issue</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback & Problem KPI Cards -->
+        <div class="feedback-kpi-grid">
+          <div class="feedback-kpi-card green-card">
+            <div class="kpi-header">
+              <span class="kpi-tag">Atelier CSAT</span>
+              <span class="kpi-icon">⭐</span>
+            </div>
+            <div class="kpi-value" id="kpiCsatScore" style="color:#047857;">4.8 <small style="font-size:1.1rem; color:var(--palette-500);">/ 5.0</small></div>
+            <div class="kpi-sub" id="kpiCsatSub">94% positive sentiment across verified client visits</div>
+          </div>
+
+          <div class="feedback-kpi-card alert-card">
+            <div class="kpi-header">
+              <span class="kpi-tag" style="background:#FEE2E2; color:#991B1B;">Problem Tickets</span>
+              <span class="kpi-icon" style="color:#DC2626;">⚠️</span>
+            </div>
+            <div class="kpi-value" id="kpiOpenProblems" style="color:#DC2626;">3 Open Issues</div>
+            <div class="kpi-sub">Customer-reported delays, fade asymmetries &amp; comfort issues</div>
+          </div>
+
+          <div class="feedback-kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-tag">Resolution Speed</span>
+              <span class="kpi-icon">⚡</span>
+            </div>
+            <div class="kpi-value">1.8 <small style="font-size:1.1rem; color:var(--palette-500);">Hours</small></div>
+            <div class="kpi-sub">Average time for owner to resolve client grievances</div>
+          </div>
+
+          <div class="feedback-kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-tag">Post-Resolution Retention</span>
+              <span class="kpi-icon">🔄</span>
+            </div>
+            <div class="kpi-value" style="color:#0284C7;">88.5%</div>
+            <div class="kpi-sub">+6.2% client return rate following direct owner outreach</div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Ribbon -->
+        <div class="feedback-filter-bar">
+          <div class="feedback-filter-pills" id="feedbackFilterPills">
+            <button type="button" class="feedback-pill-btn active" data-filter="ALL" onclick="filterFeedback('ALL')">
+              <span>All Feedback (<span id="countFeedbackAll">10</span>)</span>
+            </button>
+            <button type="button" class="feedback-pill-btn problem-pill" data-filter="PROBLEMS" onclick="filterFeedback('PROBLEMS')">
+              <span>⚠️ Problems &amp; Complaints (<span id="countFeedbackProblems">3</span>)</span>
+            </button>
+            <button type="button" class="feedback-pill-btn" data-filter="RESOLVED" onclick="filterFeedback('RESOLVED')">
+              <span>✓ Resolved by Owner (<span id="countFeedbackResolved">2</span>)</span>
+            </button>
+            <button type="button" class="feedback-pill-btn" data-filter="5STARS" onclick="filterFeedback('5STARS')">
+              <span>⭐ 5-Star Reviews (<span id="countFeedback5Stars">5</span>)</span>
+            </button>
+            <button type="button" class="feedback-pill-btn" data-filter="DELAYS" onclick="filterFeedback('DELAYS')">
+              <span>⏱️ Wait Time Issues</span>
+            </button>
+          </div>
+
+          <div class="admin-search-box" style="min-width:280px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="feedbackSearchInput" class="admin-search-input" placeholder="Search by customer, barber, or issue..." oninput="handleFeedbackSearch(this.value)">
+          </div>
+        </div>
+
+        <!-- Feedback & Problem Cards Feed -->
+        <div class="feedback-list-container" id="adminFeedbackList">
+          <!-- Rendered dynamically by admin-website.js -->
+        </div>
+
+      </div>
       <div id="viewServices" class="admin-section-pane">
         
         <div class="pane-header-card">
@@ -413,7 +1056,7 @@
       </div>
 
       <!-- ====================================================================
-           SECTION 4: SIGNATURE HAIRSTYLES CATALOG
+           CATALOG SECTION 2: SIGNATURE HAIRSTYLES CATALOG
            ==================================================================== -->
       <div id="viewHairstyles" class="admin-section-pane">
         
@@ -457,98 +1100,7 @@
       </div>
 
       <!-- ====================================================================
-           SECTION 5: MASTER BARBERS & ROSTERS
-           ==================================================================== -->
-      <div id="viewBarbers" class="admin-section-pane">
-        
-        <div class="pane-header-card">
-          <div class="pane-header-info">
-            <span class="pane-breadcrumb">Operations / Staff Roster</span>
-            <h1 class="pane-title">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              Master Stylists &amp; Daily Rosters
-            </h1>
-            <p class="pane-subtitle">
-              Review barber experience credentials, active duty statuses, and daily shift windows.
-            </p>
-          </div>
-        </div>
-
-        <div class="admin-data-card">
-          <div class="admin-data-card-header">
-            <div class="admin-data-card-title">
-              <h3>Stylist Team &amp; Shift Management</h3>
-              <p>Configure stylist shift timings and duty availability for appointment bookings.</p>
-            </div>
-          </div>
-
-          <div class="admin-table-container">
-            <table class="admin-website-table">
-              <thead>
-                <tr>
-                  <th>Barber Name</th>
-                  <th>Experience Credentials</th>
-                  <th>Daily Working Hours</th>
-                  <th>Duty Status</th>
-                  <th>Manage</th>
-                </tr>
-              </thead>
-              <tbody id="adminBarbersTableBody">
-                <!-- Rendered dynamically by admin-website.js -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ====================================================================
-           SECTION 6: PAYMENTS & RECONCILIATION
-           ==================================================================== -->
-      <div id="viewPayments" class="admin-section-pane">
-        
-        <div class="pane-header-card">
-          <div class="pane-header-info">
-            <span class="pane-breadcrumb">Operations / Reconciliation</span>
-            <h1 class="pane-title">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
-              Payments &amp; Instant Refunds
-            </h1>
-            <p class="pane-subtitle">
-              Cryptographic signature audit trails, settlement verifications, and instant reversals.
-            </p>
-          </div>
-        </div>
-
-        <div class="admin-data-card">
-          <div class="admin-data-card-header">
-            <div class="admin-data-card-title">
-              <h3>Razorpay Settlement Ledger</h3>
-              <p>Track settled payments and execute instant client refunds with safety confirmation.</p>
-            </div>
-          </div>
-
-          <div class="admin-table-container">
-            <table class="admin-website-table">
-              <thead>
-                <tr>
-                  <th>Booking Ref</th>
-                  <th>Gateway Payment ID</th>
-                  <th>Settled Amount</th>
-                  <th>Payment Status</th>
-                  <th>Signature Check</th>
-                  <th>Refund Action</th>
-                </tr>
-              </thead>
-              <tbody id="adminPaymentsTableBody">
-                <!-- Rendered dynamically by admin-website.js -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ====================================================================
-           SECTION 7: WHATSAPP CLOUD API LOGS
+           CATALOG SECTION 3: WHATSAPP CLOUD API LOGS
            ==================================================================== -->
       <div id="viewNotifications" class="admin-section-pane">
         
@@ -597,18 +1149,6 @@
 
   </div>
 
-  <!-- ==========================================================================
-       UNIVERSAL CENTERED MODAL POPUP (Frosted Glass Modernism)
-       ========================================================================== -->
-  <div id="adminModalOverlay" class="admin-modal-overlay" onclick="closeAdminModal(event)" role="dialog" aria-modal="true">
-    <div class="admin-modal-dialog" onclick="event.stopPropagation()">
-      <button type="button" class="admin-modal-close" onclick="closeAdminModal()" aria-label="Close dialog">&times;</button>
-      <div id="adminModalBody">
-        <!-- Centered modal content injected dynamically -->
-      </div>
-    </div>
-  </div>
-
   <!-- Standard Website Footer -->
   <footer class="footer">
     <div class="container">
@@ -628,7 +1168,7 @@
         <div class="footer-col">
           <h4>Admin Navigation</h4>
           <ul class="footer-links">
-            <li><a href="admin.html">Operations Console</a></li>
+            <li><a href="admin.html">Owner Dashboard</a></li>
             <li><a href="booking.html">Booking Portal</a></li>
             <li><a href="hairstyles.html">Hairstyles Showcase</a></li>
             <li><a href="services.html">Services &amp; Tariffs</a></li>
@@ -668,12 +1208,20 @@
     </div>
   </footer>
 
+  <!-- Universal Centered Frosted Glass Modal Overlay -->
+  <div id="adminModalOverlay" class="admin-modal-overlay" onclick="closeAdminModal(event)">
+    <div class="admin-modal-dialog" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+      <button type="button" class="admin-modal-close" onclick="closeAdminModal()" aria-label="Close dialog">&times;</button>
+      <div id="adminModalBody"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/admin-website.js"></script>
+  <script src="js/admin-website.js?v=20261130_v9"></script>
 </body>
 </html>

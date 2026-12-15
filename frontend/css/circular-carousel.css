@@ -179,11 +179,18 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .circular-carousel-section {
+    padding: 36px 0 44px;
+  }
   .carousel-service-card,
   .carousel-3d-card {
-    flex: 0 0 285px;
-    width: 285px;
+    flex: 0 0 min(290px, calc(100vw - 44px));
+    width: min(290px, calc(100vw - 44px));
     padding: 18px;
     min-height: 215px;
+  }
+  .carousel-service-card .service-btn,
+  .carousel-3d-card .service-btn {
+    min-height: 44px;
   }
 }

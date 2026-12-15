@@ -2,20 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact &amp; Location | StyleCut by Scissors</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About &amp; Contact Concierge | StyleCut by Scissors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/gooey-nav.css">
+  <link rel="stylesheet" href="css/contact-template.css?v=20261118_v6">
+  <link rel="stylesheet" href="css/account-dropdown.css">
+  <link rel="stylesheet" href="css/spotlight-glow.css">
 </head>
-<body>
+<body class="about-contact-page">
 
-  <!-- Header -->
+  <!-- Header & Navigation -->
   <header class="header">
     <div class="container header-container">
-      <a href="index.html" class="brand-logo">
+      <a href="index.html" class="brand-logo" aria-label="StyleCut Home">
         <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
         <div class="brand-text">
           <span class="brand-name">StyleCut</span>
@@ -23,7 +29,7 @@
         </div>
       </a>
 
-      <nav>
+      <nav aria-label="Main Navigation">
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">HOME</a></li>
           <li><a href="hairstyles.html" class="nav-link">HAIRSTYLES</a></li>
@@ -34,8 +40,10 @@
       </nav>
 
       <div class="nav-actions">
-        <div class="nav-auth-state"></div>
-        <button class="hamburger">
+        <div class="nav-auth-state">
+          <!-- Populated dynamically by app.js -->
+        </div>
+        <button class="hamburger" aria-label="Toggle Navigation Menu">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -44,74 +52,599 @@
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tagline">Find Us &amp; Say Hello</span>
-        <h1 class="section-title">Visit Scissors Barbershop</h1>
-        <p class="section-subtitle">Located in the heart of the city, designed for comfort, sharp lines, and unmatched grooming standards.</p>
-      </div>
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu" role="dialog" aria-modal="true">
+    <a href="index.html" class="nav-link">HOME</a>
+    <a href="hairstyles.html" class="nav-link">HAIRSTYLES</a>
+    <a href="services.html" class="nav-link">SERVICES</a>
+    <a href="barbers.html" class="nav-link">BARBERS</a>
+    <a href="contact.html" class="nav-link active">ABOUT &amp; CONTACT</a>
+    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:10px;">Book Appointment</a>
+  </div>
 
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 40px;">
-        <!-- Contact Details -->
-        <div>
-          <h3>Salon Information</h3>
-          <div style="margin: 20px 0; display:flex; flex-direction:column; gap:16px;">
-            <div style="border-left:3px solid #000; padding-left:12px;">
-              <strong>Address:</strong>
-              <p>104 Heritage Avenue, MG Road, Bangalore, Karnataka 560001, India</p>
-            </div>
-            <div style="border-left:3px solid #000; padding-left:12px;">
-              <strong>Telephone:</strong>
-              <p>+91 98765 43210 / 080 2345 6789</p>
-            </div>
-            <div style="border-left:3px solid #000; padding-left:12px;">
-              <strong>Email:</strong>
-              <p>contact@scissorsbarbers.in</p>
-            </div>
-            <div style="border-left:3px solid #000; padding-left:12px;">
-              <strong>Business Hours:</strong>
-              <p>Monday - Sunday: 09:00 AM - 09:00 PM (IST)</p>
+  <main>
+    <!-- 1. Hero Editorial Header (About StyleCut & Founder's Story) -->
+    <section class="ac-hero">
+      <div class="container ac-hero-inner">
+        <div class="ac-eyebrow-pill">
+          <span class="ac-eyebrow-dot"></span>
+          <span>About StyleCut by Scissors &bull; The Founder's Journey</span>
+        </div>
+        <h1 class="ac-hero-title">
+          Master Scissor Craft.
+          <span>Bespoke Grooming Artistry.</span>
+        </h1>
+        <p class="ac-hero-subtitle">
+          Founded in 2018 on the conviction that a distinguished haircut is an architectural craft. Here is our personal journey, our master artisan philosophy, and our dedication to unhurried grooming excellence.
+        </p>
+
+        <!-- Elevated 2-Column Editorial Showcase (Image Left, Content Right) -->
+        <div class="ac-about-showcase">
+          <!-- Left Column: Master Craftsman Portrait & Atelier Framing -->
+          <div class="ac-about-media-col">
+            <div class="ac-about-portrait-frame">
+              <img src="assets/images/barber-arjun-profile.jpg" alt="Arjun Sharma, Founder &amp; Master Barber" class="ac-about-portrait-img">
+              <div class="ac-portrait-floating-tag">
+                <span>✂️ Master Barber &bull; Founder</span>
+              </div>
+              <div class="ac-portrait-bottom-bar">
+                <strong>Arjun Sharma</strong>
+                <span>12+ Years Artistry &bull; MG Road Flagship</span>
+              </div>
             </div>
           </div>
 
-          <div style="margin-top:24px;">
-            <a href="https://wa.me/919876543210?text=Hello%20Scissors%20Barbershop!%20I%20have%20an%20inquiry%20regarding%20StyleCut%20services." target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
-              💬 Instant WhatsApp Chat
+          <!-- Right Column: Story, Manifesto Quote, Credentials & Actions -->
+          <div class="ac-about-content-col">
+            <div class="ac-about-kicker">
+              <span class="ac-kicker-dot"></span>
+              <span>The Artisan Behind the Chair</span>
+            </div>
+
+            <h2 class="ac-about-heading">&ldquo;Every cut begins with facial geometry, not clippers.&rdquo;</h2>
+
+            <div class="ac-about-byline">
+              <strong class="ac-byline-name">Arjun Sharma</strong>
+              <span class="ac-byline-sep">&bull;</span>
+              <span class="ac-byline-role">Founder &amp; Creative Director</span>
+            </div>
+
+            <p class="ac-about-p">
+              Trained in classic British scissor geometry and honed across more than a decade of artisanal grooming, I founded StyleCut by Scissors in 2018 to build a sanctuary for men who appreciate uncompromising detail. Most barbershops rush clients out in 15 minutes. We dedicate 45 unhurried minutes to analyze skull contours, cowlick patterns, and natural grain before shears ever make the first cut.
+            </p>
+
+            <p class="ac-about-p">
+              From surgical skin fades to textured scissor-over-comb architecture, each session is finished with single-use Japanese feather blades, organic botanical scalp tonics, and our signature eucalyptus hot-towel steam ritual.
+            </p>
+
+            <!-- Credential Badges Grid -->
+            <div class="ac-about-credentials-grid">
+              <span class="ac-cred-pill">✂️ 12+ Years Master Barber</span>
+              <span class="ac-cred-pill">💈 15,000+ Precision Cuts</span>
+              <span class="ac-cred-pill">⭐ 5.0 ★ Client Excellence</span>
+              <span class="ac-cred-pill">🏛️ Historic MG Road Atelier</span>
+            </div>
+
+            <!-- Stats Deck -->
+            <div class="ac-about-stats-deck">
+              <div class="ac-stat-badge">
+                <span>Established</span>
+                <strong>2018</strong>
+              </div>
+              <div class="ac-stat-badge">
+                <span>Precision Cuts</span>
+                <strong>15,000+</strong>
+              </div>
+              <div class="ac-stat-badge">
+                <span>Master Stylists</span>
+                <strong>4 Craftsmen</strong>
+              </div>
+              <div class="ac-stat-badge">
+                <span>Client Rating</span>
+                <strong>5.0 ★ Excellence</strong>
+              </div>
+            </div>
+
+            <!-- CTA Action Buttons -->
+            <div class="ac-about-actions">
+              <a href="services.html" class="btn btn-primary">
+                <span>Explore Atelier Services &rarr;</span>
+              </a>
+              <a href="barbers.html" class="btn btn-secondary">
+                <span>Meet Our 4 Barbers</span>
+              </a>
+              <a href="booking.html" class="btn btn-secondary">
+                <span>Reserve Appointment</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Atelier Brand Story & Craftsmanship (The About Experience) -->
+    <section class="ac-section">
+      <div class="container">
+        <div class="ac-section-header">
+          <span class="ac-section-tag">Our Heritage &amp; Ethos</span>
+          <h2 class="ac-section-title">The Scissors Standard of Excellence</h2>
+          <p class="ac-section-desc">Born from a passion for precision grooming, Scissors was created to revive the distinguished art of the gentleman's barbershop.</p>
+        </div>
+
+        <div class="ac-story-grid">
+          <!-- Story Card (Obsidian Editorial Surface) -->
+          <div class="ac-story-card">
+            <div>
+              <span class="ac-story-tagline">Artisanal Grooming Heritage</span>
+              <h3 class="ac-story-heading">Every haircut is a tailored architectural statement.</h3>
+              <div class="ac-story-body">
+                <p>
+                  At Scissors, we reject rushed assembly-line cuts. We believe grooming is an essential ritual that demands patience, anatomical study, and immaculate technique. Our master barbers analyze your facial bone structure, head shape, and hair growth patterns before scissors ever touch your hair.
+                </p>
+                <p>
+                  From razor-sharp skin fades to bespoke textured scissor work, each appointment is executed with surgical precision and finished with our signature botanical scalp tonic and invigorating hot towel wrap.
+                </p>
+              </div>
+            </div>
+
+            <!-- 3 Pillars -->
+            <div class="ac-pillars">
+              <div class="ac-pillar-item">
+                <span class="ac-pillar-icon">✂️</span>
+                <strong class="ac-pillar-title">Precision Geometry</strong>
+                <p class="ac-pillar-desc">Custom taper lines and scissor-over-comb architecture tuned to individual hair grain.</p>
+              </div>
+              <div class="ac-pillar-item">
+                <span class="ac-pillar-icon">🛡️</span>
+                <strong class="ac-pillar-title">Hospital-Grade Care</strong>
+                <p class="ac-pillar-desc">Autoclave-sterilized shears, fresh sanitization, and single-use Japanese feather blades.</p>
+              </div>
+              <div class="ac-pillar-item">
+                <span class="ac-pillar-icon">☕</span>
+                <strong class="ac-pillar-title">Lounge Hospitality</strong>
+                <p class="ac-pillar-desc">Acoustic vinyl, freshly brewed artisanal espresso, and an unhurried atmosphere.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Showcase Card -->
+          <div class="ac-visual-card">
+            <div class="ac-visual-img-wrap">
+              <img src="assets/images/barbershop-hero-bg.jpg" alt="Scissors Atelier Interior on MG Road Bangalore">
+              <span class="ac-visual-badge">Scissors Atelier &bull; MG Road</span>
+            </div>
+            <div class="ac-visual-details">
+              <div>
+                <h4 class="ac-visual-title">The MG Road Flagship Studio</h4>
+                <p style="font-size:0.86rem; color:var(--palette-500); margin:8px 0 16px; line-height:1.5;">
+                  A curated retreat in Bangalore's historic shopping district designed with rich leather, warm charcoal tones, and modern industrial elegance.
+                </p>
+                <ul class="ac-amenities-list">
+                  <li class="ac-amenity-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Ergonomic Takara Belmont hydraulic barber chairs</span>
+                  </li>
+                  <li class="ac-amenity-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Private VIP suite for wedding parties &amp; executive styling</span>
+                  </li>
+                  <li class="ac-amenity-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Organic herbal hot-towel steam &amp; beard sculpting bar</span>
+                  </li>
+                  <li class="ac-amenity-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Complimentary barista bar &amp; high-speed fiber Wi-Fi</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="ac-visual-footer">
+                <span>Meet our master styling collective</span>
+                <a href="barbers.html" class="ac-link-arrow">View Barbers &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Multi-Channel Contact Concierge (4 Cards) -->
+    <section class="ac-section" style="padding-top:0;">
+      <div class="container">
+        <div class="ac-section-header">
+          <span class="ac-section-tag">Direct Lines</span>
+          <h2 class="ac-section-title">How May We Assist You?</h2>
+          <p class="ac-section-desc">Reach our studio concierge instantly through your preferred communication channel.</p>
+        </div>
+
+        <div class="ac-concierge-grid">
+          <!-- Card 1: WhatsApp -->
+          <div class="ac-concierge-card">
+            <div>
+              <div class="ac-concierge-top">
+                <div class="ac-concierge-icon">💬</div>
+                <span class="ac-concierge-pill live">&bull; Instant WhatsApp</span>
+              </div>
+              <h3 class="ac-concierge-title">WhatsApp Concierge</h3>
+              <p class="ac-concierge-desc">Fast answers for slot availability, appointment changes, or styling advice.</p>
+              <div class="ac-concierge-value">+91 98765 43210</div>
+            </div>
+            <a href="https://wa.me/919876543210?text=Hello%20Scissors%20Barbershop!%20I%20have%20an%20inquiry%20regarding%20StyleCut%20services." target="_blank" rel="noopener noreferrer" class="ac-concierge-btn whatsapp">
+              <span>Chat on WhatsApp &rarr;</span>
+            </a>
+          </div>
+
+          <!-- Card 2: Phone Hotline -->
+          <div class="ac-concierge-card">
+            <div>
+              <div class="ac-concierge-top">
+                <div class="ac-concierge-icon">📞</div>
+                <span class="ac-concierge-pill">Voice Priority</span>
+              </div>
+              <h3 class="ac-concierge-title">Direct Studio Hotline</h3>
+              <p class="ac-concierge-desc">Speak directly with our front desk receptionist during business hours.</p>
+              <div class="ac-concierge-value">+91 98765 43210 / 080 2345 6789</div>
+            </div>
+            <a href="tel:+919876543210" class="ac-concierge-btn primary">
+              <span>Call Front Desk &rarr;</span>
+            </a>
+          </div>
+
+          <!-- Card 3: Email Desk -->
+          <div class="ac-concierge-card">
+            <div>
+              <div class="ac-concierge-top">
+                <div class="ac-concierge-icon">✉️</div>
+                <span class="ac-concierge-pill">Corporate &amp; VIP</span>
+              </div>
+              <h3 class="ac-concierge-title">Private Correspondence</h3>
+              <p class="ac-concierge-desc">Weddings, corporate grooming packages, feedback, and press inquiries.</p>
+              <div class="ac-concierge-value">contact@scissorsbarbers.in</div>
+            </div>
+            <a href="mailto:contact@scissorsbarbers.in?subject=Inquiry%20for%20Scissors%20Barbershop" class="ac-concierge-btn secondary">
+              <span>Send Email &rarr;</span>
+            </a>
+          </div>
+
+          <!-- Card 4: In-Person Atelier -->
+          <div class="ac-concierge-card">
+            <div>
+              <div class="ac-concierge-top">
+                <div class="ac-concierge-icon">📍</div>
+                <span class="ac-concierge-pill">Walk-Ins Welcome</span>
+              </div>
+              <h3 class="ac-concierge-title">Studio Location</h3>
+              <p class="ac-concierge-desc">104 Heritage Avenue, MG Road, Bangalore 560001, Karnataka, India.</p>
+              <div class="ac-concierge-value">Complimentary Valet Available</div>
+            </div>
+            <a href="booking.html" class="ac-concierge-btn primary">
+              <span>Book Appointment &rarr;</span>
             </a>
           </div>
         </div>
 
-        <!-- Contact Form -->
-        <div style="border:1px solid var(--color-border); padding:32px; background:#FFFFFF;">
-          <h3 style="margin-bottom:16px;">Send Us an Inquiry</h3>
-          <form id="contactForm">
-            <div class="form-group">
-              <label class="form-label" for="cName">Your Name</label>
-              <input type="text" id="cName" class="form-control" placeholder="Rohan Sharma" required>
+        <!-- 4. Timetable & Interactive Transit / Map Hub -->
+        <div class="ac-timetable-location-grid">
+          <!-- Timetable Card -->
+          <div class="ac-timetable-card">
+            <div class="ac-timetable-header">
+              <div>
+                <h3 style="font-size:1.25rem; font-weight:900; color:var(--palette-700);">Studio Operating Hours</h3>
+                <span style="font-size:0.78rem; color:var(--palette-400);">Asia/Kolkata Timezone (IST)</span>
+              </div>
+              <div id="liveStatusPill" class="ac-live-status-pill open">
+                <span>🟢 <strong>Open Now</strong> &bull; Closes 9:00 PM IST</span>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="cPhone">Mobile Number</label>
-              <input type="tel" id="cPhone" class="form-control" placeholder="+91 9876543210" required>
+            <ul class="ac-hours-list">
+              <li class="ac-hours-row">
+                <span>Monday &ndash; Friday</span>
+                <strong>09:00 AM &ndash; 09:00 PM</strong>
+              </li>
+              <li class="ac-hours-row">
+                <span>Saturday</span>
+                <strong>08:30 AM &ndash; 09:30 PM</strong>
+              </li>
+              <li class="ac-hours-row">
+                <span>Sunday</span>
+                <strong>09:00 AM &ndash; 08:00 PM</strong>
+              </li>
+            </ul>
+
+            <div class="ac-timetable-notice">
+              <strong>💡 Walk-in &amp; Booking Advisory:</strong><br>
+              While walk-in customers are admitted subject to seat availability, online appointments receive guaranteed zero-wait chair priority and dedicated styling consultations.
+            </div>
+          </div>
+
+          <!-- Location & Transit Card -->
+          <div class="ac-location-card">
+            <div class="ac-map-display" style="position:relative; width:100%; height:260px; overflow:hidden; background:var(--palette-700);">
+              <iframe 
+                title="Scissors Barbershop Google Map Location"
+                src="https://maps.google.com/maps?q=104+Heritage+Avenue+MG+Road+Bangalore&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="100%" 
+                style="position:absolute; inset:0; width:100%; height:100%; border:0; z-index:1;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+              <div class="ac-map-pin-box" style="position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:2; pointer-events:none;">
+                <div class="ac-map-pin-title">📍 SCISSORS BARBERSHOP</div>
+                <div class="ac-map-pin-sub">104 Heritage Avenue &bull; MG Road Bangalore</div>
+              </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="cMessage">Message / Questions</label>
-              <textarea id="cMessage" class="form-control" placeholder="Inquire about custom styling, wedding grooming packages, or special requests..." required></textarea>
-            </div>
+            <div class="ac-location-body">
+              <div class="ac-transit-items">
+                <div class="ac-transit-item">
+                  <div class="ac-transit-icon">🚇</div>
+                  <div class="ac-transit-text">
+                    <strong>Namma Metro Transit</strong>
+                    <p>3 minutes walk from Trinity Metro Station (Exit B) and MG Road Metro Station (Purple Line).</p>
+                  </div>
+                </div>
+                <div class="ac-transit-item">
+                  <div class="ac-transit-icon">🚗</div>
+                  <div class="ac-transit-text">
+                    <strong>Complimentary Valet Parking</strong>
+                    <p>Dedicated private valet staff stationed directly in front of the Heritage Avenue atelier entrance.</p>
+                  </div>
+                </div>
+                <div class="ac-transit-item">
+                  <div class="ac-transit-icon">🏢</div>
+                  <div class="ac-transit-text">
+                    <strong>Prominent Landmark</strong>
+                    <p>Opposite Trinity Square Boulevard, adjacent to the Heritage Clock Tower.</p>
+                  </div>
+                </div>
+              </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
-          </form>
+              <div class="ac-location-actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=104+Heritage+Avenue+MG+Road+Bangalore" target="_blank" rel="noopener noreferrer" class="ac-concierge-btn primary">
+                  <span>Open in Google Maps &rarr;</span>
+                </a>
+                <a href="tel:+919876543210" class="ac-concierge-btn secondary">
+                  <span>Call for Directions</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- 5. Bespoke Inquiry Form & VIP Guarantees -->
+        <div class="ac-inquiry-grid">
+          <!-- Form Card -->
+          <div class="ac-form-card">
+            <div class="ac-form-header">
+              <h3 class="ac-form-title">Send a Bespoke Inquiry</h3>
+              <p class="ac-form-sub">Looking for custom wedding grooming, private VIP bookings, or tailored haircut advice? Send our salon team a message below.</p>
+            </div>
+
+            <form id="contactForm">
+              <div class="ac-form-row">
+                <div class="ac-form-group">
+                  <label class="ac-form-label" for="cName">Your Full Name *</label>
+                  <input type="text" id="cName" class="ac-form-input" placeholder="e.g. Vikram Mehra" required>
+                </div>
+                <div class="ac-form-group">
+                  <label class="ac-form-label" for="cPhone">Mobile / WhatsApp *</label>
+                  <input type="tel" id="cPhone" class="ac-form-input" placeholder="+91 98765 43210" required>
+                </div>
+              </div>
+
+              <div class="ac-form-row">
+                <div class="ac-form-group">
+                  <label class="ac-form-label" for="cEmail">Email Address (Optional)</label>
+                  <input type="email" id="cEmail" class="ac-form-input" placeholder="vikram@example.com">
+                </div>
+                <div class="ac-form-group">
+                  <label class="ac-form-label" for="cTopic">Inquiry Category</label>
+                  <select id="cTopic" class="ac-form-select">
+                    <option value="General Inquiry">General Inquiry &amp; Timings</option>
+                    <option value="Wedding Grooming Package">Wedding &amp; Groom Party Package</option>
+                    <option value="VIP Suite Booking">Private VIP Studio Booking</option>
+                    <option value="Corporate Grooming">Corporate Grooming Partnerships</option>
+                    <option value="Styling Consultation">Personalized Styling Consultation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ac-form-group">
+                <label class="ac-form-label" for="cMessage">Your Message / Requirements *</label>
+                <textarea id="cMessage" class="ac-form-textarea" placeholder="Describe your preferred services, timing preferences, party size, or any specific styling queries..." required></textarea>
+              </div>
+
+              <button type="submit" class="ac-btn-submit">
+                <span>Submit Inquiry to Concierge &rarr;</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Guarantees & Manager Desk (Obsidian Card) -->
+          <div class="ac-guarantees-card">
+            <div>
+              <h4 class="ac-guarantee-heading">The Scissors Service Pledge</h4>
+              <p class="ac-guarantee-sub">We maintain the same standard of responsiveness in our customer care as we do in our scissor craft.</p>
+
+              <div class="ac-guarantee-items">
+                <div class="ac-guarantee-item">
+                  <div class="ac-guarantee-icon">⚡</div>
+                  <div class="ac-guarantee-text">
+                    <strong>30-Minute Response Guarantee</strong>
+                    <p>All inquiries received during salon hours are reviewed and acknowledged within 30 minutes.</p>
+                  </div>
+                </div>
+
+                <div class="ac-guarantee-item">
+                  <div class="ac-guarantee-icon">🔒</div>
+                  <div class="ac-guarantee-text">
+                    <strong>Strict Privacy &amp; Zero Spam</strong>
+                    <p>Your contact details are strictly kept for appointment logistics and never sold or shared.</p>
+                  </div>
+                </div>
+
+                <div class="ac-guarantee-item">
+                  <div class="ac-guarantee-icon">👑</div>
+                  <div class="ac-guarantee-text">
+                    <strong>Direct Concierge Escalation</strong>
+                    <p>Every inquiry is routed directly to our lead stylist desk for expert handling.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct Manager Box -->
+            <div class="ac-direct-manager-box">
+              <div class="ac-manager-avatar">VM</div>
+              <div class="ac-manager-info">
+                <strong>Vikram Mehra</strong>
+                <span>Salon Manager &bull; Lead Stylist Desk</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Interactive FAQ Accordion -->
+        <div class="ac-faq-section">
+          <div class="ac-section-header" style="margin-bottom:0;">
+            <span class="ac-section-tag">Frequently Answered</span>
+            <h3 class="ac-section-title">Client Questions &amp; Policies</h3>
+            <p class="ac-section-desc">Clear answers to common questions about appointments, arrivals, policies, and parking.</p>
+          </div>
+
+          <div class="ac-faq-list">
+            <!-- FAQ 1 -->
+            <div class="ac-faq-item active">
+              <button type="button" class="ac-faq-trigger" aria-expanded="true">
+                <span>Do I need an appointment or can I walk in directly?</span>
+                <svg class="ac-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="ac-faq-answer">
+                <p>
+                  Both are warmly welcomed. However, we strongly recommend reserving your slot online via our 5-step booking wizard. Booking in advance guarantees zero waiting time, reserves your preferred master barber, and secures your private station.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="ac-faq-item">
+              <button type="button" class="ac-faq-trigger" aria-expanded="false">
+                <span>How early should I arrive before my appointment?</span>
+                <svg class="ac-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="ac-faq-answer">
+                <p>
+                  We recommend arriving 5 to 10 minutes prior to your scheduled time. This allows you to settle in, enjoy a complimentary freshly roasted espresso or chilled water in our acoustic lounge, and discuss your desired hairstyle with your barber.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="ac-faq-item">
+              <button type="button" class="ac-faq-trigger" aria-expanded="false">
+                <span>Can I reschedule or cancel my appointment?</span>
+                <svg class="ac-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="ac-faq-answer">
+                <p>
+                  Yes, with complete flexibility. You can reschedule or cancel your appointment up to 2 hours prior to your scheduled slot directly from your "My Bookings" portal or by messaging our WhatsApp concierge.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="ac-faq-item">
+              <button type="button" class="ac-faq-trigger" aria-expanded="false">
+                <span>What hygiene and sanitization standards are maintained?</span>
+                <svg class="ac-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="ac-faq-answer">
+                <p>
+                  We operate with hospital-grade sanitization. All metal scissors, clipper guards, and straight-razor handles undergo autoclave sterilization and UV sanitization between clients. Fresh neck strips, sterilized capes, and single-use Japanese feather blades are used for every client.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="ac-faq-item">
+              <button type="button" class="ac-faq-trigger" aria-expanded="false">
+                <span>Is parking available at the MG Road studio?</span>
+                <svg class="ac-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="ac-faq-answer">
+                <p>
+                  Yes! We provide complimentary private valet parking directly at our entrance on 104 Heritage Avenue. Simply drive up to our concierge stand and our valet team will park your vehicle safely.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
-    </div>
+    </section>
   </main>
 
+  <!-- Footer -->
   <footer class="footer">
     <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <img src="assets/icons/scissors.svg" alt="Scissors" class="brand-icon">
+            <div class="brand-text">
+              <span class="brand-name">StyleCut</span>
+              <span class="brand-sub">By Scissors</span>
+            </div>
+          </a>
+          <p>Precision haircutting, skin fades, and artisanal grooming crafted exclusively for men who value excellence.</p>
+          <div style="font-size:0.85rem; font-weight:700;">Look Good. Feel Good.</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="hairstyles.html">Hairstyles Gallery</a></li>
+            <li><a href="services.html">Services &amp; Pricing</a></li>
+            <li><a href="barbers.html">Barber Profiles</a></li>
+            <li><a href="contact.html">About &amp; Contact</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Salon Hours</h4>
+          <ul class="footer-hours-list">
+            <li class="footer-hours-row"><span>Monday - Friday</span><strong>09:00 - 21:00</strong></li>
+            <li class="footer-hours-row"><span>Saturday</span><strong>08:30 - 21:30</strong></li>
+            <li class="footer-hours-row"><span>Sunday</span><strong>09:00 - 20:00</strong></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Location &amp; Contact</h4>
+          <p style="font-size:0.85rem; margin-bottom:8px;">104 Heritage Avenue, MG Road, Bangalore 560001</p>
+          <p style="font-size:0.85rem; margin-bottom:12px;">Email: contact@scissorsbarbers.in</p>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="width:100%;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <div>&copy; 2026 StyleCut by Scissors. Look Good. Feel Good.</div>
+        <div>&copy; 2026 StyleCut by Scissors. All Rights Reserved.</div>
+        <div class="footer-legal-links">
+          <a href="contact.html">Privacy Policy</a>
+          <span>•</span>
+          <a href="contact.html">Terms of Service</a>
+          <span>•</span>
+          <a href="contact.html">Salon Policies</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -119,6 +652,6 @@
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
   <script src="js/gooey-nav.js"></script>
-  <script src="js/contact.js"></script>
+  <script src="js/contact.js?v=20261118_v6"></script>
 </body>
 </html>

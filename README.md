@@ -324,3 +324,12 @@ SALON_OWNER_WHATSAPP=+919876543210
 - [x] Click-to-chat fallback for manual WhatsApp verification.
 - [x] Sensitive tokens and secrets loaded via environment variables, not hardcoded.
 - [x] Centralized `@ControllerAdvice` prevents stack trace leakage.
+
+
+<!-- if run this site:
+         cd e:\haircut_website
+Get-NetTCPConnection -LocalPort 8085 -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -gt 4 } | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
+.\mvnw.cmd -f backend\pom.xml spring-boot:run 
+
+
+[http://localhost:8085/index.html] -->

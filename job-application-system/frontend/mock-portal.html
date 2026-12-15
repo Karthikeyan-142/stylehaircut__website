@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Application Portal — Candidate Application Form</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body { background: #F3F4F6; padding: 32px 16px; }
+    .portal-shell { max-width: 760px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="pill pill-info" id="portalBadge">PORTAL</span>
+          <h2 id="jobHeading" style="margin-top:8px;">Loading Job Role...</h2>
+          <p id="companyHeading" style="color:var(--text-secondary);font-size:14px;"></p>
+        </div>
+        <div style="text-align:right;">
+          <span class="pill pill-success">Authenticated Session</span>
+        </div>
+      </div>
+
+      <p id="jobDescription" style="font-size:13px;color:var(--text-secondary);margin-bottom:18px;padding:12px;background:var(--bg-subtle);border-radius:6px;"></p>
+
+      <div id="submissionConfirmationBanner" class="alert-banner alert-success" style="display:none;margin-bottom:16px;"></div>
+
+      <form id="applicationForm" class="form-grid">
+        <div class="form-group">
+          <label for="gender">Gender *</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Non-Binary">Non-Binary</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="countryCode">Country Code *</label>
+          <select id="countryCode" name="countryCode" required>
+            <option value="+91">+91 (India)</option>
+            <option value="+1">+1 (US)</option>
+            <option value="+44">+44 (UK)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="mobileNumber">Mobile Number *</label>
+          <input type="text" id="mobileNumber" name="mobileNumber" required />
+        </div>
+
+        <div class="form-group">
+          <label for="currentCity">Current City *</label>
+          <input type="text" id="currentCity" name="currentCity" required />
+        </div>
+
+        <div class="form-group">
+          <label for="locality">Locality *</label>
+          <input type="text" id="locality" name="locality" required />
+        </div>
+
+        <div class="form-group">
+          <label for="experience">Experience *</label>
+          <select id="experience" name="experience" required>
+            <option value="">Select</option>
+            <option value="Fresher / 0 Years">Fresher / 0 Years</option>
+            <option value="0-1 Years">0-1 Years</option>
+            <option value="1-2 Years">1-2 Years</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="highestQualification">Highest Qualification *</label>
+          <select id="highestQualification" name="highestQualification" required>
+            <option value="">Select</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="B.E">B.E</option>
+            <option value="MCA">MCA</option>
+            <option value="B.Sc">B.Sc</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="specialization">Specialization *</label>
+          <input type="text" id="specialization" name="specialization" required />
+        </div>
+
+        <div class="form-group">
+          <label for="collegeName">College Name *</label>
+          <input type="text" id="collegeName" name="collegeName" required />
+        </div>
+
+        <div class="form-group">
+          <label for="graduationYear">Graduation Year *</label>
+          <input type="text" id="graduationYear" name="graduationYear" required />
+        </div>
+
+        <div class="form-group full">
+          <label for="resumeFile">Upload Resume PDF *</label>
+          <input type="file" id="resumeFile" name="resumeFile" accept=".pdf,application/pdf" required />
+        </div>
+
+        <div class="form-group full">
+          <label for="screeningAnswer">Technical Skills &amp; Availability Summary</label>
+          <textarea id="screeningAnswer" name="screeningAnswer"></textarea>
+        </div>
+
+        <div id="reviewSummaryBox" class="form-group full" style="display:none;background:var(--info-bg);padding:12px;border-radius:6px;font-size:13px;"></div>
+
+        <div class="form-group full" style="display:flex;flex-direction:row;gap:12px;">
+          <button type="button" id="reviewApplicationBtn" class="btn btn-outline">Review Application</button>
+          <button type="submit" id="submitApplicationBtn" class="btn btn-success">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const jobId = params.get("jobId") || "SANDBOX-NAUKRI-101";
+
+    fetch(`/api/mock-portal/jobs/${encodeURIComponent(jobId)}`)
+      .then(r => r.json())
+      .then(job => {
+        document.getElementById("portalBadge").textContent = job.portal;
+        document.getElementById("jobHeading").textContent = job.jobTitle;
+        document.getElementById("companyHeading").textContent = `${job.companyName} • ${job.jobLocation}`;
+        document.getElementById("jobDescription").textContent = job.description;
+      });
+
+    document.getElementById("reviewApplicationBtn").addEventListener("click", () => {
+      const box = document.getElementById("reviewSummaryBox");
+      const name = document.getElementById("fullName").value;
+      const qual = document.getElementById("highestQualification").value;
+      const spec = document.getElementById("specialization").value;
+      box.style.display = "block";
+      box.innerHTML = `<strong>Pre-Submit Review:</strong> ${name} | ${qual} (${spec}) | Ready for final user approval.`;
+    });
+
+    document.getElementById("applicationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      formData.append("jobId", jobId);
+      const res = await fetch("/api/mock-portal/submit", { method: "POST", body: formData });
+      const data = await res.json();
+      const banner = document.getElementById("submissionConfirmationBanner");
+      banner.style.display = "flex";
+      banner.textContent = data.message || "Submission failed";
+    });
+  </script>
+</body>
+</html>

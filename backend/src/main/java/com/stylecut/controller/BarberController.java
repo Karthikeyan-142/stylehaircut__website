@@ -18,8 +18,9 @@ public class BarberController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Barber>> getAllActiveBarbers() {
-        return ResponseEntity.ok(catalogService.getActiveBarbers());
+    public ResponseEntity<List<Barber>> getBarbers(
+            @RequestParam(required = false, defaultValue = "false") boolean includeAll) {
+        return ResponseEntity.ok(includeAll ? catalogService.getAllBarbers() : catalogService.getActiveBarbers());
     }
 
     @GetMapping("/{id}")

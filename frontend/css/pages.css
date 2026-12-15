@@ -5,11 +5,11 @@
 /* Hero Section */
 .hero {
   padding: calc(var(--spacing-xxl) * 1.3) 0 var(--spacing-xxl);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--palette-200);
   position: relative;
-  background-color: #FFFFFF;
+  background-color: var(--palette-100);
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.83) 45%, rgba(255, 255, 255, 0.89) 100%), 
+    linear-gradient(to right, rgba(237, 239, 240, 0.88) 0%, rgba(237, 239, 240, 0.94) 50%, rgba(237, 239, 240, 0.98) 100%), 
     url('../assets/images/barbershop-hero-bg.jpg');
   background-size: cover;
   background-position: center;
@@ -29,22 +29,23 @@
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--palette-500);
   margin-bottom: var(--spacing-md);
-  border-left: 3px solid var(--color-bg-dark);
+  border-left: 3px solid var(--palette-700);
   padding-left: var(--spacing-sm);
 }
 
 .hero-title {
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.1;
+  color: var(--palette-700);
   margin-bottom: var(--spacing-md);
 }
 
 .hero-desc {
   font-size: 1.2rem;
   line-height: 1.6;
-  color: var(--color-text-secondary);
+  color: var(--palette-500);
   margin-bottom: var(--spacing-xl);
   max-width: 540px;
 }
@@ -61,11 +62,11 @@
   max-width: 340px;
   width: 100%;
   margin: 0 auto;
-  border: 2px solid #000000;
+  border: 2px solid var(--palette-700);
   padding: 10px;
   background-color: #FFFFFF;
-  box-shadow: 12px 12px 0 #000000;
-  border-radius: 4px;
+  box-shadow: 12px 12px 0 var(--palette-700);
+  border-radius: var(--radius-sm);
   animation: heroBounce 3.6s ease-in-out infinite;
   will-change: transform, box-shadow;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -74,38 +75,38 @@
 @keyframes heroBounce {
   0%, 100% {
     transform: translateY(0);
-    box-shadow: 12px 12px 0 #000000;
+    box-shadow: 12px 12px 0 var(--palette-700);
   }
   50% {
     transform: translateY(-14px);
-    box-shadow: 12px 26px 0 #000000;
+    box-shadow: 12px 26px 0 var(--palette-600);
   }
 }
 
 .hero-visual:hover {
   animation-play-state: paused;
   transform: translateY(-16px) scale(1.02);
-  box-shadow: 14px 28px 0 #000000;
+  box-shadow: 14px 28px 0 var(--palette-700);
 }
 
 .hero-badge-overlay {
   position: absolute;
   bottom: 16px;
   left: 16px;
-  background-color: #000000;
-  color: #FFFFFF;
+  background-color: var(--palette-700);
+  color: var(--palette-100);
   padding: 6px 14px;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   z-index: 2;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(25, 24, 28, 0.3);
 }
 
 .hero-visual-inner {
-  background-color: #F5F5F5;
+  background-color: var(--palette-100);
   aspect-ratio: 3/4;
   display: flex;
   align-items: center;
@@ -447,19 +448,114 @@
 }
 
 @media (max-width: 768px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
+  .hero {
+    padding: 40px 0 44px;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    background-color: #09090B;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(9, 9, 11, 0.54) 0%,
+        rgba(9, 9, 11, 0.68) 48%,
+        rgba(9, 9, 11, 0.88) 100%
+      ),
+      url('../assets/images/barbershop-hero-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border-bottom: none;
   }
-  .hero-tagline {
-    border-left: none;
-    border-bottom: 2px solid var(--color-bg-dark);
-    padding-bottom: 4px;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    text-align: left;
+  }
+  .hero-visual {
+    display: none !important;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .hero-tagline,
+  .hero-tagline.split-word-reveal {
+    color: #E4E4E7;
+    border-left: 3px solid #FFFFFF;
+    border-bottom: none;
+    padding-left: 10px;
+    padding-bottom: 0;
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+  }
+  .hero-desc {
+    transition-delay: 0.15s;
   }
   .hero-cta {
-    justify-content: center;
+    transition-delay: 0.25s;
+  }
+  .hero-title {
+    color: #FFFFFF;
+    font-size: clamp(2.1rem, 8.8vw, 2.75rem);
+    margin-bottom: 12px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  }
+  .hero-desc {
+    font-size: 0.96rem;
+    line-height: 1.58;
+    color: rgba(244, 244, 245, 0.92);
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 22px;
+    max-width: 100%;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  }
+  .hero-cta {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .hero-cta .btn-primary {
+    background-color: #FFFFFF;
+    color: #09090B;
+    border-color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+  .hero-cta .btn-secondary {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .offer-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--spacing-md);
   }
   .wizard-steps {
     justify-content: flex-start;
+  }
+  .auth-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 36px 0 40px;
+    min-height: 430px;
+  }
+  .hero-cta .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+  .reviews-grid {
+    grid-template-columns: 1fr;
   }
 }
