@@ -2,6 +2,9 @@
 
 Website link : (https://stylehaircutwebsite-seven.vercel.app/)
 
+admin email : admin123@gmail.com
+pass : admin123
+
 > **Brand:** StyleCut  
 > **Shop Name:** Scissors Barbershop  
 > **Tagline:** Look Good. Feel Good.  
